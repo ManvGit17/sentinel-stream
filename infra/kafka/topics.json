@@ -1,0 +1,24 @@
+{
+  "$comment": "Single source of truth for Kafka topics. Applied by `make topics` (scripts/topics.py). Partition counts are explained in docs/adr/0003-topic-partitions-and-retention.md. Never lower a partition count, and never raise one without an ADR: it remaps keys to partitions.",
+  "replication_factor": 1,
+  "topics": [
+    {"name": "raw.flows",         "partitions": 6, "key": "flow_id (hash of the 5-tuple)", "contract": "raw.flows",
+     "config": {"retention.ms": "86400000", "retention.bytes": "268435456", "compression.type": "producer"}},
+    {"name": "raw.logs",          "partitions": 6, "key": "hash(host, line)", "contract": "raw.logs",
+     "config": {"retention.ms": "86400000", "retention.bytes": "268435456", "compression.type": "producer"}},
+    {"name": "alerts.scored",     "partitions": 6, "key": "src_ip (host when no IP)", "contract": "alerts.scored",
+     "config": {"retention.ms": "604800000", "compression.type": "producer"}},
+    {"name": "incidents.open",    "partitions": 3, "key": "incident_id", "contract": "incidents.open",
+     "config": {"retention.ms": "2592000000", "compression.type": "producer"}},
+    {"name": "actions.requested", "partitions": 1, "key": "incident_id", "contract": "actions.requested",
+     "config": {"retention.ms": "2592000000", "compression.type": "producer"}},
+    {"name": "raw.flows.dlq",      "partitions": 1, "key": "original key", "contract": null,
+     "config": {"retention.ms": "604800000"}},
+    {"name": "raw.logs.dlq",       "partitions": 1, "key": "original key", "contract": null,
+     "config": {"retention.ms": "604800000"}},
+    {"name": "alerts.scored.dlq",  "partitions": 1, "key": "original key", "contract": null,
+     "config": {"retention.ms": "604800000"}},
+    {"name": "incidents.open.dlq", "partitions": 1, "key": "original key", "contract": null,
+     "config": {"retention.ms": "604800000"}}
+  ]
+}
