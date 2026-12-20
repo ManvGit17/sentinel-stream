@@ -1,0 +1,7 @@
+<!-- A new consumer group starts at the beginning of the topic. librdkafka's default is
+     "latest", which would silently skip messages produced before the group first subscribed. -->
+<clickhouse>
+    <kafka>
+        <auto_offset_reset>earliest</auto_offset_reset>
+    </kafka>
+</clickhouse>
