@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sentinelstream:contracts:raw.flows",
+  "title": "raw.flows: one network flow record (CIC-IDS2017 replay, later pcap adapter)",
+  "description": "Kafka key: flow_id. Not keyed by source IP, so one scanner cannot flood a single partition (ADR 0004).",
+  "type": "object",
+  "allOf": [{"$ref": "urn:sentinelstream:contracts:envelope"}],
+  "required": ["flow_id", "orig_ts", "src_ip", "src_port", "dst_ip", "dst_port", "protocol", "features"],
+  "properties": {
+    "flow_id": {"$ref": "urn:sentinelstream:contracts:common#/$defs/hash64"},
+    "orig_ts": {
+      "description": "Original timestamp from the dataset. Kept for reference; windowing uses ts.",
+      "$ref": "urn:sentinelstream:contracts:common#/$defs/utc_ts"
+    },
+    "src_ip": {"$ref": "urn:sentinelstream:contracts:common#/$defs/ip"},
+    "src_port": {"$ref": "urn:sentinelstream:contracts:common#/$defs/port"},
+    "dst_ip": {"$ref": "urn:sentinelstream:contracts:common#/$defs/ip"},
+    "dst_port": {"$ref": "urn:sentinelstream:contracts:common#/$defs/port"},
+    "protocol": {"description": "IANA protocol number (6 = TCP, 17 = UDP).", "type": "integer", "minimum": 0, "maximum": 255},
+    "features": {
+      "description": "Flow-meter features in snake_case. Non-finite values (inf, NaN) are sent as null.",
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 120,
+      "propertyNames": {"pattern": "^[a-z0-9_]+$"},
+      "additionalProperties": {"type": ["number", "null"]}
+    },
+    "gt_label": {
+      "description": "Ground-truth label from the dataset. For evaluation only: scorers must never read it.",
+      "type": ["string", "null"]
+    }
+  },
+  "unevaluatedProperties": false
+}

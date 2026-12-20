@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sentinelstream:contracts:envelope",
+  "title": "Envelope carried by every SentinelStream message",
+  "type": "object",
+  "required": ["event_id", "ts", "source", "schema_version"],
+  "properties": {
+    "event_id": {
+      "description": "Unique id of this message. Consumers dedupe on it (at-least-once delivery).",
+      "$ref": "urn:sentinelstream:contracts:common#/$defs/uuid"
+    },
+    "ts": {
+      "description": "When the event happened on the replay clock (UTC). Never the 2017 dataset time; that is orig_ts.",
+      "$ref": "urn:sentinelstream:contracts:common#/$defs/utc_ts"
+    },
+    "source": {
+      "description": "Producer that wrote the message, e.g. replayer.flows, flow-scorer, correlator.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_.-]{1,63}$"
+    },
+    "schema_version": {
+      "description": "MAJOR.MINOR of the topic contract. Minor bumps only add optional fields.",
+      "type": "string",
+      "pattern": "^1\\.[0-9]+$"
+    }
+  }
+}

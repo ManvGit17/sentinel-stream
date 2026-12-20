@@ -1,0 +1,15 @@
+{
+  "event_id": "5a0b7e4d-9c6f-4b8a-8fcd-7e6c1b3d4f51",
+  "ts": "2026-12-19T10:30:00.000Z",
+  "source": "agent-service.executor",
+  "schema_version": "1.0",
+  "incident_id": "4f9a6d3c-8b5e-4a7f-9ebc-6d5b0a2c3e41",
+  "action_type": "block_ip",
+  "target": "172.16.0.1",
+  "rationale": "Port scan followed by SSH brute force from the same source within one minute.",
+  "proposed_by": "responder",
+  "decision": "approved",
+  "decided_by": "analyst-1",
+  "decided_at": "2026-12-19T10:29:41.000Z",
+  "simulated": true
+}

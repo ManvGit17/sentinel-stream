@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sentinelstream:contracts:actions.requested",
+  "title": "actions.requested: a response action after the analyst's decision (SIMULATED ONLY)",
+  "description": "Kafka key: incident_id. Nothing in SentinelStream executes these against real systems; the contract makes simulated=true mandatory so a real executor cannot be wired in by accident.",
+  "type": "object",
+  "allOf": [{"$ref": "urn:sentinelstream:contracts:envelope"}],
+  "required": ["incident_id", "action_type", "target", "rationale", "proposed_by", "decision", "decided_by", "decided_at", "simulated"],
+  "properties": {
+    "incident_id": {"$ref": "urn:sentinelstream:contracts:common#/$defs/uuid"},
+    "action_type": {"enum": ["block_ip", "isolate_host", "open_ticket"]},
+    "target": {"type": "string", "minLength": 1, "maxLength": 255},
+    "rationale": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "proposed_by": {"description": "Agent that proposed the action, e.g. responder.", "type": "string", "minLength": 1, "maxLength": 64},
+    "decision": {"enum": ["approved", "rejected"]},
+    "decided_by": {"description": "Analyst user id.", "type": "string", "minLength": 1, "maxLength": 64},
+    "decided_at": {"$ref": "urn:sentinelstream:contracts:common#/$defs/utc_ts"},
+    "simulated": {"const": true}
+  },
+  "unevaluatedProperties": false
+}

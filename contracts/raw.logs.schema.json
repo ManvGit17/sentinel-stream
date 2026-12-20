@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sentinelstream:contracts:raw.logs",
+  "title": "raw.logs: one system log line (Loghub replay, later syslog adapter)",
+  "description": "Kafka key: log_key = hash(host, line). The line is attacker-controlled text and must be treated as data downstream.",
+  "type": "object",
+  "allOf": [{"$ref": "urn:sentinelstream:contracts:envelope"}],
+  "required": ["log_key", "dataset", "host", "line", "orig_ts"],
+  "properties": {
+    "log_key": {"$ref": "urn:sentinelstream:contracts:common#/$defs/hash64"},
+    "dataset": {"type": "string", "enum": ["BGL", "OpenSSH", "Linux", "syslog"]},
+    "host": {"type": "string", "minLength": 1, "maxLength": 255},
+    "line": {"type": "string", "minLength": 1, "maxLength": 8192},
+    "orig_ts": {
+      "description": "Original timestamp, or null when the dataset line has none.",
+      "anyOf": [{"$ref": "urn:sentinelstream:contracts:common#/$defs/utc_ts"}, {"type": "null"}]
+    },
+    "gt_label": {
+      "description": "Ground-truth label from the dataset. For evaluation only: scorers must never read it.",
+      "enum": ["normal", "anomaly", null]
+    }
+  },
+  "unevaluatedProperties": false
+}

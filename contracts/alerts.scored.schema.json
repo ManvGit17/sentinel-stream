@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sentinelstream:contracts:alerts.scored",
+  "title": "alerts.scored: an event a model flagged",
+  "description": "Kafka key: src_ip, or host when the alert has no IP. Entity keying starts here so the correlator reads co-partitioned data. At least one of src_ip and host is required.",
+  "type": "object",
+  "allOf": [{"$ref": "urn:sentinelstream:contracts:envelope"}],
+  "required": ["source_event_id", "kind", "src_ip", "dst_ip", "host", "score", "label", "model_version", "top_features"],
+  "properties": {
+    "source_event_id": {
+      "description": "event_id of the raw.flows / raw.logs message that was scored.",
+      "$ref": "urn:sentinelstream:contracts:common#/$defs/uuid"
+    },
+    "kind": {"type": "string", "enum": ["flow", "log"]},
+    "src_ip": {"anyOf": [{"$ref": "urn:sentinelstream:contracts:common#/$defs/ip"}, {"type": "null"}]},
+    "dst_ip": {"anyOf": [{"$ref": "urn:sentinelstream:contracts:common#/$defs/ip"}, {"type": "null"}]},
+    "host": {"type": ["string", "null"], "maxLength": 255},
+    "score": {
+      "description": "Calibrated probability that the event is malicious.",
+      "$ref": "urn:sentinelstream:contracts:common#/$defs/probability"
+    },
+    "anomaly_score": {
+      "description": "Autoencoder reconstruction error (flows only), or null.",
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "label": {"description": "Predicted class, e.g. PortScan, SSH-Patator, anomaly.", "type": "string", "minLength": 1, "maxLength": 64},
+    "model_version": {"$ref": "urn:sentinelstream:contracts:common#/$defs/model_version"},
+    "top_features": {
+      "description": "SHAP explanation, computed in batches after the alert decision. May be empty when not yet computed.",
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": ["name", "value", "contribution"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "value": {"type": ["number", "string", "null"]},
+          "contribution": {"type": "number"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "anyOf": [
+    {"properties": {"src_ip": {"type": "string"}}},
+    {"properties": {"host": {"type": "string"}}}
+  ],
+  "unevaluatedProperties": false
+}

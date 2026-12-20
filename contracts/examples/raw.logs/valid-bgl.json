@@ -1,0 +1,12 @@
+{
+  "event_id": "1c6d3a0f-5e2b-4d4c-8b8f-3a2e7d9f0b11",
+  "ts": "2026-12-19T10:15:03.004Z",
+  "source": "replayer.logs",
+  "schema_version": "1.0",
+  "log_key": "3e8a1b2c4d5f6071",
+  "dataset": "BGL",
+  "host": "R02-M1-N0-C:J12-U11",
+  "line": "RAS KERNEL FATAL data TLB error interrupt",
+  "orig_ts": "2005-06-03T15:42:50Z",
+  "gt_label": "anomaly"
+}

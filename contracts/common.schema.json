@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sentinelstream:contracts:common",
+  "title": "Shared definitions",
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "utc_ts": {
+      "description": "RFC 3339 timestamp in UTC (must end in Z).",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "ip": {
+      "anyOf": [
+        {"type": "string", "format": "ipv4"},
+        {"type": "string", "format": "ipv6"}
+      ]
+    },
+    "port": {"type": "integer", "minimum": 0, "maximum": 65535},
+    "hash64": {
+      "description": "64-bit hash as 16 lowercase hex characters (used as a partition key).",
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "probability": {"type": "number", "minimum": 0, "maximum": 1},
+    "model_version": {
+      "description": "Registered model name and version, e.g. flow-clf@3.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*@[0-9A-Za-z.-]+$"
+    }
+  }
+}

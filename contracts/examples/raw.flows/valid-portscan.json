@@ -1,0 +1,15 @@
+{
+  "event_id": "0b5c2f9e-4d1a-4c3b-9a7e-2f1d6c8e9a01",
+  "ts": "2026-12-19T10:15:02.123Z",
+  "source": "replayer.flows",
+  "schema_version": "1.0",
+  "flow_id": "9f2c4e1a7b3d5f60",
+  "orig_ts": "2017-07-07T13:55:58Z",
+  "src_ip": "172.16.0.1",
+  "src_port": 48292,
+  "dst_ip": "192.168.10.50",
+  "dst_port": 22,
+  "protocol": 6,
+  "features": {"flow_duration": 54.0, "tot_fwd_pkts": 1, "tot_bwd_pkts": 1, "flow_byts_s": null},
+  "gt_label": "PortScan"
+}

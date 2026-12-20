@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sentinelstream:contracts:incidents.open",
+  "title": "incidents.open: a group of correlated alerts emitted by the correlator",
+  "description": "Kafka key: incident_id.",
+  "type": "object",
+  "allOf": [{"$ref": "urn:sentinelstream:contracts:envelope"}],
+  "required": ["incident_id", "correlation_key", "first_seen", "last_seen", "alert_count", "alert_ids", "counts_by_label", "severity", "tactics", "emit_reason"],
+  "properties": {
+    "incident_id": {"$ref": "urn:sentinelstream:contracts:common#/$defs/uuid"},
+    "correlation_key": {
+      "type": "object",
+      "required": ["type", "value"],
+      "properties": {
+        "type": {"description": "src_ip: one source, many alerts. dst_host: many sources, one target.", "enum": ["src_ip", "dst_host"]},
+        "value": {"type": "string", "minLength": 1, "maxLength": 255}
+      },
+      "additionalProperties": false
+    },
+    "first_seen": {"$ref": "urn:sentinelstream:contracts:common#/$defs/utc_ts"},
+    "last_seen": {"$ref": "urn:sentinelstream:contracts:common#/$defs/utc_ts"},
+    "alert_count": {"type": "integer", "minimum": 1},
+    "alert_ids": {
+      "description": "Bounded: a session is closed at its maximum alert count, so this never grows without limit.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "uniqueItems": true,
+      "items": {"$ref": "urn:sentinelstream:contracts:common#/$defs/uuid"}
+    },
+    "counts_by_label": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "integer", "minimum": 1}
+    },
+    "severity": {"enum": ["low", "medium", "high", "critical"]},
+    "tactics": {
+      "description": "ATT&CK tactic ids guessed from the label-to-technique map.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^TA[0-9]{4}$"}
+    },
+    "techniques": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^T[0-9]{4}(\\.[0-9]{3})?$"}
+    },
+    "emit_reason": {"enum": ["window_closed", "severity_threshold", "max_duration", "max_alerts"]},
+    "merged_from": {
+      "description": "Incident ids merged into this one because they shared alerts.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"$ref": "urn:sentinelstream:contracts:common#/$defs/uuid"}
+    }
+  },
+  "unevaluatedProperties": false
+}
