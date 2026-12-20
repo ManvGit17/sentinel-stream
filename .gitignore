@@ -1,0 +1,43 @@
+# Planning and agent files (never commit; only files needed to run the repo are tracked)
+private/
+plans/
+PLAN.md
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+agents.md
+docs/learning-log.md
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+
+# Models and data (ONNX artifacts are added deliberately, through Git LFS)
+data/
+*.parquet
+*.pcap
+mlruns/
+
+# Node / Java
+node_modules/
+.next/
+build/
+.gradle/
+target/
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
