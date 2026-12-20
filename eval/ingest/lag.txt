@@ -1,0 +1,58 @@
+uv run python -m scripts.lag
+
+GROUP                    TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                                                               HOST            CLIENT-ID
+clickhouse-alerts-scored alerts.scored   0          -               0               -               ClickHouse-992a87acac68-sentinel-alerts_scored_queue-7c6a1230-e863-4b65-a38a-f65640bb3358 /192.168.112.6  ClickHouse-992a87acac68-sentinel-alerts_scored_queue
+clickhouse-alerts-scored alerts.scored   1          -               0               -               ClickHouse-992a87acac68-sentinel-alerts_scored_queue-7c6a1230-e863-4b65-a38a-f65640bb3358 /192.168.112.6  ClickHouse-992a87acac68-sentinel-alerts_scored_queue
+clickhouse-alerts-scored alerts.scored   2          -               0               -               ClickHouse-992a87acac68-sentinel-alerts_scored_queue-7c6a1230-e863-4b65-a38a-f65640bb3358 /192.168.112.6  ClickHouse-992a87acac68-sentinel-alerts_scored_queue
+clickhouse-alerts-scored alerts.scored   3          -               0               -               ClickHouse-992a87acac68-sentinel-alerts_scored_queue-7c6a1230-e863-4b65-a38a-f65640bb3358 /192.168.112.6  ClickHouse-992a87acac68-sentinel-alerts_scored_queue
+clickhouse-alerts-scored alerts.scored   4          -               0               -               ClickHouse-992a87acac68-sentinel-alerts_scored_queue-7c6a1230-e863-4b65-a38a-f65640bb3358 /192.168.112.6  ClickHouse-992a87acac68-sentinel-alerts_scored_queue
+clickhouse-alerts-scored alerts.scored   5          -               0               -               ClickHouse-992a87acac68-sentinel-alerts_scored_queue-7c6a1230-e863-4b65-a38a-f65640bb3358 /192.168.112.6  ClickHouse-992a87acac68-sentinel-alerts_scored_queue
+
+GROUP                TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                                                           HOST            CLIENT-ID
+clickhouse-raw-flows raw.flows       0          14056           14986           930             ClickHouse-992a87acac68-sentinel-raw_flows_queue-6230267d-47ac-456c-8273-0584d4851146 /192.168.112.6  ClickHouse-992a87acac68-sentinel-raw_flows_queue
+clickhouse-raw-flows raw.flows       1          13826           14810           984             ClickHouse-992a87acac68-sentinel-raw_flows_queue-6230267d-47ac-456c-8273-0584d4851146 /192.168.112.6  ClickHouse-992a87acac68-sentinel-raw_flows_queue
+clickhouse-raw-flows raw.flows       2          14255           15199           944             ClickHouse-992a87acac68-sentinel-raw_flows_queue-6230267d-47ac-456c-8273-0584d4851146 /192.168.112.6  ClickHouse-992a87acac68-sentinel-raw_flows_queue
+clickhouse-raw-flows raw.flows       3          13844           14776           932             ClickHouse-992a87acac68-sentinel-raw_flows_queue-6230267d-47ac-456c-8273-0584d4851146 /192.168.112.6  ClickHouse-992a87acac68-sentinel-raw_flows_queue
+clickhouse-raw-flows raw.flows       4          14016           14985           969             ClickHouse-992a87acac68-sentinel-raw_flows_queue-6230267d-47ac-456c-8273-0584d4851146 /192.168.112.6  ClickHouse-992a87acac68-sentinel-raw_flows_queue
+clickhouse-raw-flows raw.flows       5          13842           14786           944             ClickHouse-992a87acac68-sentinel-raw_flows_queue-6230267d-47ac-456c-8273-0584d4851146 /192.168.112.6  ClickHouse-992a87acac68-sentinel-raw_flows_queue
+
+GROUP               TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                                                          HOST            CLIENT-ID
+clickhouse-raw-logs raw.logs        0          5653            5655            2               ClickHouse-992a87acac68-sentinel-raw_logs_queue-38a593e8-dcf9-4729-8b02-68b47ea1a4f9 /192.168.112.6  ClickHouse-992a87acac68-sentinel-raw_logs_queue
+clickhouse-raw-logs raw.logs        1          5620            5623            3               ClickHouse-992a87acac68-sentinel-raw_logs_queue-38a593e8-dcf9-4729-8b02-68b47ea1a4f9 /192.168.112.6  ClickHouse-992a87acac68-sentinel-raw_logs_queue
+clickhouse-raw-logs raw.logs        2          5690            5694            4               ClickHouse-992a87acac68-sentinel-raw_logs_queue-38a593e8-dcf9-4729-8b02-68b47ea1a4f9 /192.168.112.6  ClickHouse-992a87acac68-sentinel-raw_logs_queue
+clickhouse-raw-logs raw.logs        3          5744            5748            4               ClickHouse-992a87acac68-sentinel-raw_logs_queue-38a593e8-dcf9-4729-8b02-68b47ea1a4f9 /192.168.112.6  ClickHouse-992a87acac68-sentinel-raw_logs_queue
+clickhouse-raw-logs raw.logs        4          5668            5670            2               ClickHouse-992a87acac68-sentinel-raw_logs_queue-38a593e8-dcf9-4729-8b02-68b47ea1a4f9 /192.168.112.6  ClickHouse-992a87acac68-sentinel-raw_logs_queue
+clickhouse-raw-logs raw.logs        5          5736            5738            2               ClickHouse-992a87acac68-sentinel-raw_logs_queue-38a593e8-dcf9-4729-8b02-68b47ea1a4f9 /192.168.112.6  ClickHouse-992a87acac68-sentinel-raw_logs_queue
+
+GROUP                 TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+dlq-demo-789a3fc93f58 raw.flows       0          4               14993           14989           -               -               -
+dlq-demo-789a3fc93f58 raw.flows       1          0               14810           14810           -               -               -
+dlq-demo-789a3fc93f58 raw.flows       2          0               15199           15199           -               -               -
+dlq-demo-789a3fc93f58 raw.flows       3          5               14790           14785           -               -               -
+dlq-demo-789a3fc93f58 raw.flows       4          0               14985           14985           -               -               -
+dlq-demo-789a3fc93f58 raw.flows       5          0               14786           14786           -               -               -
+
+GROUP                 TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+dlq-demo-b87b72daa09d raw.flows       0          2               14980           14978           -               -               -
+dlq-demo-b87b72daa09d raw.flows       1          0               14801           14801           -               -               -
+dlq-demo-b87b72daa09d raw.flows       2          0               15190           15190           -               -               -
+dlq-demo-b87b72daa09d raw.flows       3          0               14767           14767           -               -               -
+dlq-demo-b87b72daa09d raw.flows       4          0               14978           14978           -               -               -
+dlq-demo-b87b72daa09d raw.flows       5          0               14773           14773           -               -               -
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+it-300b7798ee84 raw.flows       0          0               15000           15000           -               -               -
+it-300b7798ee84 raw.flows       1          0               14823           14823           -               -               -
+it-300b7798ee84 raw.flows       2          0               15210           15210           -               -               -
+it-300b7798ee84 raw.flows       3          0               14794           14794           -               -               -
+it-300b7798ee84 raw.flows       4          0               14996           14996           -               -               -
+it-300b7798ee84 raw.flows       5          0               14803           14803           -               -               -
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+it-cbadd2b8915f raw.flows       0          2               14993           14991           -               -               -
+it-cbadd2b8915f raw.flows       1          0               14823           14823           -               -               -
+it-cbadd2b8915f raw.flows       2          0               15210           15210           -               -               -
+it-cbadd2b8915f raw.flows       3          5               14794           14789           -               -               -
+it-cbadd2b8915f raw.flows       4          0               14996           14996           -               -               -
+it-cbadd2b8915f raw.flows       5          0               14803           14803           -               -               -
+
