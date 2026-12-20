@@ -1,0 +1,121 @@
+{
+  "profiles": [
+    "core",
+    "ops"
+  ],
+  "measured_at": "2026-12-19T04:22:01Z",
+  "command": "make footprint PROFILE=core,ops",
+  "settle_s": 60,
+  "samples": 5,
+  "interval_s": 5,
+  "docker_version": "29.5.3",
+  "vm_mem_bytes": 6210347008,
+  "containers": [
+    {
+      "service": "clickhouse",
+      "profile": "core",
+      "median_bytes": 114189926,
+      "samples_bytes": [
+        114189926,
+        114189926,
+        114714214,
+        114609356,
+        114189926
+      ],
+      "limit_bytes": 1258291200
+    },
+    {
+      "service": "grafana",
+      "profile": "ops",
+      "median_bytes": 289092403,
+      "samples_bytes": [
+        289092403,
+        289406976,
+        289511833,
+        288882688,
+        289092403
+      ],
+      "limit_bytes": 536870912
+    },
+    {
+      "service": "kafka",
+      "profile": "core",
+      "median_bytes": 434215321,
+      "samples_bytes": [
+        434110464,
+        434110464,
+        434634752,
+        434215321,
+        434215321
+      ],
+      "limit_bytes": 943718400
+    },
+    {
+      "service": "kafka-ui",
+      "profile": "core",
+      "median_bytes": 333971456,
+      "samples_bytes": [
+        333971456,
+        333656883,
+        333971456,
+        333971456,
+        333971456
+      ],
+      "limit_bytes": 536870912
+    },
+    {
+      "service": "postgres",
+      "profile": "core",
+      "median_bytes": 44470108,
+      "samples_bytes": [
+        44585451,
+        44459622,
+        44459622,
+        44753223,
+        44470108
+      ],
+      "limit_bytes": 268435456
+    },
+    {
+      "service": "prometheus",
+      "profile": "ops",
+      "median_bytes": 67832381,
+      "samples_bytes": [
+        66731376,
+        67727523,
+        67832381,
+        67853352,
+        68797071
+      ],
+      "limit_bytes": 268435456
+    },
+    {
+      "service": "qdrant",
+      "profile": "core",
+      "median_bytes": 112092774,
+      "samples_bytes": [
+        111987916,
+        112407347,
+        112092774,
+        112092774,
+        111987916
+      ],
+      "limit_bytes": 402653184
+    },
+    {
+      "service": "redis",
+      "profile": "core",
+      "median_bytes": 7864320,
+      "samples_bytes": [
+        7602176,
+        7864320,
+        7602176,
+        7892631,
+        7864320
+      ],
+      "limit_bytes": 268435456
+    }
+  ],
+  "total_bytes": 1403728689,
+  "total_limit_bytes": 4483710976
+}
