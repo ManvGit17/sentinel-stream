@@ -1,0 +1,27 @@
+name: ci-compose
+
+on:
+  push:
+    branches: [main]
+    paths: &compose_paths
+      - "docker-compose.yml"
+      - "infra/**"
+      - ".env.example"
+      - ".github/workflows/ci-compose.yml"
+  pull_request:
+    paths: *compose_paths
+
+permissions:
+  contents: read
+
+jobs:
+  config:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Validate every profile of the Compose file
+        run: |
+          cp .env.example .env
+          docker compose --profile "*" config --quiet
+          for p in core ops; do docker compose --profile "$p" config --services; done
