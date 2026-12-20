@@ -1,0 +1,19 @@
+[project]
+name = "replayer"
+version = "0.0.0"
+description = "Replays CIC-IDS2017 flows and Loghub logs into Kafka on a replay clock."
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "sentinel-common",
+    "polars==2.2.0",
+]
+
+[project.scripts]
+replayer = "replayer.cli:main"
+
+[tool.uv.sources]
+sentinel-common = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
