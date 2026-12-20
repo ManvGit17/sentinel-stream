@@ -1,0 +1,54 @@
+[project]
+name = "sentinelstream"
+version = "0.0.0"
+description = "Real-time security pipeline: Kafka, trained ONNX scorers, Kafka Streams correlation, a lean LangGraph investigator."
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "ruff==0.17.8",
+    "mypy==2.5.0",
+    "pytest==9.2.0",
+    "jsonschema==4.26.0",
+    "rfc3339-validator==0.1.4",
+    "types-jsonschema==4.26.0.20261006",
+    "sentinel-common",
+    "replayer",
+]
+
+[tool.uv]
+# The root is a workspace, not a package. Services join as members as they are added.
+package = false
+
+[tool.uv.workspace]
+members = ["services/common", "services/replayer"]
+
+[tool.uv.sources]
+sentinel-common = { workspace = true }
+replayer = { workspace = true }
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+# Code blocks in Markdown (plans, ADRs) are illustrations, not code to format.
+extend-exclude = ["private", "*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "PTH", "S"]
+ignore = ["S603", "S607"]  # subprocess calls to `docker` are intentional and take no user input
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+files = ["scripts", "eval", "tests", "services/common/src", "services/replayer/src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q -m 'not integration'"
+markers = ["integration: needs `make up PROFILE=core` running"]
