@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: correlator
+  main:
+    banner-mode: "off"
+
+server:
+  port: 9104
+  shutdown: graceful
+
+management:
+  server:
+    port: 9104
+  endpoints:
+    web:
+      base-path: /
+      exposure:
+        include: health,prometheus
+      path-mapping:
+        health: healthz
+        prometheus: metrics
+  endpoint:
+    health:
+      probes:
+        enabled: false
+
+logging:
+  structured:
+    format:
+      console: sentinelstream.correlator.ops.JsonLineFormatter
+  level:
+    root: INFO
+    org.apache.kafka: WARN
+    org.apache.kafka.streams.StreamsConfig: ERROR
+
+# Session and merge tuning lives in CorrelatorProperties; override with CORRELATOR_* env vars.
+correlator:
+  state-dir: ${CORRELATOR_STATE_DIR:/var/lib/correlator}
