@@ -1,0 +1,39 @@
+[project]
+name = "sentinel-ml"
+version = "0.0.0"
+description = "Data preparation, training, ONNX export and model registry for SentinelStream."
+# 3.12 so the same source runs on Kaggle; the local workspace resolves for 3.13.
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "sentinel-common",
+    "replayer",
+    "lightgbm==4.7.0",
+    "scikit-learn==1.10.0",
+    "imbalanced-learn==0.14.2",
+    "onnx==1.24.0",
+    "onnxruntime==1.32.0",
+    "onnxmltools==1.17.0",
+    "skl2onnx==1.21.0",
+    "onnxscript==0.7.2",
+    "polars==2.2.0",
+    "pyarrow==26.0.1",
+    "numpy==2.5.5",
+    "matplotlib==3.11.2",
+    "mlflow-skinny==3.18.2",
+]
+
+[project.optional-dependencies]
+train = [
+    "torch==2.16.0",
+    "transformers==5.27.1",
+    "tokenizers==0.23.3",
+    "accelerate==1.16.0",
+]
+
+[tool.uv.sources]
+sentinel-common = { workspace = true }
+replayer = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
