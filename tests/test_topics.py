@@ -74,3 +74,10 @@ def test_check_reports_missing_and_mismatched_topics() -> None:
 def test_check_passes_when_everything_matches() -> None:
     spec = [TopicSpec("raw.flows", 6, {})]
     assert check(1, spec, {"raw.flows": (6, 1)}) == []
+
+
+def test_check_ignores_topics_it_does_not_manage() -> None:
+    """Kafka Streams creates its own internal topics (ADR 0017); verify must not trip on them."""
+    spec = [TopicSpec("raw.flows", 6, {})]
+    actual = {"raw.flows": (6, 1), "correlator-src-sessions-changelog": (6, 1)}
+    assert check(1, spec, actual) == []
