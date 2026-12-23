@@ -6,9 +6,11 @@ every event, a **Java Kafka Streams** service groups alerts into incidents, and 
 agent layer investigates each incident using RAG over MITRE ATT&CK and guarded text-to-SQL. An analyst
 approves every response action, and actions are **simulated only**.
 
-> Status: early development. The Kafka backbone, the replayer and ClickHouse ingestion work; the
-> models, correlator and agents are not built yet. No results are reported yet. Every number that
-> appears here later will come from a script in `eval/` together with the command that produced it.
+> Status: early development. The Kafka backbone, the replayer, ClickHouse ingestion, the training
+> pipeline, the flow and log scorers and the Java correlator work. The scorers currently run
+> **stand-in models** from a small CPU dry run, so no detection results are reported yet; the agents
+> are not built yet. Every number that appears here later will come from a script in `eval/` together with
+> the command that produced it.
 
 ## Run locally
 
@@ -23,6 +25,25 @@ make data             # downloads CIC-IDS2017 and Loghub logs (about 390 MB)
 make ch-migrate       # ClickHouse tables
 make replay-hour      # replays one hour of each dataset into Kafka
 make down
+```
+
+The scorers read the models from the MLflow registry. With the stand-in models:
+
+```
+make up PROFILE=core,ops,ml   # adds MLflow
+make ml-standin               # registers and promotes the dry-run models (see docs/kaggle.md)
+make build                    # builds the scorers image
+make up PROFILE=core,ops,ml,app   # the scorers and the correlator
+```
+
+To test the correlator on its own, a script writes a scripted port scan, a brute force and a
+distributed brute force straight into `alerts.scored`, and a check reads `incidents.open`:
+
+```
+make correlator-test    # Java unit tests (TopologyTestDriver)
+make correlator-it      # integration test against a real Kafka (Testcontainers, needs Docker)
+make scenario          # about 3.5 minutes of alerts
+make check-correlation # waits for the sessions to close, then writes eval/correlation/report.md
 ```
 
 The stack is split into Compose profiles so it runs on a 16 GB laptop. Measured memory per profile:
