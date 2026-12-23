@@ -46,6 +46,11 @@
       "items": {"type": "string", "pattern": "^T[0-9]{4}(\\.[0-9]{3})?$"}
     },
     "emit_reason": {"enum": ["window_closed", "severity_threshold", "max_duration", "max_alerts"]},
+    "revision": {
+      "description": "1 on the first emit of an incident; each later emit with new content adds 1. Consumers keep the highest revision per incident_id. Added in 1.1.",
+      "type": "integer",
+      "minimum": 1
+    },
     "merged_from": {
       "description": "Incident ids merged into this one because they shared alerts.",
       "type": "array",

@@ -80,3 +80,12 @@ def test_actions_must_be_simulated() -> None:
 def test_unknown_topic_raises() -> None:
     with pytest.raises(KeyError):
         validator("raw.unknown")
+
+
+def test_incident_revision_is_optional_and_must_be_positive() -> None:
+    message = _valid_example("incidents.open")
+    assert validator("incidents.open").is_valid(message)
+    del message["revision"]
+    assert validator("incidents.open").is_valid(message)
+    message["revision"] = 0
+    assert not validator("incidents.open").is_valid(message)

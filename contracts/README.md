@@ -23,6 +23,7 @@ Rules worth knowing:
   instead of being silently ignored downstream.
 - `gt_label` (dataset ground truth) travels with raw events for evaluation only. Scorers must never
   read it.
+- `incidents.open` 1.1 adds an optional `revision` (1 on the first emit of an incident, +1 for each later emit with new content). Consumers keep the highest revision per `incident_id`.
 - `actions.requested` requires `"simulated": true`. Response actions are never executed.
 - `examples/<topic>/valid-*.json` must validate and `invalid-*.json` must fail; `make test` checks both.
 

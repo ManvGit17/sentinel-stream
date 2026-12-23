@@ -1,0 +1,33 @@
+{
+  "event_id": "3e8f5c2b-7a4d-4f6e-8dab-5c4a9f1b2d34",
+  "ts": "2026-12-19T10:21:10.000Z",
+  "source": "correlator",
+  "schema_version": "1.1",
+  "incident_id": "4f9a6d3c-8b5e-4a7f-9ebc-6d5b0a2c3e41",
+  "correlation_key": {
+    "type": "src_ip",
+    "value": "172.16.0.1"
+  },
+  "first_seen": "2026-12-19T10:15:02.181Z",
+  "last_seen": "2026-12-19T10:16:05.900Z",
+  "alert_count": 2,
+  "alert_ids": [
+    "2d7e4b1a-6f3c-4e5d-9c9a-4b3f8e0a1c21",
+    "2d7e4b1a-6f3c-4e5d-9c9a-4b3f8e0a1c25"
+  ],
+  "counts_by_label": {
+    "PortScan": 1,
+    "SSH-Patator": 1
+  },
+  "severity": "high",
+  "tactics": [
+    "TA0007",
+    "TA0006"
+  ],
+  "techniques": [
+    "T1046",
+    "T1110.001"
+  ],
+  "emit_reason": "window_closed",
+  "revision": 0
+}
