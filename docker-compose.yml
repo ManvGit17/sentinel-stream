@@ -1,6 +1,8 @@
 # SentinelStream local stack. Never run every profile at once: Docker's VM has 6 GB.
 #   make up PROFILE=core        Kafka, Kafka UI, Redis, Postgres, ClickHouse, Qdrant
 #   make up PROFILE=core,ops    + Prometheus, Grafana
+#   make up PROFILE=ml          MLflow (model registry)
+#   make up PROFILE=core,ops,ml,app   + the flow and log scorers and the correlator (make build first)
 # Every service: a profile, a healthcheck, a memory limit, ports bound to 127.0.0.1.
 # Memory limits and the reasoning behind them: docs/adr/0001-compose-profiles-and-memory-budget.md
 
@@ -213,6 +215,7 @@ services:
       GF_NEWS_NEWS_FEED_ENABLED: "false"
     volumes:
       - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/grafana/dashboards:/var/lib/grafana/dashboards:ro
       - grafana-data:/var/lib/grafana
     ports:
       - "127.0.0.1:3000:3000"
@@ -228,6 +231,161 @@ services:
           memory: 512m
     logging: *default-logging
 
+  # ---------------------------------------------------------------- ml
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.18.2
+    profiles: ["ml"]
+    # --serve-artifacts: clients up- and download through the server, so any number of them can
+    # share one store without an object store (docs/adr/0012).
+    command:
+      - mlflow
+      - server
+      - --host=0.0.0.0
+      - --port=5000
+      - --workers=1
+      - --backend-store-uri=sqlite:////mlflow/db/mlflow.db
+      - --artifacts-destination=/mlflow/artifacts
+      - --serve-artifacts
+      # The default allows only localhost and private IPs; containers call it as `mlflow`.
+      - --allowed-hosts=localhost,localhost:*,127.0.0.1,127.0.0.1:*,mlflow,mlflow:*
+    environment:
+      # No server-side scorer jobs here. Their worker processes alone overran the limit.
+      MLFLOW_SERVER_ENABLE_JOB_EXECUTION: "false"
+    volumes:
+      - mlflow-db:/mlflow/db
+      - mlflow-artifacts:/mlflow/artifacts
+    ports:
+      - "127.0.0.1:${MLFLOW_PORT:-5000}:5000"
+    healthcheck:
+      # The image may lack curl and wget; it certainly has Python.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health', timeout=5)"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 768m
+    logging: *default-logging
+
+  # ---------------------------------------------------------------- app
+  # One image, two entry points. Models come from the registry (profile `ml`), not from the image.
+  # The names default to the dry-run stand-ins until real models are promoted (docs/adr/0014).
+  flow-scorer:
+    build:
+      context: .
+      dockerfile: services/scorers/Dockerfile
+    image: sentinelstream/scorers:dev
+    profiles: ["app"]
+    command: ["flow-scorer"]
+    depends_on:
+      kafka:
+        condition: service_healthy
+        required: false
+      redis:
+        condition: service_healthy
+        required: false
+      mlflow:
+        condition: service_healthy
+        required: false
+    environment:
+      KAFKA_BOOTSTRAP: kafka:9092
+      SERVICE_NAME: flow-scorer
+      METRICS_PORT: "9102"
+      KAFKA_GROUP_INSTANCE_ID: flow-scorer-1
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      REDIS_URL: redis://redis:6379/0
+      FLOW_CLF_MODEL: ${FLOW_CLF_MODEL:-dryrun-flow-clf}
+      FLOW_AE_MODEL: ${FLOW_AE_MODEL:-dryrun-flow-ae}
+      MODEL_ALIAS: ${MODEL_ALIAS:-production}
+    volumes:
+      - model-cache:/models
+    ports:
+      - "127.0.0.1:9102:9102"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:9102/healthz', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          memory: 512m  # estimate until measured
+    logging: *default-logging
+
+  log-scorer:
+    build:
+      context: .
+      dockerfile: services/scorers/Dockerfile
+    image: sentinelstream/scorers:dev
+    profiles: ["app"]
+    command: ["log-scorer"]
+    depends_on:
+      kafka:
+        condition: service_healthy
+        required: false
+      redis:
+        condition: service_healthy
+        required: false
+      mlflow:
+        condition: service_healthy
+        required: false
+    environment:
+      KAFKA_BOOTSTRAP: kafka:9092
+      SERVICE_NAME: log-scorer
+      METRICS_PORT: "9103"
+      KAFKA_GROUP_INSTANCE_ID: log-scorer-1
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      REDIS_URL: redis://redis:6379/0
+      LOG_CLF_MODEL: ${LOG_CLF_MODEL:-dryrun-log-clf}
+      MODEL_ALIAS: ${MODEL_ALIAS:-production}
+    volumes:
+      - model-cache:/models
+    ports:
+      - "127.0.0.1:9103:9103"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:9103/healthz', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          memory: 768m  # estimate until measured
+    logging: *default-logging
+
+  correlator:
+    build:
+      context: .
+      dockerfile: services/correlator/Dockerfile
+    image: sentinelstream/correlator:dev
+    profiles: ["app"]
+    depends_on:
+      kafka:
+        condition: service_healthy
+        required: false
+    environment:
+      KAFKA_BOOTSTRAP: kafka:9092
+    volumes:
+      - correlator-state:/var/lib/correlator
+    ports:
+      - "127.0.0.1:9104:9104"
+    healthcheck:
+      # The JRE image has bash but no curl; call /healthz with bash's /dev/tcp.
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/9104 && printf \"GET /healthz HTTP/1.0\\r\\n\\r\\n\" >&3 && grep -q \"200\" <&3'"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          memory: 768m  # estimate until measured
+    logging: *default-logging
+
 volumes:
   kafka-data:
   postgres-data:
@@ -235,3 +393,7 @@ volumes:
   qdrant-data:
   prometheus-data:
   grafana-data:
+  mlflow-db:
+  mlflow-artifacts:
+  model-cache:
+  correlator-state:

@@ -26,3 +26,18 @@ scrape_configs:
   - job_name: replayer
     static_configs:
       - targets: ["host.docker.internal:9101"]
+
+  # The scorers run under the `app` profile and show as down when it is not running.
+  - job_name: flow-scorer
+    static_configs:
+      - targets: ["flow-scorer:9102"]
+
+  - job_name: log-scorer
+    static_configs:
+      - targets: ["log-scorer:9103"]
+
+  # The correlator (Spring Boot, Micrometer) exposes /metrics on 9104 under the `app` profile.
+  - job_name: correlator
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["correlator:9104"]
