@@ -16,6 +16,16 @@ dev = [
     "types-jsonschema==4.26.0.20261006",
     "sentinel-common",
     "replayer",
+    "scorers",
+    "fakeredis==2.41.0",
+    "onnx==1.24.0",
+]
+# Training and model tooling (`make ml-sync`). Left out of the default sync to keep it light.
+ml = [
+    "sentinel-ml[train]",
+    "nbclient==0.11.0",
+    "nbformat==5.11.1",
+    "ipykernel==7.4.0",
 ]
 
 [tool.uv]
@@ -23,11 +33,19 @@ dev = [
 package = false
 
 [tool.uv.workspace]
-members = ["services/common", "services/replayer"]
+members = ["services/common", "services/replayer", "services/scorers", "ml"]
 
 [tool.uv.sources]
 sentinel-common = { workspace = true }
 replayer = { workspace = true }
+scorers = { workspace = true }
+sentinel-ml = { workspace = true }
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [tool.ruff]
 target-version = "py313"
@@ -41,14 +59,34 @@ ignore = ["S603", "S607"]  # subprocess calls to `docker` are intentional and ta
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101"]
+# Notebook cells stop early with asserts and import after installing.
+"ml/notebooks/**" = ["S101", "E402"]
 
 [tool.mypy]
 python_version = "3.13"
 strict = true
-files = ["scripts", "eval", "tests", "services/common/src", "services/replayer/src"]
+# Test helpers are imported as tests.scorers.stubs, so files map to module names from these roots.
+explicit_package_bases = true
+mypy_path = [".","services/common/src", "services/replayer/src", "services/scorers/src", "ml/src"]
+files = ["scripts", "eval", "tests", "services/common/src", "services/replayer/src", "services/scorers/src", "ml/src"]
+
+[[tool.mypy.overrides]]
+# These libraries ship no type stubs.
+module = [
+    "lightgbm.*",
+    "onnxmltools.*",
+    "skl2onnx.*",
+    "imblearn.*",
+    "sklearn.*",
+    "onnxruntime.*",
+]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-addopts = "-q -m 'not integration'"
-markers = ["integration: needs `make up PROFILE=core` running"]
+addopts = "-q -m 'not integration and not ml' -p tests.scorers.stubs"
+markers = [
+    "integration: needs `make up PROFILE=core` running",
+    "ml: needs `uv sync --group ml`",
+]
