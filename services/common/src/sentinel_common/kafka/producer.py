@@ -43,6 +43,17 @@ def _on_delivery(error: KafkaError | None, message: Message) -> None:
 class JsonProducer:
     def __init__(self, producer: Producer) -> None:
         self._producer = producer
+        self._errors: list[str] = []
+
+    def _delivered(self, error: KafkaError | None, message: Message) -> None:
+        _on_delivery(error, message)
+        if error:
+            self._errors.append(str(error))
+
+    def take_errors(self) -> list[str]:
+        """Delivery errors since the last call, so a caller can refuse to commit."""
+        errors, self._errors = self._errors, []
+        return errors
 
     def send(
         self,
@@ -59,7 +70,7 @@ class JsonProducer:
                     value=payload,
                     key=key.encode(),
                     headers=list(headers or []),
-                    on_delivery=_on_delivery,
+                    on_delivery=self._delivered,
                 )
                 break
             except BufferError:  # local queue full: wait for deliveries (backpressure)
