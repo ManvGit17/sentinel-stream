@@ -1,0 +1,206 @@
+{
+  "checked_at": "2026-12-22T04:22:43Z",
+  "run_id": "1bf54762",
+  "only": "all",
+  "restart": null,
+  "passed": true,
+  "checks": [
+    {
+      "check": "exactly one incident holds any S1 alert",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "check": "final key is {src_ip, A}",
+      "ok": true,
+      "detail": "{\"type\": \"src_ip\", \"value\": \"198.18.143.7\"}"
+    },
+    {
+      "check": "alert_count 70 and all 70 ids (the 5 duplicates changed nothing)",
+      "ok": true,
+      "detail": "alert_count 70, 70 of 70 ids"
+    },
+    {
+      "check": "counts_by_label PortScan 40, SSH-Patator 30",
+      "ok": true,
+      "detail": "{\"PortScan\": 40, \"SSH-Patator\": 30}"
+    },
+    {
+      "check": "severity high",
+      "ok": true,
+      "detail": "high"
+    },
+    {
+      "check": "tactics contain TA0007 and TA0006",
+      "ok": true,
+      "detail": "TA0006, TA0007"
+    },
+    {
+      "check": "techniques contain T1046 and T1110.001",
+      "ok": true,
+      "detail": "T1046, T1110.001"
+    },
+    {
+      "check": "first revision is severity_threshold, last is window_closed",
+      "ok": true,
+      "detail": "severity_threshold ... window_closed"
+    },
+    {
+      "check": "exactly one incident holds any S2 alert",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "check": "key is {dst_host, H2}",
+      "ok": true,
+      "detail": "{\"type\": \"dst_host\", \"value\": \"198.19.143.20\"}"
+    },
+    {
+      "check": "alert_count 24, all 24 ids",
+      "ok": true,
+      "detail": "alert_count 24"
+    },
+    {
+      "check": "6 distinct sources",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "check": "no S2 alert in any other incident",
+      "ok": true,
+      "detail": "0 others"
+    },
+    {
+      "check": "every emitted message validates against incidents.open 1.1",
+      "ok": true,
+      "detail": "5 messages, 0 invalid"
+    },
+    {
+      "check": "the poison alert reached alerts.scored.dlq with the KIP-1034 headers",
+      "ok": true,
+      "detail": "headers: __streams.errors.exception, __streams.errors.message, __streams.errors.offset, __streams.errors.partition, __streams.errors.stacktrace, __streams.errors.topic"
+    },
+    {
+      "check": "Grafana dashboard sentinelstream-correlator exists",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "check": "panel: Alerts in/s by path",
+      "ok": true,
+      "detail": "2 series"
+    },
+    {
+      "check": "panel: Incidents/s by emit reason",
+      "ok": true,
+      "detail": "2 series"
+    },
+    {
+      "check": "panel: Incidents/s by severity",
+      "ok": true,
+      "detail": "2 series"
+    },
+    {
+      "check": "panel: Open sessions by path",
+      "ok": true,
+      "detail": "2 series"
+    },
+    {
+      "check": "panel: Duplicate alerts/s",
+      "ok": true,
+      "detail": "2 series"
+    },
+    {
+      "check": "panel: Late alerts/s",
+      "ok": true,
+      "detail": "0 series"
+    },
+    {
+      "check": "panel: Merges/s",
+      "ok": true,
+      "detail": "1 series"
+    },
+    {
+      "check": "panel: Suppressed emits/s",
+      "ok": true,
+      "detail": "0 series"
+    },
+    {
+      "check": "panel: Rejected alerts/s (to alerts.scored.dlq)",
+      "ok": true,
+      "detail": "1 series"
+    },
+    {
+      "check": "panel: Streams: records processed/s",
+      "ok": true,
+      "detail": "1 series"
+    },
+    {
+      "check": "panel: Streams: commit latency (avg, ms)",
+      "ok": true,
+      "detail": "1 series"
+    }
+  ],
+  "scenarios": {
+    "s1": {
+      "incident_ids": [
+        "970c3302-e522-5e5e-be50-3f06cc748a8f"
+      ],
+      "revisions": [
+        [
+          1,
+          "severity_threshold",
+          41
+        ],
+        [
+          2,
+          "window_closed",
+          70
+        ]
+      ],
+      "final": {
+        "correlation_key": {
+          "type": "src_ip",
+          "value": "198.18.143.7"
+        },
+        "alert_count": 70,
+        "counts_by_label": {
+          "PortScan": 40,
+          "SSH-Patator": 30
+        },
+        "severity": "high",
+        "tactics": [
+          "TA0006",
+          "TA0007"
+        ],
+        "techniques": [
+          "T1046",
+          "T1110.001"
+        ]
+      }
+    },
+    "s2": {
+      "incident_ids": [
+        "f07fd393-a574-5e9e-bede-f890c4bce0af"
+      ],
+      "revisions": [
+        [
+          1,
+          "window_closed",
+          24
+        ]
+      ],
+      "merged_from": 6,
+      "sources": 6
+    }
+  },
+  "dlq_headers": [
+    "__streams.errors.exception",
+    "__streams.errors.message",
+    "__streams.errors.offset",
+    "__streams.errors.partition",
+    "__streams.errors.stacktrace",
+    "__streams.errors.topic"
+  ],
+  "messages_read": 5
+}

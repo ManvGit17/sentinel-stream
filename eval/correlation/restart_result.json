@@ -1,0 +1,99 @@
+{
+  "checked_at": "2026-12-22T04:39:08Z",
+  "run_id": "321043db",
+  "only": "s1",
+  "restart": {
+    "at": "2026-12-22T04:29:01.501667+00:00",
+    "seconds": 1.6,
+    "exit_code": 0
+  },
+  "passed": true,
+  "checks": [
+    {
+      "check": "exactly one incident holds any S1 alert",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "check": "final key is {src_ip, A}",
+      "ok": true,
+      "detail": "{\"type\": \"src_ip\", \"value\": \"198.18.23.7\"}"
+    },
+    {
+      "check": "alert_count 70 and all 70 ids (the 5 duplicates changed nothing)",
+      "ok": true,
+      "detail": "alert_count 70, 70 of 70 ids"
+    },
+    {
+      "check": "counts_by_label PortScan 40, SSH-Patator 30",
+      "ok": true,
+      "detail": "{\"PortScan\": 40, \"SSH-Patator\": 30}"
+    },
+    {
+      "check": "severity high",
+      "ok": true,
+      "detail": "high"
+    },
+    {
+      "check": "tactics contain TA0007 and TA0006",
+      "ok": true,
+      "detail": "TA0006, TA0007"
+    },
+    {
+      "check": "techniques contain T1046 and T1110.001",
+      "ok": true,
+      "detail": "T1046, T1110.001"
+    },
+    {
+      "check": "first revision is severity_threshold, last is window_closed",
+      "ok": true,
+      "detail": "severity_threshold ... window_closed"
+    },
+    {
+      "check": "every emitted message validates against incidents.open 1.1",
+      "ok": true,
+      "detail": "12 messages, 0 invalid"
+    }
+  ],
+  "scenarios": {
+    "s1": {
+      "incident_ids": [
+        "f18ba55c-1ea9-57f8-b098-7e933121a587"
+      ],
+      "revisions": [
+        [
+          1,
+          "severity_threshold",
+          41
+        ],
+        [
+          2,
+          "window_closed",
+          70
+        ]
+      ],
+      "final": {
+        "correlation_key": {
+          "type": "src_ip",
+          "value": "198.18.23.7"
+        },
+        "alert_count": 70,
+        "counts_by_label": {
+          "PortScan": 40,
+          "SSH-Patator": 30
+        },
+        "severity": "high",
+        "tactics": [
+          "TA0006",
+          "TA0007"
+        ],
+        "techniques": [
+          "T1046",
+          "T1110.001"
+        ]
+      }
+    }
+  },
+  "dlq_headers": [],
+  "messages_read": 12
+}

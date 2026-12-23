@@ -1,0 +1,45 @@
+{
+  "checked_at": "2026-12-22T04:27:58Z",
+  "run_id": "46a1c4ee-d6d8-42a2-86ce-d4732f88c9dd",
+  "window": [
+    "2026-12-22T04:23:35.609Z",
+    "2026-12-22T04:25:35.609Z"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "check": "committed offset = end offset for group correlator on alerts.scored",
+      "ok": true,
+      "detail": "lag 0"
+    },
+    {
+      "check": "every alert_ids entry exists in sentinel.alerts_scored",
+      "ok": true,
+      "detail": "2600 of 2600 found"
+    }
+  ],
+  "incidents": 6,
+  "merged": 0,
+  "by_key_type": [
+    [
+      "src_ip",
+      "6"
+    ]
+  ],
+  "by_severity": [
+    [
+      "high",
+      "6"
+    ]
+  ],
+  "by_emit_reason": [
+    [
+      "max_alerts",
+      "5"
+    ],
+    [
+      "severity_threshold",
+      "1"
+    ]
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "run_id": "46a1c4ee-d6d8-42a2-86ce-d4732f88c9dd",
+  "dry_run": false,
+  "interrupted": false,
+  "replay_start": "2026-12-22T04:23:35.609Z",
+  "replay_end": "2026-12-22T04:25:35.609Z",
+  "speed": 30.0,
+  "max_delay_s": 30.0,
+  "produced": {
+    "raw.flows": 66468,
+    "raw.logs": 33481
+  },
+  "delayed": 4974,
+  "truncated_lines": 0,
+  "skipped_lines": 0,
+  "undelivered": 0,
+  "produce_errors": 0,
+  "max_schedule_lag_s": 2.514,
+  "expected_eps": 832.9,
+  "peak_scheduled_eps": 2757,
+  "achieved_eps": 671.4,
+  "validated": 1219
+}
