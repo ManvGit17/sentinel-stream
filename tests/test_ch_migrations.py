@@ -27,3 +27,9 @@ def test_every_kafka_queue_has_an_error_view() -> None:
     }
     assert queues
     assert queues == with_errors
+
+
+def test_incidents_table_keeps_the_highest_revision() -> None:
+    sql = "\n".join(_statements())
+    assert "ReplacingMergeTree(revision)" in sql
+    assert "sentinel.incidents_open_queue" in sql

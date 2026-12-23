@@ -1,7 +1,11 @@
 <!-- A new consumer group starts at the beginning of the topic. librdkafka's default is
      "latest", which would silently skip messages produced before the group first subscribed. -->
+<!-- The correlator writes incidents.open in exactly-once transactions (ADR 0020). Read only
+     committed messages, so an aborted transaction never reaches ClickHouse. This is librdkafka's
+     default; it is set here so the behaviour does not depend on a default. -->
 <clickhouse>
     <kafka>
         <auto_offset_reset>earliest</auto_offset_reset>
+        <isolation_level>read_committed</isolation_level>
     </kafka>
 </clickhouse>
