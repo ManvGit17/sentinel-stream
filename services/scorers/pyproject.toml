@@ -1,0 +1,24 @@
+[project]
+name = "scorers"
+version = "0.0.0"
+description = "Flow and log scorers: ONNX inference over raw.* topics, publishing alerts.scored."
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "sentinel-common",
+    "numpy==2.5.5",
+    "onnxruntime==1.32.0",
+    "lightgbm==4.7.0",
+    "tokenizers==0.23.3",
+    "redis==8.2.1",
+]
+
+[project.scripts]
+flow-scorer = "scorers.cli:main_flow"
+log-scorer = "scorers.cli:main_log"
+
+[tool.uv.sources]
+sentinel-common = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
