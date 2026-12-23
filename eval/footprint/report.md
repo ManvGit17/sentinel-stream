@@ -5,6 +5,32 @@ stack settled, median of several `docker stats` samples. `docker stats` reports 
 container's cgroup memory (page cache excluded), so it is close to, not identical with,
 what the WSL2 VM pays.
 
+## Profiles: app, core, ml, ops
+
+- Measured: 2026-12-22T04:40:44Z (settle 60 s, 5 samples, 5 s apart)
+- Command: `make footprint PROFILE=app,core,ml,ops`
+- Docker 29.5.3, VM memory 5,923 MiB
+
+| Service | Profile | Median used (MiB) | Limit (MiB) |
+|---|---|---:|---:|
+| clickhouse | core | 415 | 1,200 |
+| correlator | app | 367 | 768 |
+| flow-scorer | app | 161 | 512 |
+| grafana | ops | 352 | 512 |
+| kafka | core | 575 | 900 |
+| kafka-ui | core | 352 | 512 |
+| log-scorer | app | 219 | 768 |
+| mlflow | ml | 412 | 768 |
+| postgres | core | 35 | 256 |
+| prometheus | ops | 130 | 256 |
+| qdrant | core | 111 | 384 |
+| redis | core | 14 | 256 |
+| *Subtotal app* | | *747* | *2,048* |
+| *Subtotal core* | | *1,503* | *3,508* |
+| *Subtotal ml* | | *412* | *768* |
+| *Subtotal ops* | | *482* | *768* |
+| **Total** | | **3,144** | **7,092** |
+
 ## Profiles: core
 
 - Measured: 2026-12-19T05:18:44Z (settle 60 s, 5 samples, 5 s apart)
@@ -40,4 +66,15 @@ what the WSL2 VM pays.
 | *Subtotal core* | | *998* | *3,508* |
 | *Subtotal ops* | | *340* | *768* |
 | **Total** | | **1,339** | **4,276** |
+
+## Profiles: ml
+
+- Measured: 2026-12-20T06:20:58Z (settle 60 s, 5 samples, 5 s apart)
+- Command: `make footprint PROFILE=ml`
+- Docker 29.5.3, VM memory 5,923 MiB
+
+| Service | Profile | Median used (MiB) | Limit (MiB) |
+|---|---|---:|---:|
+| mlflow | ml | 398 | 768 |
+| **Total** | | **398** | **768** |
 

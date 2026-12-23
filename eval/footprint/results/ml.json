@@ -1,0 +1,29 @@
+{
+  "profiles": [
+    "ml"
+  ],
+  "measured_at": "2026-12-20T06:20:58Z",
+  "command": "make footprint PROFILE=ml",
+  "settle_s": 60,
+  "samples": 5,
+  "interval_s": 5,
+  "docker_version": "29.5.3",
+  "vm_mem_bytes": 6210351104,
+  "containers": [
+    {
+      "service": "mlflow",
+      "profile": "ml",
+      "median_bytes": 417333248,
+      "samples_bytes": [
+        417333248,
+        417228390,
+        417438105,
+        417333248,
+        417333248
+      ],
+      "limit_bytes": 805306368
+    }
+  ],
+  "total_bytes": 417333248,
+  "total_limit_bytes": 805306368
+}
