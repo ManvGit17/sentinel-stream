@@ -1,0 +1,74 @@
+{
+  "flow:PortScan": {
+    "techniques": ["T1046"],
+    "tactics": ["TA0007"],
+    "severity": "low",
+    "why": "An external scan of many ports maps to T1046 Network Service Discovery (TA0007 Discovery). T1595 Active Scanning is the pre-compromise alternative; T1046 is used because the scan targets services."
+  },
+  "flow:FTP-Patator": {
+    "techniques": ["T1110.001"],
+    "tactics": ["TA0006"],
+    "severity": "medium",
+    "why": "Repeated FTP logins with guessed passwords are T1110.001 Password Guessing (TA0006 Credential Access)."
+  },
+  "flow:SSH-Patator": {
+    "techniques": ["T1110.001"],
+    "tactics": ["TA0006"],
+    "severity": "medium",
+    "why": "Repeated SSH logins with guessed passwords are T1110.001 Password Guessing (TA0006 Credential Access)."
+  },
+  "flow:DoS Hulk": {
+    "techniques": ["T1499.002"],
+    "tactics": ["TA0040"],
+    "severity": "high",
+    "why": "A flood of HTTP requests that exhausts a web service is T1499.002 Service Exhaustion Flood (TA0040 Impact)."
+  },
+  "flow:DoS GoldenEye": {
+    "techniques": ["T1499.002"],
+    "tactics": ["TA0040"],
+    "severity": "high",
+    "why": "Keep-alive HTTP floods exhaust a web service: T1499.002 Service Exhaustion Flood (TA0040 Impact)."
+  },
+  "flow:DoS Slowloris": {
+    "techniques": ["T1499.002"],
+    "tactics": ["TA0040"],
+    "severity": "high",
+    "why": "Holding many connections open until the server runs out exhausts a service: T1499.002 (TA0040 Impact)."
+  },
+  "flow:DoS Slowhttptest": {
+    "techniques": ["T1499.002"],
+    "tactics": ["TA0040"],
+    "severity": "high",
+    "why": "Slow HTTP requests tie up server connections: T1499.002 Service Exhaustion Flood (TA0040 Impact)."
+  },
+  "flow:DDoS": {
+    "techniques": ["T1498.001"],
+    "tactics": ["TA0040"],
+    "severity": "high",
+    "why": "A flood of traffic from many sources that saturates the target is T1498.001 Direct Network Flood (TA0040 Impact)."
+  },
+  "flow:WebAttack": {
+    "techniques": ["T1190"],
+    "tactics": ["TA0001"],
+    "severity": "high",
+    "why": "Attacks on a web application (brute force, XSS, SQL injection) exploit a public-facing application: T1190 (TA0001 Initial Access)."
+  },
+  "flow:Botnet": {
+    "techniques": ["T1071.001"],
+    "tactics": ["TA0011"],
+    "severity": "high",
+    "why": "Bot traffic that calls home over HTTP is T1071.001 Web Protocols (TA0011 Command and Control)."
+  },
+  "flow:anomaly": {
+    "techniques": [],
+    "tactics": [],
+    "severity": "low",
+    "why": "Only the autoencoder fired. It says the flow is unusual, not what the attack is, so no technique is guessed."
+  },
+  "log:anomaly": {
+    "techniques": [],
+    "tactics": [],
+    "severity": "low",
+    "why": "BGL anomalies are system faults, not attacks. They are correlated by host but never mapped to ATT&CK."
+  }
+}
