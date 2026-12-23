@@ -7,6 +7,13 @@ on:
       - "docker-compose.yml"
       - "infra/**"
       - ".env.example"
+      - ".dockerignore"
+      - "services/scorers/**"
+      - "services/correlator/**"
+      - "services/common/**"
+      - "contracts/**"
+      - "pyproject.toml"
+      - "uv.lock"
       - ".github/workflows/ci-compose.yml"
   pull_request:
     paths: *compose_paths
@@ -24,4 +31,6 @@ jobs:
         run: |
           cp .env.example .env
           docker compose --profile "*" config --quiet
-          for p in core ops; do docker compose --profile "$p" config --services; done
+          for p in core ops ml app; do docker compose --profile "$p" config --services; done
+      - name: Build the app images (scorers and correlator)
+        run: docker compose --profile app build
