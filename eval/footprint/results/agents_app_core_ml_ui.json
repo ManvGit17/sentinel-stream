@@ -1,0 +1,190 @@
+{
+  "profiles": [
+    "agents",
+    "app",
+    "core",
+    "ml",
+    "ui"
+  ],
+  "measured_at": "2026-12-26T07:15:33Z",
+  "command": "make footprint PROFILE=agents,app,core,ml,ui",
+  "settle_s": 60,
+  "samples": 5,
+  "interval_s": 5,
+  "docker_version": "29.5.3",
+  "vm_mem_bytes": 6210342912,
+  "containers": [
+    {
+      "service": "agent-service",
+      "profile": "agents",
+      "median_bytes": 437570764,
+      "samples_bytes": [
+        437570764,
+        437570764,
+        437570764,
+        437675622,
+        437675622
+      ],
+      "limit_bytes": 1342177280
+    },
+    {
+      "service": "clickhouse",
+      "profile": "core",
+      "median_bytes": 578918809,
+      "samples_bytes": [
+        578394521,
+        578918809,
+        578918809,
+        579128524,
+        578709094
+      ],
+      "limit_bytes": 1258291200
+    },
+    {
+      "service": "console",
+      "profile": "ui",
+      "median_bytes": 114085068,
+      "samples_bytes": [
+        114609356,
+        114923929,
+        113980211,
+        114085068,
+        114085068
+      ],
+      "limit_bytes": 268435456
+    },
+    {
+      "service": "correlator",
+      "profile": "app",
+      "median_bytes": 512019660,
+      "samples_bytes": [
+        512019660,
+        512019660,
+        512019660,
+        512019660,
+        512019660
+      ],
+      "limit_bytes": 738197504
+    },
+    {
+      "service": "flow-scorer",
+      "profile": "app",
+      "median_bytes": 187065958,
+      "samples_bytes": [
+        186961100,
+        187065958,
+        187065958,
+        187065958,
+        187065958
+      ],
+      "limit_bytes": 536870912
+    },
+    {
+      "service": "gateway",
+      "profile": "ui",
+      "median_bytes": 87702896,
+      "samples_bytes": [
+        87849697,
+        87660953,
+        87723868,
+        87692410,
+        87702896
+      ],
+      "limit_bytes": 268435456
+    },
+    {
+      "service": "kafka",
+      "profile": "core",
+      "median_bytes": 691535872,
+      "samples_bytes": [
+        691535872,
+        691535872,
+        691640729,
+        691326156,
+        691326156
+      ],
+      "limit_bytes": 943718400
+    },
+    {
+      "service": "kafka-ui",
+      "profile": "core",
+      "median_bytes": 347078656,
+      "samples_bytes": [
+        347078656,
+        347078656,
+        347183513,
+        347078656,
+        347183513
+      ],
+      "limit_bytes": 536870912
+    },
+    {
+      "service": "log-scorer",
+      "profile": "app",
+      "median_bytes": 113351065,
+      "samples_bytes": [
+        113351065,
+        113351065,
+        113351065,
+        113455923,
+        113455923
+      ],
+      "limit_bytes": 1207959552
+    },
+    {
+      "service": "mlflow",
+      "profile": "ml",
+      "median_bytes": 351482675,
+      "samples_bytes": [
+        351587532,
+        351482675,
+        351482675,
+        351482675,
+        351482675
+      ],
+      "limit_bytes": 805306368
+    },
+    {
+      "service": "postgres",
+      "profile": "core",
+      "median_bytes": 77605109,
+      "samples_bytes": [
+        77594624,
+        77856768,
+        77615595,
+        77605109,
+        77605109
+      ],
+      "limit_bytes": 268435456
+    },
+    {
+      "service": "qdrant",
+      "profile": "core",
+      "median_bytes": 134112870,
+      "samples_bytes": [
+        134112870,
+        134427443,
+        134112870,
+        134112870,
+        134112870
+      ],
+      "limit_bytes": 402653184
+    },
+    {
+      "service": "redis",
+      "profile": "core",
+      "median_bytes": 11272192,
+      "samples_bytes": [
+        11272192,
+        11523850,
+        11261706,
+        11261706,
+        11827937
+      ],
+      "limit_bytes": 268435456
+    }
+  ],
+  "total_bytes": 3643801594,
+  "total_limit_bytes": 8845787136,
+  "stand_in_models": true
+}

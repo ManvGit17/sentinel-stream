@@ -1,0 +1,150 @@
+{
+  "profiles": [
+    "core",
+    "ml",
+    "ops"
+  ],
+  "measured_at": "2026-12-25T09:45:32Z",
+  "command": "make footprint PROFILE=core,ml,ops",
+  "settle_s": 60,
+  "samples": 5,
+  "interval_s": 5,
+  "docker_version": "29.5.3",
+  "vm_mem_bytes": 6210355200,
+  "containers": [
+    {
+      "service": "clickhouse",
+      "profile": "core",
+      "median_bytes": 145122918,
+      "samples_bytes": [
+        145122918,
+        145752064,
+        144598630,
+        145647206,
+        143340339
+      ],
+      "limit_bytes": 1258291200
+    },
+    {
+      "service": "grafana",
+      "profile": "ops",
+      "median_bytes": 315306803,
+      "samples_bytes": [
+        317823385,
+        314992230,
+        315306803,
+        315306803,
+        315306803
+      ],
+      "limit_bytes": 536870912
+    },
+    {
+      "service": "kafka",
+      "profile": "core",
+      "median_bytes": 514536243,
+      "samples_bytes": [
+        514326528,
+        514536243,
+        545888665,
+        584371404,
+        514326528
+      ],
+      "limit_bytes": 943718400
+    },
+    {
+      "service": "kafka-ui",
+      "profile": "core",
+      "median_bytes": 187380531,
+      "samples_bytes": [
+        187380531,
+        187380531,
+        187380531,
+        187380531,
+        187380531
+      ],
+      "limit_bytes": 536870912
+    },
+    {
+      "service": "mlflow",
+      "profile": "ml",
+      "median_bytes": 64151879,
+      "samples_bytes": [
+        64151879,
+        64151879,
+        64151879,
+        64141393,
+        64141393
+      ],
+      "limit_bytes": 805306368
+    },
+    {
+      "service": "postgres",
+      "profile": "core",
+      "median_bytes": 37402705,
+      "samples_bytes": [
+        37874565,
+        37402705,
+        37098618,
+        37434163,
+        37172019
+      ],
+      "limit_bytes": 268435456
+    },
+    {
+      "service": "prometheus",
+      "profile": "ops",
+      "median_bytes": 124780544,
+      "samples_bytes": [
+        124465971,
+        124256256,
+        124780544,
+        124780544,
+        124780544
+      ],
+      "limit_bytes": 268435456
+    },
+    {
+      "service": "qdrant",
+      "profile": "core",
+      "median_bytes": 61740154,
+      "samples_bytes": [
+        62274928,
+        61719183,
+        61834526,
+        61142466,
+        61740154
+      ],
+      "limit_bytes": 402653184
+    },
+    {
+      "service": "redis",
+      "profile": "core",
+      "median_bytes": 7700742,
+      "samples_bytes": [
+        7700742,
+        7438598,
+        7700742,
+        7700742,
+        7438598
+      ],
+      "limit_bytes": 268435456
+    }
+  ],
+  "total_bytes": 1458122519,
+  "total_limit_bytes": 5289017344,
+  "kind_node": {
+    "median_bytes": 2011118436,
+    "samples_bytes": [
+      2008970952,
+      2013265920,
+      2011118436,
+      2011118436,
+      2011118436
+    ],
+    "pods": [
+      "agent-service-6fdfbfd659-hddl6",
+      "flow-scorer-0",
+      "log-scorer-0"
+    ]
+  }
+}

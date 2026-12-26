@@ -5,6 +5,66 @@ stack settled, median of several `docker stats` samples. `docker stats` reports 
 container's cgroup memory (page cache excluded), so it is close to, not identical with,
 what the WSL2 VM pays.
 
+## Profiles: agents, app, core, ml, ops
+
+- Measured: 2026-12-24T16:41:28Z (settle 60 s, 5 samples, 5 s apart)
+- Command: `make footprint PROFILE=agents,app,core,ml,ops`
+- Docker 29.5.3, VM memory 5,923 MiB
+
+| Service | Profile | Median used (MiB) | Limit (MiB) |
+|---|---|---:|---:|
+| agent-service | agents | 421 | 1,280 |
+| clickhouse | core | 131 | 1,200 |
+| correlator | app | 320 | 768 |
+| flow-scorer | app | 56 | 512 |
+| grafana | ops | 283 | 512 |
+| kafka | core | 480 | 900 |
+| kafka-ui | core | 190 | 512 |
+| log-scorer | app | 100 | 768 |
+| mlflow | ml | 154 | 768 |
+| postgres | core | 45 | 256 |
+| prometheus | ops | 106 | 256 |
+| qdrant | core | 93 | 384 |
+| redis | core | 9 | 256 |
+| *Subtotal agents* | | *421* | *1,280* |
+| *Subtotal app* | | *475* | *2,048* |
+| *Subtotal core* | | *948* | *3,508* |
+| *Subtotal ml* | | *154* | *768* |
+| *Subtotal ops* | | *389* | *768* |
+| **Total** | | **2,388** | **8,372** |
+
+The scorers ran **stand-in models** (the small dry-run bundles), so the scorer rows and the totals will be higher with the trained ones.
+
+## Profiles: agents, app, core, ml, ui
+
+- Measured: 2026-12-26T07:15:33Z (settle 60 s, 5 samples, 5 s apart)
+- Command: `make footprint PROFILE=agents,app,core,ml,ui`
+- Docker 29.5.3, VM memory 5,923 MiB
+
+| Service | Profile | Median used (MiB) | Limit (MiB) |
+|---|---|---:|---:|
+| agent-service | agents | 417 | 1,280 |
+| clickhouse | core | 552 | 1,200 |
+| console | ui | 109 | 256 |
+| correlator | app | 488 | 704 |
+| flow-scorer | app | 178 | 512 |
+| gateway | ui | 84 | 256 |
+| kafka | core | 660 | 900 |
+| kafka-ui | core | 331 | 512 |
+| log-scorer | app | 108 | 1,152 |
+| mlflow | ml | 335 | 768 |
+| postgres | core | 74 | 256 |
+| qdrant | core | 128 | 384 |
+| redis | core | 11 | 256 |
+| *Subtotal agents* | | *417* | *1,280* |
+| *Subtotal app* | | *775* | *2,368* |
+| *Subtotal core* | | *1,755* | *3,508* |
+| *Subtotal ml* | | *335* | *768* |
+| *Subtotal ui* | | *192* | *512* |
+| **Total** | | **3,475** | **8,436** |
+
+The scorers ran **stand-in models** (the small dry-run bundles), so the scorer rows and the totals will be higher with the trained ones.
+
 ## Profiles: app, core, ml, ops
 
 - Measured: 2026-12-22T04:40:44Z (settle 60 s, 5 samples, 5 s apart)
@@ -31,21 +91,49 @@ what the WSL2 VM pays.
 | *Subtotal ops* | | *482* | *768* |
 | **Total** | | **3,144** | **7,092** |
 
+The scorers ran **stand-in models** (the small dry-run bundles), so the scorer rows and the totals will be higher with the trained ones.
+
 ## Profiles: core
 
-- Measured: 2026-12-19T05:18:44Z (settle 60 s, 5 samples, 5 s apart)
+- Measured: 2026-12-24T13:49:01Z (settle 60 s, 5 samples, 5 s apart)
 - Command: `make footprint PROFILE=core`
 - Docker 29.5.3, VM memory 5,923 MiB
 
 | Service | Profile | Median used (MiB) | Limit (MiB) |
 |---|---|---:|---:|
-| clickhouse | core | 165 | 1,200 |
-| kafka | core | 576 | 900 |
-| kafka-ui | core | 348 | 512 |
-| postgres | core | 40 | 256 |
-| qdrant | core | 102 | 384 |
+| clickhouse | core | 283 | 1,200 |
+| kafka | core | 494 | 900 |
+| kafka-ui | core | 358 | 512 |
+| postgres | core | 39 | 256 |
+| qdrant | core | 181 | 384 |
+| redis | core | 10 | 256 |
+| **Total** | | **1,364** | **3,508** |
+
+## Profiles: core, ml, ops
+
+- Measured: 2026-12-25T09:45:32Z (settle 60 s, 5 samples, 5 s apart)
+- Command: `make footprint PROFILE=core,ml,ops`
+- Docker 29.5.3, VM memory 5,923 MiB
+
+| Service | Profile | Median used (MiB) | Limit (MiB) |
+|---|---|---:|---:|
+| clickhouse | core | 138 | 1,200 |
+| grafana | ops | 301 | 512 |
+| kafka | core | 491 | 900 |
+| kafka-ui | core | 179 | 512 |
+| mlflow | ml | 61 | 768 |
+| postgres | core | 36 | 256 |
+| prometheus | ops | 119 | 256 |
+| qdrant | core | 59 | 384 |
 | redis | core | 7 | 256 |
-| **Total** | | **1,237** | **3,508** |
+| *Subtotal core* | | *910* | *3,508* |
+| *Subtotal ml* | | *61* | *768* |
+| *Subtotal ops* | | *420* | *768* |
+| **Total** | | **1,391** | **5,044** |
+
+The scorers ran **stand-in models** (the small dry-run bundles), so the scorer rows and the totals will be higher with the trained ones.
+
+With the kind cluster running at the same time: its node container used **1,918 MiB** (median). That holds the control plane, KEDA and these pods: agent-service-6fdfbfd659-hddl6, flow-scorer-0, log-scorer-0. Together: **3,309 MiB**. The node has no limit of its own; its pods do.
 
 ## Profiles: core, ops
 

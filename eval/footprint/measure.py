@@ -17,6 +17,7 @@ import statistics
 import subprocess
 import sys
 import time
+import urllib.request
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -25,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "results"
 REPORT = HERE / "report.md"
+KIND_NODE = "sentinelstream-control-plane"
 
 _UNITS = {
     "b": 1,
@@ -36,6 +38,31 @@ _UNITS = {
     "gb": 1000**3,
 }
 _SIZE = re.compile(r"^\s*([0-9.]+)\s*([A-Za-z]+)\s*$")
+
+
+# The scorers' metrics ports on the host, and the line that names each model being served.
+SCORER_METRICS = {"flow-scorer": 9102, "log-scorer": 9103}
+SERVED_MODEL = re.compile(r'^model_info\{model="([^"]+)"[^}]*\} 1\.0$', re.MULTILINE)
+
+
+def stand_in_served(metrics: list[str]) -> bool | None:
+    """Whether the scorers serve a stand-in (`dryrun-*`) model; None if no model could be read."""
+    names = [name for text in metrics for name in SERVED_MODEL.findall(text)]
+    return any(name.startswith("dryrun-") for name in names) if names else None
+
+
+def scorer_metrics(services: list[str]) -> list[str]:
+    texts = []
+    for service, port in SCORER_METRICS.items():
+        if service not in services:
+            continue
+        try:
+            url = f"http://127.0.0.1:{port}/metrics"
+            with urllib.request.urlopen(url, timeout=5) as response:
+                texts.append(response.read().decode("utf-8"))
+        except OSError:
+            return []
+    return texts
 
 
 def parse_size(text: str) -> int:
@@ -110,6 +137,22 @@ def sample(names: list[str]) -> dict[str, int]:
     return usage
 
 
+def kind_node_running() -> bool:
+    names = run(["docker", "ps", "--filter", f"name=^{KIND_NODE}$", "--format", "{{.Names}}"])
+    return KIND_NODE in names.split()
+
+
+def kind_pods() -> list[str]:
+    """The app pods on the kind node, asked of the node itself."""
+    out = run(
+        [
+            *("docker", "exec", KIND_NODE, "crictl", "pods", "--state", "ready"),
+            *("--namespace", "sentinelstream", "-o", "json"),
+        ]
+    )
+    return sorted(item["metadata"]["name"] for item in json.loads(out)["items"])
+
+
 def render_report(results: list[dict[str, Any]]) -> str:
     lines = [
         "# Measured RAM per Compose profile",
@@ -148,6 +191,26 @@ def render_report(results: list[dict[str, Any]]) -> str:
             f"| **Total** | | **{mib(r['total_bytes'])}** | **{mib(r['total_limit_bytes'])}** |",
             "",
         ]
+        if "app" in r["profiles"] or r.get("kind_node"):
+            # Results from before this was recorded were all measured with the stand-ins.
+            stand_in = r.get("stand_in_models", True)
+            if stand_in:
+                lines += [
+                    "The scorers ran **stand-in models** (the small dry-run bundles), so the "
+                    "scorer rows and the totals will be higher with the trained ones.",
+                    "",
+                ]
+            elif stand_in is None:
+                lines += ["Which models the scorers served was not recorded for this run.", ""]
+        if kind := r.get("kind_node"):
+            lines += [
+                f"With the kind cluster running at the same time: its node container used "
+                f"**{mib(kind['median_bytes'])} MiB** (median). That holds the control plane, "
+                f"KEDA and these pods: {', '.join(kind['pods'])}. Together: "
+                f"**{mib(r['total_bytes'] + kind['median_bytes'])} MiB**. The node has no limit "
+                "of its own; its pods do.",
+                "",
+            ]
     return "\n".join(lines)
 
 
@@ -180,8 +243,12 @@ def main(argv: list[str] | None = None) -> int:
     time.sleep(args.settle)
     names = {svc: running[svc]["Name"] for svc in wanted}
     samples: dict[str, list[int]] = {svc: [] for svc in wanted}
+    with_kind = kind_node_running()
+    kind_samples: list[int] = []
     for i in range(args.samples):
-        usage = sample(list(names.values()))
+        usage = sample([*names.values(), *([KIND_NODE] if with_kind else [])])
+        if with_kind:
+            kind_samples.append(usage[KIND_NODE])
         for svc, name in names.items():
             samples[svc].append(usage[name])
         if i < args.samples - 1:
@@ -214,6 +281,14 @@ def main(argv: list[str] | None = None) -> int:
         "total_bytes": total,
         "total_limit_bytes": total_limit,
     }
+    if "app" in profiles or with_kind:
+        result["stand_in_models"] = stand_in_served(scorer_metrics(list(wanted)))
+    if with_kind:
+        result["kind_node"] = {
+            "median_bytes": int(statistics.median(kind_samples)),
+            "samples_bytes": kind_samples,
+            "pods": kind_pods(),
+        }
     RESULTS.mkdir(exist_ok=True)
     (RESULTS / f"{'_'.join(profiles)}.json").write_text(
         json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\n"
