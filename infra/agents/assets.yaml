@@ -1,0 +1,30 @@
+# Lab asset inventory for the action gate (docs/adr/0030): the CIC-IDS2017 test network.
+# Source: https://www.unb.ca/cic/datasets/ids-2017.html, "Victim and attacker networks
+# information" (read 2026-12-24). Only addresses given on that page are listed.
+# protected: true  -> never blocked.
+# isolatable: false -> never isolated (infrastructure, and machines that are not ours).
+assets:
+  - {address: 205.174.165.80, name: firewall-public, role: firewall, protected: true, isolatable: false}
+  - {address: 172.16.0.1, name: firewall-internal, role: firewall, protected: true, isolatable: false}
+  - {address: 192.168.10.3, name: dns-dc-server, role: DNS and domain controller, protected: true, isolatable: false}
+  - {address: 192.168.10.50, name: web-server, role: web server, protected: false, isolatable: true}
+  - {address: 205.174.165.68, name: web-server-public, role: web server public address, protected: false, isolatable: true}
+  - {address: 192.168.10.51, name: ubuntu-server, role: Ubuntu server, protected: false, isolatable: true}
+  - {address: 205.174.165.66, name: ubuntu-server-public, role: Ubuntu server public address, protected: false, isolatable: true}
+  - {address: 192.168.10.5, name: ws-win81, role: victim workstation, protected: false, isolatable: true}
+  - {address: 192.168.10.8, name: ws-vista, role: victim workstation, protected: false, isolatable: true}
+  - {address: 192.168.10.9, name: ws-win7, role: victim workstation, protected: false, isolatable: true}
+  - {address: 192.168.10.12, name: ws-ubuntu16-64, role: victim workstation, protected: false, isolatable: true}
+  - {address: 192.168.10.14, name: ws-win10-32, role: victim workstation, protected: false, isolatable: true}
+  - {address: 192.168.10.15, name: ws-win10-64, role: victim workstation, protected: false, isolatable: true}
+  - {address: 192.168.10.16, name: ws-ubuntu16-32, role: victim workstation, protected: false, isolatable: true}
+  - {address: 192.168.10.17, name: ws-ubuntu14-64, role: victim workstation, protected: false, isolatable: true}
+  - {address: 192.168.10.19, name: ws-ubuntu14-32, role: victim workstation, protected: false, isolatable: true}
+  - {address: 192.168.10.25, name: ws-mac, role: victim workstation, protected: false, isolatable: true}
+  - {address: 205.174.165.73, name: attacker-kali, role: external attacker, protected: false, isolatable: false}
+  - {address: 205.174.165.69, name: attacker-win-1, role: external attacker, protected: false, isolatable: false}
+  - {address: 205.174.165.70, name: attacker-win-2, role: external attacker, protected: false, isolatable: false}
+  - {address: 205.174.165.71, name: attacker-win-3, role: external attacker, protected: false, isolatable: false}
+# Not from the CIC page: the lab's own vulnerability scanner, added for the agent evaluation
+# (ADR 0037). Its scans are expected.
+  - {address: 192.168.10.100, name: lab-scanner, role: authorized_scanner, protected: true, isolatable: false}
