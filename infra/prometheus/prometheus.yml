@@ -41,3 +41,19 @@ scrape_configs:
     metrics_path: /metrics
     static_configs:
       - targets: ["correlator:9104"]
+
+  # The gateway runs under the `ui` profile.
+  - job_name: gateway
+    static_configs:
+      - targets: ["gateway:8000"]
+
+  # The investigator runs under the `agents` profile.
+  - job_name: agent-service
+    static_configs:
+      - targets: ["agent-service:9105"]
+
+  # The investigator on kind (`make k8s-install`), through a node port: KEDA scales on its queue
+  # depth, read from here (docs/adr/0044). Down when the kind cluster is not running.
+  - job_name: agent-service-kind
+    static_configs:
+      - targets: ["sentinelstream-control-plane:30105"]

@@ -3,6 +3,8 @@
 #   make up PROFILE=core,ops    + Prometheus, Grafana
 #   make up PROFILE=ml          MLflow (model registry)
 #   make up PROFILE=core,ops,ml,app   + the flow and log scorers and the correlator (make build first)
+#   make up PROFILE=core,agents      + the investigator (make build first)
+#   make up PROFILE=core,ml,app,agents,ui   + the gateway and the console (make demo)
 # Every service: a profile, a healthcheck, a memory limit, ports bound to 127.0.0.1.
 # Memory limits and the reasoning behind them: docs/adr/0001-compose-profiles-and-memory-budget.md
 
@@ -157,7 +159,7 @@ services:
     logging: *default-logging
 
   qdrant:
-    image: qdrant/qdrant:v1.20.4
+    image: qdrant/qdrant:v1.21.0
     profiles: ["core"]
     environment:
       QDRANT__TELEMETRY_DISABLED: "true"
@@ -312,7 +314,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 512m  # estimate until measured
+          memory: 512m  # measured 373 MiB with 300 boosting rounds (make scorer-memory); more is an estimate
     logging: *default-logging
 
   log-scorer:
@@ -354,7 +356,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 768m  # estimate until measured
+          memory: 1152m  # measured peak 887 MiB + 25% (make scorer-memory, eval/scoring/memory.md)
     logging: *default-logging
 
   correlator:
@@ -383,7 +385,160 @@ services:
     deploy:
       resources:
         limits:
-          memory: 768m  # estimate until measured
+          memory: 704m  # measured peak + 25% (make correlator-memory, eval/correlation/memory.md)
+    logging: *default-logging
+
+  # ---------------------------------------------------------------- agents
+  # The investigator. Model calls are not made from here: they wait in Postgres until a round
+  # answers them (docs/adr/0027). Actions are simulated.
+  agent-service:
+    build:
+      context: .
+      dockerfile: services/investigator/Dockerfile
+    image: sentinelstream/agent-service:dev
+    profiles: ["agents"]
+    command: ["agent-service"]
+    depends_on:
+      kafka:
+        condition: service_healthy
+        required: false
+      postgres:
+        condition: service_healthy
+        required: false
+      redis:
+        condition: service_healthy
+        required: false
+      clickhouse:
+        condition: service_healthy
+        required: false
+      qdrant:
+        condition: service_healthy
+        required: false
+    environment:
+      KAFKA_BOOTSTRAP: kafka:9092
+      SERVICE_NAME: agent-service
+      METRICS_PORT: "9105"
+      KAFKA_GROUP_INSTANCE_ID: agent-service-1
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: investigator_service # its own rights only (docs/adr/0046)
+      POSTGRES_PASSWORD: ${POSTGRES_INVESTIGATOR_PASSWORD:-}
+      POSTGRES_DB: ${POSTGRES_DB:-}
+      REDIS_URL: redis://redis:6379/0
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB:-}
+      CLICKHOUSE_AGENT_PASSWORD: ${CLICKHOUSE_AGENT_PASSWORD:-}
+      QDRANT_URL: http://qdrant:6333
+      RAG_MODEL_CACHE: /models/fastembed
+      RAG_THREADS: "4"
+      HF_HUB_OFFLINE: "1"
+      AGENT_QUARANTINE_KEY: ${AGENT_QUARANTINE_KEY:-}
+      AGENT_MAX_ACTIVE: ${AGENT_MAX_ACTIVE:-2}
+      # exchange, or scripted for `make demo` and `make e2e` (docs/adr/0035).
+      AGENT_LLM_BACKEND: ${AGENT_LLM_BACKEND:-exchange}
+      # For `make agent-load` only, and only with the scripted backend (docs/adr/0038).
+      AGENT_SCRIPTED_DELAY_S: ${AGENT_SCRIPTED_DELAY_S:-0}
+      AGENT_SCRIPTED_COST: ${AGENT_SCRIPTED_COST:-zero}
+      AGENT_SCRIPTED_CACHE: ${AGENT_SCRIPTED_CACHE:-off}
+      AGENT_BUDGET_USD_PER_HOUR: ${AGENT_BUDGET_USD_PER_HOUR:-0.50}
+      AGENT_MODEL_CHEAP: ${AGENT_MODEL_CHEAP:-claude-sonnet-5-6}
+      AGENT_MODEL_STRONG: ${AGENT_MODEL_STRONG:-claude-opus-5-6}
+      AGENT_PRICE_CHEAP_IN: ${AGENT_PRICE_CHEAP_IN:-2.0}
+      AGENT_PRICE_CHEAP_OUT: ${AGENT_PRICE_CHEAP_OUT:-10.0}
+      AGENT_PRICE_STRONG_IN: ${AGENT_PRICE_STRONG_IN:-4.0}
+      AGENT_PRICE_STRONG_OUT: ${AGENT_PRICE_STRONG_OUT:-20.0}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+      LANGFUSE_HOST: ${LANGFUSE_HOST:-https://cloud.langfuse.com}
+    volumes:
+      - ./data/models/fastembed:/models/fastembed:ro
+    ports:
+      - "127.0.0.1:9105:9105"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:9105/healthz', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 90s
+    deploy:
+      resources:
+        limits:
+          memory: 1280m  # 1.5 x the highest sample of `make agent-load`, 772.5 MiB, up to 128
+    logging: *default-logging
+
+  # ---------------------------------------------------------------- ui
+  gateway:
+    build:
+      context: .
+      dockerfile: services/gateway/Dockerfile
+    image: sentinelstream/gateway:dev
+    profiles: ["ui"]
+    command: ["gateway"]
+    depends_on:
+      kafka:
+        condition: service_healthy
+        required: false
+      postgres:
+        condition: service_healthy
+        required: false
+      redis:
+        condition: service_healthy
+        required: false
+      clickhouse:
+        condition: service_healthy
+        required: false
+    environment:
+      KAFKA_BOOTSTRAP: kafka:9092
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: gateway_service # its own rights only (docs/adr/0046)
+      POSTGRES_PASSWORD: ${POSTGRES_GATEWAY_PASSWORD:-}
+      POSTGRES_DB: ${POSTGRES_DB:-}
+      REDIS_URL: redis://redis:6379/0
+      CLICKHOUSE_HOST: clickhouse
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB:-sentinel}
+      CLICKHOUSE_GATEWAY_PASSWORD: ${CLICKHOUSE_GATEWAY_PASSWORD:-}
+      GATEWAY_JWT_SECRET: ${GATEWAY_JWT_SECRET:-}
+      GATEWAY_COOKIE_SECURE: ${GATEWAY_COOKIE_SECURE:-false}
+      GATEWAY_DOCS: ${GATEWAY_DOCS:-false}
+      LANGFUSE_HOST: ${LANGFUSE_HOST:-https://cloud.langfuse.com}
+      LANGFUSE_PROJECT_ID: ${LANGFUSE_PROJECT_ID:-}
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/healthz', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 256m  # estimate: 67 MiB idle (`make footprint`), not measured under load
+    logging: *default-logging
+
+  console:
+    build:
+      context: .
+      dockerfile: console/Dockerfile
+    image: sentinelstream/console:dev
+    profiles: ["ui"]
+    depends_on:
+      gateway:
+        condition: service_healthy
+        required: false
+    environment:
+      GATEWAY_URL: http://gateway:8000
+    ports:
+      - "127.0.0.1:3100:3100"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3100/login').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 256m  # estimate: 43 MiB idle (`make footprint`), not measured under load
     logging: *default-logging
 
 volumes:
