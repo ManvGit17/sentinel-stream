@@ -1,0 +1,132 @@
+{
+ "note": "stand-in models: not a result",
+ "overall": {
+  "seconds": 85.2,
+  "events_per_s": 422.2,
+  "batch_mean": 63.9,
+  "alerts_per_event": 0.036,
+  "share_of_batches_with_shap": 0.306,
+  "cpu_cores": 4.32,
+  "gc_gen2_collections": 0,
+  "ms_per_batch": {
+   "decode and contract check": 121.16,
+   "ONNX": 1.25,
+   "SHAP": 8.61,
+   "rest of the handler": 10.25,
+   "outside processing (poll, commit)": 10.1
+  }
+ },
+ "events_per_s_by_interval": [
+  53.5,
+  511.6,
+  280.5,
+  573.1,
+  639.4,
+  497.5,
+  510.3,
+  497.1,
+  498.9,
+  433.2,
+  395.6,
+  371.0,
+  371.0,
+  369.4,
+  383.7,
+  344.4,
+  447.8
+ ],
+ "alerts_per_event_by_interval": [
+  0.041,
+  0.007,
+  0.016,
+  0.017,
+  0.003,
+  0.014,
+  0.004,
+  0.012,
+  0.034,
+  0.031,
+  0.105,
+  0.038,
+  0.093,
+  0.075,
+  0.061,
+  0.098,
+  0.037
+ ],
+ "throttled_periods": 0,
+ "container_cpu_percent": {
+  "other-project-1": {
+   "mean": 0.3,
+   "max": 0.53
+  },
+  "other-project-2": {
+   "mean": 0.2,
+   "max": 0.33
+  },
+  "other-project-3": {
+   "mean": 77.5,
+   "max": 294.4
+  },
+  "sentinelstream-agent-service-1": {
+   "mean": 0.6,
+   "max": 2.27
+  },
+  "sentinelstream-clickhouse-1": {
+   "mean": 22.0,
+   "max": 83.43
+  },
+  "sentinelstream-console-1": {
+   "mean": 0.0,
+   "max": 0.01
+  },
+  "sentinelstream-correlator-1": {
+   "mean": 5.6,
+   "max": 16.0
+  },
+  "sentinelstream-flow-scorer-1": {
+   "mean": 423.3,
+   "max": 717.45
+  },
+  "sentinelstream-gateway-1": {
+   "mean": 6.2,
+   "max": 41.55
+  },
+  "sentinelstream-grafana-1": {
+   "mean": 10.5,
+   "max": 79.11
+  },
+  "sentinelstream-kafka-1": {
+   "mean": 210.8,
+   "max": 442.09
+  },
+  "sentinelstream-kafka-ui-1": {
+   "mean": 1.7,
+   "max": 14.98
+  },
+  "sentinelstream-log-scorer-1": {
+   "mean": 3.8,
+   "max": 63.78
+  },
+  "sentinelstream-mlflow-1": {
+   "mean": 0.3,
+   "max": 0.41
+  },
+  "sentinelstream-postgres-1": {
+   "mean": 0.5,
+   "max": 2.12
+  },
+  "sentinelstream-prometheus-1": {
+   "mean": 2.2,
+   "max": 21.41
+  },
+  "sentinelstream-qdrant-1": {
+   "mean": 0.5,
+   "max": 1.24
+  },
+  "sentinelstream-redis-1": {
+   "mean": 0.4,
+   "max": 0.88
+  }
+ }
+}
