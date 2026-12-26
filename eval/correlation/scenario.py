@@ -136,7 +136,7 @@ def restart_correlator() -> dict[str, Any]:
 
 
 def run(args: argparse.Namespace) -> int:
-    octet = random.randint(1, 254)  # noqa: S311  (an address, not a secret)
+    octet = args.octet or random.randint(1, 254)  # noqa: S311  (an address, not a secret)
     addr = addresses(octet)
     steps = plan(addr, args.only)
     run_id = uuid.uuid4().hex[:8]
@@ -205,6 +205,13 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--only", choices=["all", "s1", "s2"], default="all")
     parser.add_argument("--bootstrap", default="localhost:9094")
+    parser.add_argument(
+        "--octet",
+        type=int,
+        choices=range(1, 255),
+        metavar="1-254",
+        help="third address octet; a caller that must know the addresses in advance sets it",
+    )
     parser.add_argument(
         "--restart-correlator",
         action="store_true",
