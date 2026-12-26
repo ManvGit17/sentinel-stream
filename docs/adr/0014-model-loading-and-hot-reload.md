@@ -53,3 +53,14 @@ reproduce.
 - A bad promotion cannot take the scorers down; it shows up as a counter and a log line.
 - A reload costs one parity run (a few hundred rows) and a download; neither blocks scoring.
 - Startup needs either MLflow or a previously populated cache volume.
+
+## Update 2026-12-25: the log model runs in small batches
+
+The bundle check ran its 512 messages in one ONNX call, and serving ran up to 64. With a model of
+full size the first needs many gigabytes, so the log scorer could not have loaded the trained model.
+Both now run at most 16 rows per call (`sentinel_common.log_model.BATCH_ROWS`, the value training and
+evaluation use; it lives in the shared package because the scorer image has no training code). The
+results and the tolerances are unchanged. The memory limit comes from a measurement with random
+weights of the real size: `make scorer-memory`, `eval/scoring/memory.md`. The peak is reached while
+the old and the new model are both loaded. The flow classifier was measured with 300 boosting rounds;
+a model with many more rounds needs a new measurement.

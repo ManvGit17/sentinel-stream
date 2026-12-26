@@ -1,4 +1,4 @@
-"""Read and verify a model bundle folder (the same layout milestone 2's training writes).
+"""Read and verify a model bundle folder (the layout training writes).
 
 A bundle is refused when any file is missing or changed, when an ONNX file does not have the
 expected inputs and outputs, or when this machine's onnxruntime does not reproduce the outputs
@@ -16,9 +16,10 @@ from typing import Any
 
 import numpy as np
 import onnxruntime as ort
+from sentinel_common.log_model import BATCH_ROWS
 
 MANIFEST = "manifest.json"
-BATCH = 4096
+BATCH = 4096  # rows per run of the flow check; the log check uses BATCH_ROWS
 INT8_MIN_AGREEMENT = 0.99
 FLOAT = "tensor(float)"
 INT64 = "tensor(int64)"
@@ -129,14 +130,28 @@ def check_outputs(folder: Path, session: ort.InferenceSession, output: str) -> N
 
 
 def check_logits(folder: Path, session: ort.InferenceSession, file: str) -> None:
-    """Log model: fp32 must match the stored logits, int8 must agree with them on the class."""
+    """Log model: fp32 must match the stored logits, int8 must agree with them on the class.
+
+    BATCH_ROWS rows at a time: the whole 512-row sample at once needs far more memory than the
+    scorer has.
+    """
     recorded = read_json(folder / "parity.json")
     sample = load_sample(folder)
     expected = np.asarray(sample.pop("logits"), dtype=np.float64)
-    actual = np.asarray(run_batched(session, sample, "logits"), dtype=np.float64)
-    if "int8" in file:
-        agreement = float((expected.argmax(1) == actual.argmax(1)).mean())
+    int8 = "int8" in file
+    agreeing, worst = 0, 0.0
+    for start in range(0, len(expected), BATCH_ROWS):
+        rows = slice(start, start + BATCH_ROWS)
+        inputs = {name: value[rows] for name, value in sample.items()}
+        actual = np.asarray(session.run(["logits"], inputs)[0], dtype=np.float64)
+        stored = expected[rows]
+        if int8:
+            agreeing += int((stored.argmax(1) == actual.argmax(1)).sum())
+        else:
+            worst = max(worst, float(np.abs(stored - actual).max()))
+    if int8:
+        agreement = agreeing / len(expected)
         if agreement < INT8_MIN_AGREEMENT:
             raise BundleError(f"parity: int8 agrees with fp32 on only {agreement:.4f}")
-    elif not np.all(np.abs(expected - actual) <= recorded["fp32"]["atol"]):
-        raise BundleError(f"parity: max difference {np.abs(expected - actual).max():.3g}")
+    elif not worst <= recorded["fp32"]["atol"]:  # "not <=" also refuses NaN
+        raise BundleError(f"parity: max difference {worst:.3g}")

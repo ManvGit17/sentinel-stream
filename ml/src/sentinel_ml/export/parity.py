@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
@@ -30,13 +30,15 @@ class ParityResult:
 
 def run_onnx(onnx_path: Path, inputs: Arrays, output: str, batch: int = 4096) -> np.ndarray:
     """One named output, computed in batches."""
-    session = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
     rows = len(next(iter(inputs.values())))
-    parts = [
-        session.run([output], {k: v[i : i + batch] for k, v in inputs.items()})[0]
-        for i in range(0, rows, batch)
-    ]
-    return np.concatenate(parts)
+    batches = ({k: v[i : i + batch] for k, v in inputs.items()} for i in range(0, rows, batch))
+    return run_onnx_batches(onnx_path, batches, output)
+
+
+def run_onnx_batches(onnx_path: Path, batches: Iterable[Arrays], output: str) -> np.ndarray:
+    """One named output for ready-made batches, which may be padded to different lengths."""
+    session = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
+    return np.concatenate([session.run([output], dict(batch))[0] for batch in batches])
 
 
 def compare(

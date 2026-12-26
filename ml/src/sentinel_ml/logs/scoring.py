@@ -6,6 +6,7 @@ from typing import Any
 
 import numpy as np
 import polars as pl
+from sentinel_common.log_model import BATCH_ROWS as BATCH_ROWS  # training, import and eval use it
 
 from sentinel_ml import config, metrics
 

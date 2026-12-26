@@ -244,11 +244,9 @@ def encode(tokenizer: Tokenizer, messages: list[str]) -> dict[str, Array]:
 
 
 def log_logits(path: Path, tokenizer: Tokenizer, messages: list[str]) -> Array:
-    parts = [
-        parity.run_onnx(path, encode(tokenizer, messages[i : i + 128]), "logits")
-        for i in range(0, len(messages), 128)
-    ]
-    return np.concatenate(parts)
+    size = log_scoring.BATCH_ROWS  # as in training: int8 results depend on the batch
+    batches = [encode(tokenizer, messages[i : i + size]) for i in range(0, len(messages), size)]
+    return parity.run_onnx_batches(path, batches, "logits")
 
 
 def load_tokenizer(folder: Path) -> Tokenizer:

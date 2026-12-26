@@ -9,6 +9,7 @@ from prometheus_client import REGISTRY
 from scorers import bundle, logs
 from scorers.service import LogHandler, Publisher
 from sentinel_common import logmask
+from sentinel_common.log_model import BATCH_ROWS
 
 from tests.scorers.stubs import FakeProducer, bgl_line, load_log, make_log, raw_log, record
 from tests.scorers.test_flows import _NoDedupe
@@ -131,3 +132,61 @@ def test_probabilities_are_a_float64_softmax() -> None:
     logits = np.array([[0.0, 0.0], [10.0, -10.0]], dtype=np.float32)
     p = logs.anomaly_probability(logits)
     assert p.dtype == np.float64 and p[0] == 0.5 and p[1] < 1e-8
+
+
+class RecordingSession:
+    """Passes every call to the real session and keeps the number of rows of each."""
+
+    def __init__(self, session: Any) -> None:
+        self.session = session
+        self.rows: list[int] = []
+
+    def run(self, outputs: list[str], inputs: dict[str, Any]) -> Any:
+        self.rows.append(len(inputs["input_ids"]))
+        return self.session.run(outputs, inputs)
+
+
+def test_scoring_never_runs_more_than_batch_rows_at_once(log_dir: Path) -> None:
+    model = load_log(log_dir, cache_size=None)
+    session = RecordingSession(model.session)
+    model.session = session
+    # 40 different templates: the numbers are masked, so the words must differ.
+    lines = [("BGL", bgl_line(f"{'fatal ' if i % 3 else ''}{'ok ' * (i + 1)}")) for i in range(40)]
+    chunked, _ = model.score(lines)
+    assert session.rows == [BATCH_ROWS, BATCH_ROWS, 40 - 2 * BATCH_ROWS]
+
+    encodings = model.tokenizer.encode_batch([logmask.normalize(*line) for line in lines])
+    whole = session.session.run(
+        ["logits"],
+        {
+            "input_ids": np.array([e.ids for e in encodings], dtype=np.int64),
+            "attention_mask": np.array([e.attention_mask for e in encodings], dtype=np.int64),
+        },
+    )[0]
+    assert np.allclose(chunked, logs.anomaly_probability(whole), rtol=0, atol=1e-12)
+
+
+@pytest.mark.parametrize("file", ["model_fp32.onnx", "model_int8.onnx"])
+def test_the_bundle_check_runs_in_batches_too(tmp_path: Path, file: str) -> None:
+    folder = make_log(tmp_path / "log")
+    sample = bundle.load_sample(folder)
+    repeated: dict[str, Any] = {k: np.concatenate([v] * 12) for k, v in sample.items()}  # 36 rows
+    np.savez(folder / "parity_sample.npz", **repeated)
+    session = RecordingSession(bundle.open_session(folder / file, 1))
+    bundle.check_logits(folder, session, file)
+    assert session.rows == [BATCH_ROWS, BATCH_ROWS, 36 - 2 * BATCH_ROWS]
+
+
+@pytest.mark.parametrize(
+    ("file", "message"), [("model_fp32.onnx", "max difference"), ("model_int8.onnx", "agrees")]
+)
+def test_a_difference_in_a_later_batch_is_still_refused(
+    tmp_path: Path, file: str, message: str
+) -> None:
+    folder = make_log(tmp_path / "log")
+    sample = bundle.load_sample(folder)
+    repeated: dict[str, Any] = {k: np.concatenate([v] * 12) for k, v in sample.items()}
+    repeated["logits"][-1] = repeated["logits"][-1][::-1] + 1.0  # only the last batch differs
+    np.savez(folder / "parity_sample.npz", **repeated)
+    with pytest.raises(bundle.BundleError, match=message):
+        bundle.check_logits(folder, bundle.open_session(folder / file, 1), file)

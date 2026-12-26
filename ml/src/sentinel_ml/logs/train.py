@@ -111,19 +111,20 @@ def batch_inputs(tokenizer: Any, messages: list[str], max_length: int) -> dict[s
 
 
 def onnx_logits(path: Path, tokenizer: Any, messages: list[str], max_length: int) -> Array:
-    parts = [
-        parity.run_onnx(path, batch_inputs(tokenizer, messages[i : i + 128], max_length), "logits")
-        for i in range(0, len(messages), 128)
+    size = scoring.BATCH_ROWS
+    batches = [
+        batch_inputs(tokenizer, messages[i : i + size], max_length)
+        for i in range(0, len(messages), size)
     ]
-    return np.concatenate(parts)
+    return parity.run_onnx_batches(path, batches, "logits")
 
 
 @torch.no_grad()
 def native_logits(model: nn.Module, tokenizer: Any, messages: list[str], max_length: int) -> Array:
     device = next(model.parameters()).device
     parts = []
-    for start in range(0, len(messages), 128):
-        inputs = batch_inputs(tokenizer, messages[start : start + 128], max_length)
+    for start in range(0, len(messages), scoring.BATCH_ROWS):
+        inputs = batch_inputs(tokenizer, messages[start : start + scoring.BATCH_ROWS], max_length)
         tensors = {k: torch.from_numpy(v).to(device) for k, v in inputs.items()}
         parts.append(model(**tensors).logits.float().cpu().numpy())
     return np.concatenate(parts)
@@ -266,9 +267,18 @@ def run(data: Path, out: Path, dry: bool) -> Stages:
         sample = messages[:PARITY_ROWS]
         model = load_best()
         inputs = batch_inputs(tokenizer, sample, max_length)
+        size = scoring.BATCH_ROWS
         with torch.no_grad():
-            expected = model(**{k: torch.from_numpy(v) for k, v in inputs.items()}).logits.numpy()
-        fp32 = parity.compare(expected, parity.run_onnx(onnx_fp32, inputs, "logits"), FP32_ATOL)
+            expected = np.concatenate(
+                [
+                    model(**{k: torch.from_numpy(v[i : i + size]) for k, v in inputs.items()})
+                    .logits.float()
+                    .numpy()
+                    for i in range(0, len(sample), size)
+                ]
+            )
+        exported = parity.run_onnx(onnx_fp32, inputs, "logits", size)
+        fp32 = parity.compare(expected, exported, FP32_ATOL)
 
         fp32_logits = onnx_logits(onnx_fp32, tokenizer, messages, max_length)
         int8_logits = onnx_logits(onnx_int8, tokenizer, messages, max_length)

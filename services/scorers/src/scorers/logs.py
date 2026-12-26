@@ -15,6 +15,7 @@ from typing import Any
 
 import numpy as np
 from sentinel_common import logmask
+from sentinel_common.log_model import BATCH_ROWS
 from tokenizers import Tokenizer
 
 from scorers import bundle, metrics
@@ -103,12 +104,17 @@ class LogModel:
         return np.array([found[key] for key in keys], dtype=np.float64), seconds
 
     def _run(self, messages: list[str]) -> tuple[Array, float]:
-        encodings = self.tokenizer.encode_batch(messages)
-        ids = np.array([e.ids for e in encodings], dtype=np.int64)
-        mask = np.array([e.attention_mask for e in encodings], dtype=np.int64)
-        started = time.perf_counter()
-        logits = self.session.run(["logits"], {"input_ids": ids, "attention_mask": mask})[0]
-        return anomaly_probability(np.asarray(logits)), time.perf_counter() - started
+        """BATCH_ROWS messages per ONNX call, padded per call as in training and evaluation."""
+        parts, seconds = [], 0.0
+        for start in range(0, len(messages), BATCH_ROWS):
+            encodings = self.tokenizer.encode_batch(messages[start : start + BATCH_ROWS])
+            ids = np.array([e.ids for e in encodings], dtype=np.int64)
+            mask = np.array([e.attention_mask for e in encodings], dtype=np.int64)
+            started = time.perf_counter()
+            logits = self.session.run(["logits"], {"input_ids": ids, "attention_mask": mask})[0]
+            seconds += time.perf_counter() - started
+            parts.append(anomaly_probability(np.asarray(logits)))
+        return np.concatenate(parts), seconds
 
 
 def load_model(

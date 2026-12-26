@@ -20,6 +20,7 @@ from mlflow.exceptions import MlflowException
 
 from sentinel_ml import bundle, config
 from sentinel_ml.export import parity
+from sentinel_ml.logs.scoring import BATCH_ROWS
 from sentinel_ml.stages import read_json
 
 log = logging.getLogger("registry")
@@ -48,8 +49,8 @@ def recheck_parity(folder: Path) -> list[parity.ParityResult]:
     if "logits" in sample:
         expected = sample.pop("logits")
         atol = recorded["fp32"]["atol"]
-        fp32 = parity.run_onnx(folder / "model_fp32.onnx", sample, "logits")
-        int8 = parity.run_onnx(folder / "model_int8.onnx", sample, "logits")
+        fp32 = parity.run_onnx(folder / "model_fp32.onnx", sample, "logits", BATCH_ROWS)
+        int8 = parity.run_onnx(folder / "model_int8.onnx", sample, "logits", BATCH_ROWS)
         agreement = float((fp32.argmax(1) == int8.argmax(1)).mean())
         if agreement < 0.99:
             raise SystemExit(f"int8 agrees with fp32 on only {agreement:.4f} of the sample")
