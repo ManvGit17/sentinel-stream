@@ -1,0 +1,116 @@
+# Defaults: only the flow scorer is on. Kafka and the data stores are not part of this chart; the
+# namespace needs Services named kafka, redis, mlflow and so on (docs/adr/0042). For local images
+# and the demo see values-kind.yaml, for the smoke test values-ci.yaml, for everything values-all.yaml.
+
+image:
+  # Image = prefix + service image name + ":" + tag. Published: ghcr.io/<owner>/sentinelstream-
+  prefix: sentinelstream/
+  tag: dev
+  pullPolicy: IfNotPresent
+
+# The Secret is created by `make k8s-install` from .env; the chart only names it.
+secretName: sentinelstream-env
+
+# Non-secret addresses and settings shared by the services (a ConfigMap).
+config:
+  kafkaBootstrap: kafka:9092
+  redisUrl: redis://redis:6379/0
+  mlflowTrackingUri: http://mlflow:5000
+  postgresHost: postgres
+  clickhouseHost: clickhouse
+  qdrantUrl: http://qdrant:6333
+  prometheusUrl: http://prometheus:9090
+
+models:
+  source: mlflow  # or dir: bundle folders under hostPath (the CI smoke test)
+  alias: production
+  # Stand-ins by default, as in Compose (docs/adr/0014).
+  flowClf: dryrun-flow-clf
+  flowAe: dryrun-flow-ae
+  logClf: dryrun-log-clf
+  # source: dir only. A path on the node with the folders flow-clf, flow-ae and log-clf.
+  hostPath: ""
+
+flowScorer:
+  enabled: true
+  port: 9102
+  replicas: 1  # used only when autoscaling is off
+  # Static membership: a pod back within this time keeps its partitions (docs/adr/0043).
+  # 45 s is also librdkafka's default session.timeout.ms; the value is documented, not set twice.
+  assignor: cooperative-sticky
+  resources:
+    requests: {cpu: 100m, memory: 96Mi}
+    limits: {memory: 512Mi}
+  autoscaling:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 6  # = partitions of raw.flows (tests/k8s/test_chart_values.py checks it)
+    lagThreshold: 500
+    pollingInterval: 10
+    cooldownPeriod: 60
+    scaleDownStabilizationSeconds: 60
+
+logScorer:
+  enabled: false
+  port: 9103
+  replicas: 1
+  assignor: cooperative-sticky
+  resources:
+    requests: {cpu: 100m, memory: 512Mi}
+    limits: {memory: 1152Mi}
+  autoscaling:
+    enabled: true
+    minReplicas: 1
+    maxReplicas: 6  # = partitions of raw.logs
+    lagThreshold: 500
+    pollingInterval: 10
+    cooldownPeriod: 60
+    scaleDownStabilizationSeconds: 60
+
+agentService:
+  enabled: false
+  port: 9105
+  replicas: 1
+  # Above 0: also publish /metrics on this node port, for a Prometheus outside the cluster.
+  metricsNodePort: 0
+  llmBackend: exchange  # or scripted: fixed rules, not a model (docs/adr/0035)
+  maxActive: 2
+  budgetUsdPerHour: "0.50"
+  # A path on the node with the fastembed models `make rag-index` downloads.
+  modelsHostPath: /sentinelstream/models/fastembed
+  resources:
+    requests: {cpu: 200m, memory: 512Mi}
+    limits: {memory: 1280Mi}
+  autoscaling:
+    enabled: true
+    minReplicas: 1
+    # Keep at 1. A second investigator replica re-runs what the first is working on: taking an
+    # incident is not atomic, and a starting replica resumes every `running` row (docs/adr/0044).
+    maxReplicas: 1
+    queueDepthThreshold: 10
+    pollingInterval: 15
+    cooldownPeriod: 60
+    scaleDownStabilizationSeconds: 60
+
+correlator:
+  enabled: false
+  port: 9104
+  resources:
+    # From eval/correlation/memory.md: the peak after the scenario stage, and the overall peak + 25%.
+    requests: {cpu: 200m, memory: 512Mi}
+    limits: {memory: 704Mi}
+
+gateway:
+  enabled: false
+  port: 8000
+  cookieSecure: "false"
+  resources:
+    requests: {cpu: 50m, memory: 96Mi}
+    limits: {memory: 256Mi}
+
+console:
+  enabled: false
+  port: 3100
+  resources:
+    requests: {cpu: 50m, memory: 64Mi}
+    limits: {memory: 256Mi}

@@ -1,0 +1,3 @@
+{{- if .Values.flowScorer.enabled }}
+{{ include "sentinelstream.scorer" (dict "root" $ "name" "flow-scorer" "values" .Values.flowScorer) }}
+{{- end }}

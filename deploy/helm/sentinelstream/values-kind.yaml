@@ -1,0 +1,10 @@
+# The local demo (`make k8s-install`): the scorers and the investigator on kind, everything else in
+# Compose. The Compose profiles app and agents must be down: both copies would share one group.
+flowScorer:
+  enabled: true
+logScorer:
+  enabled: true
+agentService:
+  enabled: true
+  llmBackend: scripted
+  metricsNodePort: 30105  # scraped by the Compose Prometheus (infra/prometheus/prometheus.yml)

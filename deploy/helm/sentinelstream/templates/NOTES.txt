@@ -1,0 +1,6 @@
+SentinelStream {{ .Chart.Version }} in namespace {{ .Release.Namespace }}.
+
+  make k8s-status        pods, ScaledObjects and the connection check
+  make k8s-scale-demo    measure the flow scorer scaling on consumer lag
+
+The Compose profiles app and agents must stay down while this release runs.

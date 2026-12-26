@@ -1,0 +1,7 @@
+apiVersion: v2
+name: sentinelstream
+description: The SentinelStream app services. Kafka and the data stores are reached by name and run elsewhere.
+type: application
+version: 0.1.0
+appVersion: "0.0.0"  # the root pyproject.toml's version
+kubeVersion: ">=1.34.0-0"

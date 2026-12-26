@@ -1,0 +1,36 @@
+{{- $urls := list }}
+{{- if .Values.flowScorer.enabled }}{{ $urls = append $urls (printf "http://flow-scorer:%v/healthz" .Values.flowScorer.port) }}{{ end }}
+{{- if .Values.logScorer.enabled }}{{ $urls = append $urls (printf "http://log-scorer:%v/healthz" .Values.logScorer.port) }}{{ end }}
+{{- if .Values.agentService.enabled }}{{ $urls = append $urls (printf "http://agent-service:%v/healthz" .Values.agentService.port) }}{{ end }}
+{{- if .Values.correlator.enabled }}{{ $urls = append $urls (printf "http://correlator:%v/healthz" .Values.correlator.port) }}{{ end }}
+{{- if .Values.gateway.enabled }}{{ $urls = append $urls (printf "http://gateway:%v/healthz" .Values.gateway.port) }}{{ end }}
+{{- if .Values.console.enabled }}{{ $urls = append $urls (printf "http://console:%v/login" .Values.console.port) }}{{ end }}
+apiVersion: v1
+kind: Pod
+metadata:
+  name: healthz-test
+  labels:
+    {{- include "sentinelstream.labels" (dict "root" $ "name" "healthz-test") | nindent 4 }}
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  {{- include "sentinelstream.podSpec" (dict "uid" 10001) | nindent 2 }}
+  restartPolicy: Never
+  containers:
+    - name: healthz
+      {{- include "sentinelstream.image" (dict "root" $ "image" "scorers") | nindent 6 }}
+      command:
+        - python
+        - -c
+        - |
+          import sys, urllib.request
+          for url in sys.argv[1:]:
+              print(url, urllib.request.urlopen(url, timeout=5).status)
+        {{- range $urls }}
+        - {{ . }}
+        {{- end }}
+      {{- include "sentinelstream.containerSecurity" . | nindent 6 }}
+      resources:
+        requests: {cpu: 10m, memory: 32Mi}
+        limits: {memory: 64Mi}

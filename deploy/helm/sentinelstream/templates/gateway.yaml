@@ -1,0 +1,61 @@
+{{- if .Values.gateway.enabled }}
+{{- $v := .Values.gateway }}
+{{- $label := dict "root" $ "name" "gateway" }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway
+  labels:
+    {{- include "sentinelstream.labels" $label | nindent 4 }}
+spec:
+  selector:
+    {{- include "sentinelstream.selector" $label | nindent 4 }}
+  ports:
+    - {name: http, port: {{ $v.port }}, targetPort: http}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  labels:
+    {{- include "sentinelstream.labels" $label | nindent 4 }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      {{- include "sentinelstream.selector" $label | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "sentinelstream.labels" $label | nindent 8 }}
+      annotations:
+        {{- include "sentinelstream.podAnnotations" (dict "root" $ "port" $v.port) | nindent 8 }}
+    spec:
+      {{- include "sentinelstream.podSpec" (dict "uid" 10001) | nindent 6 }}
+      containers:
+        - name: gateway
+          {{- include "sentinelstream.image" (dict "root" $ "image" "gateway") | nindent 10 }}
+          command: ["gateway"]
+          envFrom:
+            - configMapRef: {name: sentinelstream-config}
+          env:
+            - {name: GATEWAY_COOKIE_SECURE, value: {{ $v.cookieSecure | quote }}}
+            - {name: POSTGRES_USER, value: gateway_service}
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secretName }}
+                  key: POSTGRES_GATEWAY_PASSWORD
+            {{- include "sentinelstream.secretEnv" (dict "root" $ "keys" (list "POSTGRES_DB" "CLICKHOUSE_DB" "CLICKHOUSE_GATEWAY_PASSWORD" "GATEWAY_JWT_SECRET")) | nindent 12 }}
+            {{- include "sentinelstream.secretEnv" (dict "root" $ "optional" true "keys" (list "LANGFUSE_HOST" "LANGFUSE_PROJECT_ID")) | nindent 12 }}
+          ports:
+            - {name: http, containerPort: {{ $v.port }}}
+          {{- include "sentinelstream.probes" (dict "path" "/healthz" "startupSeconds" 90) | nindent 10 }}
+          {{- include "sentinelstream.containerSecurity" . | nindent 10 }}
+          resources:
+            {{- toYaml $v.resources | nindent 12 }}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - {name: tmp, emptyDir: {}}
+{{- end }}

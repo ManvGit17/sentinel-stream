@@ -1,0 +1,86 @@
+{{- if .Values.agentService.enabled }}
+{{- $v := .Values.agentService }}
+{{- $label := dict "root" $ "name" "agent-service" }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: agent-service
+  labels:
+    {{- include "sentinelstream.labels" $label | nindent 4 }}
+spec:
+  {{- if $v.metricsNodePort }}
+  type: NodePort
+  {{- end }}
+  selector:
+    {{- include "sentinelstream.selector" $label | nindent 4 }}
+  ports:
+    - name: http
+      port: {{ $v.port }}
+      targetPort: http
+      {{- if $v.metricsNodePort }}
+      nodePort: {{ $v.metricsNodePort }}
+      {{- end }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent-service
+  labels:
+    {{- include "sentinelstream.labels" $label | nindent 4 }}
+spec:
+  {{- if not $v.autoscaling.enabled }}
+  replicas: {{ $v.replicas }}
+  {{- end }}
+  # Never two at once, not even during an update (docs/adr/0044).
+  strategy: {type: Recreate}
+  selector:
+    matchLabels:
+      {{- include "sentinelstream.selector" $label | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "sentinelstream.labels" $label | nindent 8 }}
+      annotations:
+        {{- include "sentinelstream.podAnnotations" (dict "root" $ "port" $v.port) | nindent 8 }}
+    spec:
+      {{- include "sentinelstream.podSpec" (dict "uid" 10001) | nindent 6 }}
+      terminationGracePeriodSeconds: 60
+      containers:
+        - name: agent-service
+          {{- include "sentinelstream.image" (dict "root" $ "image" "agent-service") | nindent 10 }}
+          command: ["agent-service"]
+          envFrom:
+            - configMapRef: {name: sentinelstream-config}
+          env:
+            - {name: SERVICE_NAME, value: agent-service}
+            - {name: METRICS_PORT, value: {{ $v.port | quote }}}
+            # No static membership: a Deployment's pod names change, so an id made from one would
+            # only leave a dead member behind until its session times out.
+            - {name: RAG_MODEL_CACHE, value: /models/fastembed}
+            - {name: RAG_THREADS, value: "4"}
+            - {name: HF_HUB_OFFLINE, value: "1"}
+            - {name: AGENT_LLM_BACKEND, value: {{ $v.llmBackend | quote }}}
+            - {name: AGENT_MAX_ACTIVE, value: {{ $v.maxActive | quote }}}
+            - {name: AGENT_BUDGET_USD_PER_HOUR, value: {{ $v.budgetUsdPerHour | quote }}}
+            - {name: POSTGRES_USER, value: investigator_service}
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.secretName }}
+                  key: POSTGRES_INVESTIGATOR_PASSWORD
+            {{- include "sentinelstream.secretEnv" (dict "root" $ "keys" (list "POSTGRES_DB" "CLICKHOUSE_DB" "CLICKHOUSE_AGENT_PASSWORD" "AGENT_QUARANTINE_KEY")) | nindent 12 }}
+            {{- include "sentinelstream.secretEnv" (dict "root" $ "optional" true "keys" (list "LANGFUSE_PUBLIC_KEY" "LANGFUSE_SECRET_KEY" "LANGFUSE_HOST")) | nindent 12 }}
+          ports:
+            - {name: http, containerPort: {{ $v.port }}}
+          {{- include "sentinelstream.probes" (dict "path" "/healthz" "startupSeconds" 240) | nindent 10 }}
+          {{- include "sentinelstream.containerSecurity" . | nindent 10 }}
+          resources:
+            {{- toYaml $v.resources | nindent 12 }}
+          volumeMounts:
+            - {name: fastembed, mountPath: /models/fastembed, readOnly: true}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: fastembed
+          hostPath: {path: {{ $v.modelsHostPath }}, type: Directory}
+        - {name: tmp, emptyDir: {}}
+{{- end }}

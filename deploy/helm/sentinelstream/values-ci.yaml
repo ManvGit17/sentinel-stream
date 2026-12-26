@@ -1,0 +1,11 @@
+# The CI smoke test: one flow scorer with stub models from a folder; no KEDA, no MLflow.
+models:
+  source: dir
+  hostPath: /sentinelstream/models/stub
+flowScorer:
+  enabled: true
+  resources:
+    requests: {cpu: 50m, memory: 64Mi}
+    limits: {memory: 256Mi}
+  autoscaling:
+    enabled: false

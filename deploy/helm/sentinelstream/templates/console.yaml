@@ -1,0 +1,51 @@
+{{- if .Values.console.enabled }}
+{{- $v := .Values.console }}
+{{- $label := dict "root" $ "name" "console" }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: console
+  labels:
+    {{- include "sentinelstream.labels" $label | nindent 4 }}
+spec:
+  selector:
+    {{- include "sentinelstream.selector" $label | nindent 4 }}
+  ports:
+    - {name: http, port: {{ $v.port }}, targetPort: http}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: console
+  labels:
+    {{- include "sentinelstream.labels" $label | nindent 4 }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      {{- include "sentinelstream.selector" $label | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "sentinelstream.labels" $label | nindent 8 }}
+    spec:
+      {{- include "sentinelstream.podSpec" (dict "uid" 1000) | nindent 6 }}
+      containers:
+        - name: console
+          {{- include "sentinelstream.image" (dict "root" $ "image" "console") | nindent 10 }}
+          env:
+            - {name: GATEWAY_URL, value: "http://gateway:{{ .Values.gateway.port }}"}
+          ports:
+            - {name: http, containerPort: {{ $v.port }}}
+          # The console has no /healthz of its own; the login page is public (as in Compose).
+          {{- include "sentinelstream.probes" (dict "path" "/login" "startupSeconds" 90) | nindent 10 }}
+          {{- include "sentinelstream.containerSecurity" . | nindent 10 }}
+          resources:
+            {{- toYaml $v.resources | nindent 12 }}
+          volumeMounts:
+            - {name: next-cache, mountPath: /app/.next/cache}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - {name: next-cache, emptyDir: {}}
+        - {name: tmp, emptyDir: {}}
+{{- end }}

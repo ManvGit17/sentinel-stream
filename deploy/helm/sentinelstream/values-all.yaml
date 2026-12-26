@@ -1,0 +1,7 @@
+# Every service on. `make helm-lint` checks it; the local demo does not run it (memory).
+flowScorer: {enabled: true}
+logScorer: {enabled: true}
+agentService: {enabled: true}
+correlator: {enabled: true}
+gateway: {enabled: true}
+console: {enabled: true}

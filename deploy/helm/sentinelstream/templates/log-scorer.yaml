@@ -1,0 +1,3 @@
+{{- if .Values.logScorer.enabled }}
+{{ include "sentinelstream.scorer" (dict "root" $ "name" "log-scorer" "values" .Values.logScorer) }}
+{{- end }}

@@ -1,0 +1,67 @@
+{{/* KEDA runs in its own namespace, so it needs full names (docs/adr/0042). */}}
+{{- define "sentinelstream.kafkaScaler" -}}
+{{- $a := .values.autoscaling -}}
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: {{ .name }}
+  labels:
+    {{- include "sentinelstream.labels" . | nindent 4 }}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: StatefulSet, name: {{ .name }}}
+  minReplicaCount: {{ $a.minReplicas }}
+  maxReplicaCount: {{ $a.maxReplicas }}
+  pollingInterval: {{ $a.pollingInterval }}
+  cooldownPeriod: {{ $a.cooldownPeriod }}
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleDown:
+          stabilizationWindowSeconds: {{ $a.scaleDownStabilizationSeconds }}
+  triggers:
+    - type: kafka
+      metadata:
+        bootstrapServers: "{{ (split ":" .root.Values.config.kafkaBootstrap)._0 }}.{{ .root.Release.Namespace }}.svc.cluster.local:{{ (split ":" .root.Values.config.kafkaBootstrap)._1 }}"
+        consumerGroup: {{ .name }}
+        topic: {{ .topic }}
+        lagThreshold: {{ $a.lagThreshold | quote }}
+        offsetResetPolicy: earliest  # as the scorers' auto.offset.reset
+        # Kafka 4 dropped the oldest protocol versions, so the scaler's default (1.0.0) is too old.
+        version: "2.8.0"
+{{- end }}
+{{- if and .Values.flowScorer.enabled .Values.flowScorer.autoscaling.enabled }}
+{{ include "sentinelstream.kafkaScaler" (dict "root" $ "name" "flow-scorer" "topic" "raw.flows" "values" .Values.flowScorer) }}
+{{- end }}
+{{- if and .Values.logScorer.enabled .Values.logScorer.autoscaling.enabled }}
+---
+{{ include "sentinelstream.kafkaScaler" (dict "root" $ "name" "log-scorer" "topic" "raw.logs" "values" .Values.logScorer) }}
+{{- end }}
+{{- if and .Values.agentService.enabled .Values.agentService.autoscaling.enabled }}
+{{- $a := .Values.agentService.autoscaling }}
+---
+# Admission-queue depth, not Kafka lag: intake empties the topic at once and the work waits in a
+# Redis sorted set, which KEDA's Redis scaler cannot count (docs/adr/0044).
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: agent-service
+  labels:
+    {{- include "sentinelstream.labels" (dict "root" $ "name" "agent-service") | nindent 4 }}
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: agent-service}
+  minReplicaCount: {{ $a.minReplicas }}
+  maxReplicaCount: {{ $a.maxReplicas }}
+  pollingInterval: {{ $a.pollingInterval }}
+  cooldownPeriod: {{ $a.cooldownPeriod }}
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleDown:
+          stabilizationWindowSeconds: {{ $a.scaleDownStabilizationSeconds }}
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: {{ .Values.config.prometheusUrl | replace "//prometheus:" (printf "//prometheus.%s.svc.cluster.local:" .Release.Namespace) | quote }}
+        query: max(inv_queue_depth)
+        threshold: {{ $a.queueDepthThreshold | quote }}
+{{- end }}

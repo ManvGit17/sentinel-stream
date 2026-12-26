@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: sentinelstream-config
+  labels:
+    {{- include "sentinelstream.labels" (dict "root" $ "name" "config") | nindent 4 }}
+data:
+  KAFKA_BOOTSTRAP: {{ .Values.config.kafkaBootstrap | quote }}
+  REDIS_URL: {{ .Values.config.redisUrl | quote }}
+  MLFLOW_TRACKING_URI: {{ .Values.config.mlflowTrackingUri | quote }}
+  POSTGRES_HOST: {{ .Values.config.postgresHost | quote }}
+  CLICKHOUSE_HOST: {{ .Values.config.clickhouseHost | quote }}
+  QDRANT_URL: {{ .Values.config.qdrantUrl | quote }}
+  MODEL_SOURCE: {{ .Values.models.source | quote }}
+  MODEL_ALIAS: {{ .Values.models.alias | quote }}
+  FLOW_CLF_MODEL: {{ .Values.models.flowClf | quote }}
+  FLOW_AE_MODEL: {{ .Values.models.flowAe | quote }}
+  LOG_CLF_MODEL: {{ .Values.models.logClf | quote }}

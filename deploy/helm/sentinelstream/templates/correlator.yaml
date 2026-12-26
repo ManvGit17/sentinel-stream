@@ -1,0 +1,55 @@
+{{- if .Values.correlator.enabled }}
+{{- $v := .Values.correlator }}
+{{- $label := dict "root" $ "name" "correlator" }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: correlator
+  labels:
+    {{- include "sentinelstream.labels" $label | nindent 4 }}
+spec:
+  selector:
+    {{- include "sentinelstream.selector" $label | nindent 4 }}
+  ports:
+    - {name: http, port: {{ $v.port }}, targetPort: http}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: correlator
+  labels:
+    {{- include "sentinelstream.labels" $label | nindent 4 }}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels:
+      {{- include "sentinelstream.selector" $label | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "sentinelstream.labels" $label | nindent 8 }}
+      annotations:
+        {{- include "sentinelstream.podAnnotations" (dict "root" $ "port" $v.port) | nindent 8 }}
+    spec:
+      {{- include "sentinelstream.podSpec" (dict "uid" 10002) | nindent 6 }}
+      terminationGracePeriodSeconds: 60
+      containers:
+        - name: correlator
+          {{- include "sentinelstream.image" (dict "root" $ "image" "correlator") | nindent 10 }}
+          envFrom:
+            - configMapRef: {name: sentinelstream-config}
+          ports:
+            - {name: http, containerPort: {{ $v.port }}}
+          {{- include "sentinelstream.probes" (dict "path" "/healthz" "startupSeconds" 180) | nindent 10 }}
+          {{- include "sentinelstream.containerSecurity" . | nindent 10 }}
+          resources:
+            {{- toYaml $v.resources | nindent 12 }}
+          volumeMounts:
+            - {name: state, mountPath: /var/lib/correlator}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        # Kafka Streams rebuilds its stores from the changelog topics after a restart.
+        - {name: state, emptyDir: {}}
+        - {name: tmp, emptyDir: {}}
+{{- end }}
