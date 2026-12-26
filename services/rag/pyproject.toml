@@ -1,0 +1,22 @@
+[project]
+name = "rag"
+version = "0.0.0"
+description = "Knowledge base: ATT&CK, Sigma and KEV documents, hybrid retrieval in Qdrant, reranking."
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "sentinel-common",
+    "qdrant-client==1.21.0",
+    "fastembed==0.10.0",
+    "PyYAML==6.0.5",
+]
+
+[tool.uv.sources]
+sentinel-common = { workspace = true }
+
+[project.scripts]
+rag-index = "rag.cli:main_index"
+rag-search = "rag.cli:main_search"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"

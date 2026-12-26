@@ -10,7 +10,10 @@ WORKDIR /app
 # the pyproject.toml of every workspace member to read the lock.
 COPY pyproject.toml uv.lock ./
 COPY services/common/pyproject.toml services/common/pyproject.toml
+COPY services/gateway/pyproject.toml services/gateway/pyproject.toml
+COPY services/investigator/pyproject.toml services/investigator/pyproject.toml
 COPY services/replayer/pyproject.toml services/replayer/pyproject.toml
+COPY services/rag/pyproject.toml services/rag/pyproject.toml
 COPY services/scorers/pyproject.toml services/scorers/pyproject.toml
 COPY ml/pyproject.toml ml/pyproject.toml
 RUN uv sync --frozen --no-dev --no-install-workspace --package scorers

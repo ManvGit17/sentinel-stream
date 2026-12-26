@@ -19,6 +19,12 @@ dev = [
     "scorers",
     "fakeredis==2.41.0",
     "onnx==1.24.0",
+    "rag",
+    "investigator",
+    "gateway",
+    "httpx==0.29.0",
+    "types-PyYAML==6.0.12.20261223",
+    "psutil==7.2.2",
 ]
 # Training and model tooling (`make ml-sync`). Left out of the default sync to keep it light.
 ml = [
@@ -27,18 +33,23 @@ ml = [
     "nbformat==5.11.1",
     "ipykernel==7.4.0",
 ]
+# The RAGAS judge (`make eval-rag-judge`). Heavy (langchain, datasets), so never in the default sync.
+rag-eval = ["ragas==0.4.4"]
 
 [tool.uv]
 # The root is a workspace, not a package. Services join as members as they are added.
 package = false
 
 [tool.uv.workspace]
-members = ["services/common", "services/replayer", "services/scorers", "ml"]
+members = ["services/common", "services/replayer", "services/scorers", "services/rag", "services/investigator", "services/gateway", "ml"]
 
 [tool.uv.sources]
 sentinel-common = { workspace = true }
 replayer = { workspace = true }
 scorers = { workspace = true }
+rag = { workspace = true }
+investigator = { workspace = true }
+gateway = { workspace = true }
 sentinel-ml = { workspace = true }
 torch = { index = "pytorch-cpu" }
 
@@ -67,8 +78,8 @@ python_version = "3.13"
 strict = true
 # Test helpers are imported as tests.scorers.stubs, so files map to module names from these roots.
 explicit_package_bases = true
-mypy_path = [".","services/common/src", "services/replayer/src", "services/scorers/src", "ml/src"]
-files = ["scripts", "eval", "tests", "services/common/src", "services/replayer/src", "services/scorers/src", "ml/src"]
+mypy_path = [".","services/common/src", "services/replayer/src", "services/scorers/src", "services/rag/src", "services/investigator/src", "services/gateway/src", "ml/src"]
+files = ["scripts", "eval", "tests", "services/common/src", "services/replayer/src", "services/scorers/src", "services/rag/src", "services/investigator/src", "services/gateway/src", "ml/src"]
 
 [[tool.mypy.overrides]]
 # These libraries ship no type stubs.
@@ -79,14 +90,17 @@ module = [
     "imblearn.*",
     "sklearn.*",
     "onnxruntime.*",
+    "psutil",
+    "ragas.*",
 ]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-addopts = "-q -m 'not integration and not ml' -p tests.scorers.stubs"
+addopts = "-q -m 'not integration and not ml and not rag_eval' -p tests.scorers.stubs"
 markers = [
     "integration: needs `make up PROFILE=core` running",
     "ml: needs `uv sync --group ml`",
+    "rag_eval: needs `uv sync --group rag-eval`",
 ]
