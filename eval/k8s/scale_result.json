@@ -1,0 +1,840 @@
+{
+  "started_at": "2026-12-25T09:24:04+00:00",
+  "args": "",
+  "stand_in_models": true,
+  "model_versions": [
+    "dryrun-flow-ae@3",
+    "dryrun-flow-clf@3"
+  ],
+  "low_eps": 100,
+  "low_s": 60,
+  "high_eps": 2000,
+  "high_s": 180,
+  "load_start_s": 72.1,
+  "load_end_s": 271.7,
+  "sent": 227071,
+  "sent_eps": 1137.6,
+  "sample_gap_s": 14.9,
+  "timeline": {
+    "first_scale_up_s": -17.3,
+    "peak_replicas": 6,
+    "peak_ready": 6,
+    "peak_replicas_s": 60.5,
+    "all_ready_s": 86.7,
+    "peak_lag": 186111,
+    "drained_after_load_s": 378.5,
+    "drain_rate_eps": 484.1,
+    "back_to_min_after_load_s": 443.0,
+    "back_to_min_after_drain_s": 64.5
+  },
+  "rebalances": {
+    "events": {
+      "assigned": 22,
+      "revoked": 11,
+      "lost": 0
+    },
+    "revocations_keeping_partitions": 6,
+    "revocations_taking_everything": 0,
+    "revocations_at_shutdown": 5,
+    "cooperative": true
+  },
+  "pods_seen": 6,
+  "restarts": 0,
+  "scaler": {
+    "min_replicas": 1,
+    "max_replicas": 6,
+    "lag_threshold": 500,
+    "polling_interval_s": 10,
+    "scale_down_stabilization_s": 60
+  },
+  "containers": {
+    "sentinelstream-control-plane": {
+      "samples": 146,
+      "cpu_mean": 1431.4,
+      "cpu_max": 2267.14,
+      "mem_mean_mib": 2640.0,
+      "mem_max_mib": 2860.0
+    },
+    "sentinelstream-kafka-1": {
+      "samples": 146,
+      "cpu_mean": 229.2,
+      "cpu_max": 621.47,
+      "mem_mean_mib": 609.0,
+      "mem_max_mib": 748.3
+    },
+    "sentinelstream-clickhouse-1": {
+      "samples": 146,
+      "cpu_mean": 28.7,
+      "cpu_max": 277.37,
+      "mem_mean_mib": 135.7,
+      "mem_max_mib": 169.8
+    },
+    "sentinelstream-mlflow-1": {
+      "samples": 146,
+      "cpu_mean": 9.6,
+      "cpu_max": 139.61,
+      "mem_mean_mib": 64.6,
+      "mem_max_mib": 80.2
+    },
+    "sentinelstream-prometheus-1": {
+      "samples": 146,
+      "cpu_mean": 5.3,
+      "cpu_max": 63.05,
+      "mem_mean_mib": 113.5,
+      "mem_max_mib": 119.4
+    },
+    "sentinelstream-grafana-1": {
+      "samples": 146,
+      "cpu_mean": 10.9,
+      "cpu_max": 168.88,
+      "mem_mean_mib": 284.5,
+      "mem_max_mib": 296.6
+    }
+  },
+  "vm_max_mib": 4415.6,
+  "vm_total_mib": 5923,
+  "git_commit": "da30774",
+  "git_dirty": true,
+  "rebalance_events": {
+    "flow-scorer-0.8e85664a-0203-43f4-bce4-70a85d56d092": [
+      {
+        "ts": "2026-12-25T08:21:33.123Z",
+        "change": "assigned",
+        "partitions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "ts": "2026-12-25T08:30:38.240Z",
+        "change": "lost",
+        "partitions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "ts": "2026-12-25T08:37:04.772Z",
+        "change": "assigned",
+        "partitions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "ts": "2026-12-25T08:37:53.286Z",
+        "change": "lost",
+        "partitions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "ts": "2026-12-25T08:38:12.626Z",
+        "change": "assigned",
+        "partitions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "ts": "2026-12-25T08:39:19.195Z",
+        "change": "lost",
+        "partitions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "ts": "2026-12-25T08:39:19.959Z",
+        "change": "assigned",
+        "partitions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "ts": "2026-12-25T08:40:08.153Z",
+        "change": "lost",
+        "partitions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "ts": "2026-12-25T08:46:19.632Z",
+        "change": "assigned",
+        "partitions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "ts": "2026-12-25T08:47:26.546Z",
+        "change": "lost",
+        "partitions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "ts": "2026-12-25T08:50:38.581Z",
+        "change": "assigned",
+        "partitions": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "ts": "2026-12-25T09:25:05.063Z",
+        "change": "revoked",
+        "partitions": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "ts": "2026-12-25T09:25:05.074Z",
+        "change": "assigned",
+        "partitions": []
+      },
+      {
+        "ts": "2026-12-25T09:25:07.829Z",
+        "change": "assigned",
+        "partitions": []
+      },
+      {
+        "ts": "2026-12-25T09:25:16.974Z",
+        "change": "revoked",
+        "partitions": [
+          3
+        ]
+      },
+      {
+        "ts": "2026-12-25T09:25:16.975Z",
+        "change": "assigned",
+        "partitions": []
+      },
+      {
+        "ts": "2026-12-25T09:25:20.358Z",
+        "change": "assigned",
+        "partitions": []
+      },
+      {
+        "ts": "2026-12-25T09:26:24.524Z",
+        "change": "revoked",
+        "partitions": [
+          4
+        ]
+      },
+      {
+        "ts": "2026-12-25T09:26:24.540Z",
+        "change": "assigned",
+        "partitions": []
+      },
+      {
+        "ts": "2026-12-25T09:26:27.976Z",
+        "change": "assigned",
+        "partitions": []
+      }
+    ],
+    "flow-scorer-1.b3deb9f0-6f20-4681-ad63-61cfd9126eaa": [
+      {
+        "ts": "2026-12-25T09:25:04.582Z",
+        "change": "assigned",
+        "partitions": []
+      },
+      {
+        "ts": "2026-12-25T09:25:07.814Z",
+        "change": "assigned",
+        "partitions": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "ts": "2026-12-25T09:25:17.182Z",
+        "change": "revoked",
+        "partitions": [
+          0
+        ]
+      },
+      {
+        "ts": "2026-12-25T09:25:17.185Z",
+        "change": "assigned",
+        "partitions": []
+      },
+      {
+        "ts": "2026-12-25T09:25:20.407Z",
+        "change": "assigned",
+        "partitions": []
+      },
+      {
+        "ts": "2026-12-25T09:26:24.599Z",
+        "change": "revoked",
+        "partitions": [
+          1
+        ]
+      },
+      {
+        "ts": "2026-12-25T09:26:24.614Z",
+        "change": "assigned",
+        "partitions": []
+      },
+      {
+        "ts": "2026-12-25T09:26:26.997Z",
+        "change": "assigned",
+        "partitions": []
+      },
+      {
+        "ts": "2026-12-25T09:35:54.487Z",
+        "change": "revoked",
+        "partitions": [
+          2
+        ]
+      }
+    ],
+    "flow-scorer-2.84ddac6f-f26d-4688-878a-49ea29fec949": [
+      {
+        "ts": "2026-12-25T09:25:16.869Z",
+        "change": "assigned",
+        "partitions": []
+      },
+      {
+        "ts": "2026-12-25T09:25:19.958Z",
+        "change": "assigned",
+        "partitions": [
+          0,
+          3
+        ]
+      },
+      {
+        "ts": "2026-12-25T09:26:23.969Z",
+        "change": "revoked",
+        "partitions": [
+          0
+        ]
+      },
+      {
+        "ts": "2026-12-25T09:26:23.976Z",
+        "change": "assigned",
+        "partitions": []
+      },
+      {
+        "ts": "2026-12-25T09:26:27.817Z",
+        "change": "assigned",
+        "partitions": []
+      },
+      {
+        "ts": "2026-12-25T09:35:54.488Z",
+        "change": "revoked",
+        "partitions": [
+          3
+        ]
+      }
+    ],
+    "flow-scorer-3.64285556-bc9f-424d-8231-d82d9524befc": [
+      {
+        "ts": "2026-12-25T09:26:23.965Z",
+        "change": "assigned",
+        "partitions": []
+      },
+      {
+        "ts": "2026-12-25T09:26:27.001Z",
+        "change": "assigned",
+        "partitions": [
+          4
+        ]
+      },
+      {
+        "ts": "2026-12-25T09:35:54.407Z",
+        "change": "revoked",
+        "partitions": [
+          4
+        ]
+      }
+    ],
+    "flow-scorer-4.867a492a-06ab-4996-8e70-c418ec12771a": [
+      {
+        "ts": "2026-12-25T09:26:23.955Z",
+        "change": "assigned",
+        "partitions": []
+      },
+      {
+        "ts": "2026-12-25T09:26:27.002Z",
+        "change": "assigned",
+        "partitions": [
+          1
+        ]
+      },
+      {
+        "ts": "2026-12-25T09:35:39.491Z",
+        "change": "revoked",
+        "partitions": [
+          1
+        ]
+      }
+    ],
+    "flow-scorer-5.c7663daa-bd7e-4d65-b4a3-48da55e6e73e": [
+      {
+        "ts": "2026-12-25T09:26:23.957Z",
+        "change": "assigned",
+        "partitions": []
+      },
+      {
+        "ts": "2026-12-25T09:26:27.001Z",
+        "change": "assigned",
+        "partitions": [
+          0
+        ]
+      },
+      {
+        "ts": "2026-12-25T09:35:39.497Z",
+        "change": "revoked",
+        "partitions": [
+          0
+        ]
+      }
+    ]
+  },
+  "samples": [
+    {
+      "t": 0.0,
+      "replicas": 1,
+      "ready": 1,
+      "desired": 1,
+      "current": 1,
+      "lag": 0
+    },
+    {
+      "t": 22.5,
+      "replicas": 1,
+      "ready": 1,
+      "desired": 1,
+      "current": 1,
+      "lag": 823
+    },
+    {
+      "t": 40.0,
+      "replicas": 1,
+      "ready": 1,
+      "desired": 1,
+      "current": 1,
+      "lag": 1106
+    },
+    {
+      "t": 54.8,
+      "replicas": 2,
+      "ready": 1,
+      "desired": 2,
+      "current": 1,
+      "lag": 1091
+    },
+    {
+      "t": 72.2,
+      "replicas": 3,
+      "ready": 2,
+      "desired": 3,
+      "current": 3,
+      "lag": 3471
+    },
+    {
+      "t": 97.8,
+      "replicas": 3,
+      "ready": 3,
+      "desired": 3,
+      "current": 3,
+      "lag": 32819
+    },
+    {
+      "t": 132.6,
+      "replicas": 6,
+      "ready": 3,
+      "desired": 6,
+      "current": 6,
+      "lag": 54502
+    },
+    {
+      "t": 158.8,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 73999
+    },
+    {
+      "t": 184.2,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 106144
+    },
+    {
+      "t": 211.2,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 134084
+    },
+    {
+      "t": 233.5,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 157369
+    },
+    {
+      "t": 250.5,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 186111
+    },
+    {
+      "t": 271.7,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 183234
+    },
+    {
+      "t": 286.1,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 178434
+    },
+    {
+      "t": 298.1,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 173058
+    },
+    {
+      "t": 311.9,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 167938
+    },
+    {
+      "t": 324.8,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 162690
+    },
+    {
+      "t": 338.8,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 158466
+    },
+    {
+      "t": 348.2,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 153730
+    },
+    {
+      "t": 360.7,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 148674
+    },
+    {
+      "t": 371.9,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 143298
+    },
+    {
+      "t": 387.1,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 134082
+    },
+    {
+      "t": 402.1,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 125314
+    },
+    {
+      "t": 418.2,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 114818
+    },
+    {
+      "t": 435.7,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 105474
+    },
+    {
+      "t": 452.9,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 96578
+    },
+    {
+      "t": 468.0,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 86658
+    },
+    {
+      "t": 484.1,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 77314
+    },
+    {
+      "t": 499.1,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 67906
+    },
+    {
+      "t": 513.3,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 59010
+    },
+    {
+      "t": 526.1,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 49026
+    },
+    {
+      "t": 539.9,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 40258
+    },
+    {
+      "t": 552.8,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 31362
+    },
+    {
+      "t": 569.4,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 25986
+    },
+    {
+      "t": 581.3,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 21058
+    },
+    {
+      "t": 597.3,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 16194
+    },
+    {
+      "t": 609.8,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 10242
+    },
+    {
+      "t": 625.3,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 5502
+    },
+    {
+      "t": 638.1,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 1895
+    },
+    {
+      "t": 650.2,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 0
+    },
+    {
+      "t": 658.1,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 0
+    },
+    {
+      "t": 666.1,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 0
+    },
+    {
+      "t": 671.8,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 0
+    },
+    {
+      "t": 677.6,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 0
+    },
+    {
+      "t": 685.4,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 0
+    },
+    {
+      "t": 690.9,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 6,
+      "current": 6,
+      "lag": 0
+    },
+    {
+      "t": 696.8,
+      "replicas": 6,
+      "ready": 6,
+      "desired": 4,
+      "current": 6,
+      "lag": 0
+    },
+    {
+      "t": 706.1,
+      "replicas": 4,
+      "ready": 4,
+      "desired": 4,
+      "current": 6,
+      "lag": 0
+    },
+    {
+      "t": 714.7,
+      "replicas": 1,
+      "ready": 1,
+      "desired": 1,
+      "current": 4,
+      "lag": 0
+    }
+  ]
+}
