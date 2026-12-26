@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/* Chart and ink colours: the data-viz reference palette, selected for each mode. */
+:root {
+    color-scheme: light dark;
+    --page: #f9f9f9;
+    --surface: #ffffff;
+    --ink: #191919;
+    --ink-2: #666666;
+    --grid: #e7e7e7;
+    --axis: #c2c2c2;
+    --line: rgba(11, 11, 11, 0.1);
+    --series-1: #257de0;
+    --series-2: #f47230;
+    --series-3: #00b894;
+    --series-4: #f2a600;
+    --series-5: #ee7fac;
+    --series-6: #008a17;
+    --series-7: #6a4ce2;
+    --series-8: #ec4647;
+    --toward: #ec4647;
+    --away: #257de0;
+    --good: #0aac23;
+    --warning: #fbb315;
+    --serious: #f18a59;
+    --critical: #dc3c3d;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page: #0b0b0b;
+        --surface: #191919;
+        --ink: #efefef;
+        --ink-2: #9c9c9c;
+        --grid: #303030;
+        --axis: #474747;
+        --line: rgba(255, 255, 255, 0.1);
+        --series-1: #338ced;
+        --series-2: #e76624;
+        --series-3: #00a888;
+        --series-4: #d28e05;
+        --series-5: #e24d8b;
+        --series-6: #0aac23;
+        --series-7: #9887ef;
+        --series-8: #eb6263;
+        --toward: #eb6263;
+        --away: #338ced;
+    }
+}
+
+body {
+    background: var(--page);
+    color: var(--ink);
+    font-family:
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        sans-serif;
+}
+
+a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.muted {
+    color: var(--ink-2);
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0 8px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.button {
+    border: 1px solid var(--axis);
+    border-radius: 6px;
+    padding: 4px 12px;
+    cursor: pointer;
+}
+
+.button:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
+.field {
+    background: var(--surface);
+    border: 1px solid var(--axis);
+    border-radius: 6px;
+    padding: 4px 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 4px 8px 4px 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+}
+
+td.num {
+    font-variant-numeric: tabular-nums;
+}
+
+.markdown {
+    overflow-wrap: anywhere;
+}
+
+.markdown ul {
+    list-style: disc;
+    padding-left: 20px;
+}
+
+.markdown p,
+.markdown ul {
+    margin-bottom: 8px;
+}
+
+.markdown code {
+    font-size: 12px;
+}
