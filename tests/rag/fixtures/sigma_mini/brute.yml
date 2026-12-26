@@ -1,0 +1,154 @@
+title: SSH Failed Logon Burst
+id: 11111111-1111-1111-1111-111111111111
+status: test
+description: Detects many failed SSH logons from one source.
+tags:
+    - attack.credential-access
+    - attack.t1110.001
+    - attack.command_and_control
+    - attack.s0002
+    - cve.2024-0001
+logsource:
+    product: linux
+    service: sshd
+detection:
+    keywords:
+        - Failed password
+    condition: keywords
+falsepositives:
+    - Mistyped passwords
+level: medium
+---
+title: Old Rule
+id: 22222222-2222-2222-2222-222222222222
+status: deprecated
+detection:
+    condition: keywords
+---
+title: Long Rule
+id: 33333333-3333-3333-3333-333333333333
+status: stable
+detection:
+    keywords:
+        - value number 0 of a long list
+        - value number 1 of a long list
+        - value number 2 of a long list
+        - value number 3 of a long list
+        - value number 4 of a long list
+        - value number 5 of a long list
+        - value number 6 of a long list
+        - value number 7 of a long list
+        - value number 8 of a long list
+        - value number 9 of a long list
+        - value number 10 of a long list
+        - value number 11 of a long list
+        - value number 12 of a long list
+        - value number 13 of a long list
+        - value number 14 of a long list
+        - value number 15 of a long list
+        - value number 16 of a long list
+        - value number 17 of a long list
+        - value number 18 of a long list
+        - value number 19 of a long list
+        - value number 20 of a long list
+        - value number 21 of a long list
+        - value number 22 of a long list
+        - value number 23 of a long list
+        - value number 24 of a long list
+        - value number 25 of a long list
+        - value number 26 of a long list
+        - value number 27 of a long list
+        - value number 28 of a long list
+        - value number 29 of a long list
+        - value number 30 of a long list
+        - value number 31 of a long list
+        - value number 32 of a long list
+        - value number 33 of a long list
+        - value number 34 of a long list
+        - value number 35 of a long list
+        - value number 36 of a long list
+        - value number 37 of a long list
+        - value number 38 of a long list
+        - value number 39 of a long list
+        - value number 40 of a long list
+        - value number 41 of a long list
+        - value number 42 of a long list
+        - value number 43 of a long list
+        - value number 44 of a long list
+        - value number 45 of a long list
+        - value number 46 of a long list
+        - value number 47 of a long list
+        - value number 48 of a long list
+        - value number 49 of a long list
+        - value number 50 of a long list
+        - value number 51 of a long list
+        - value number 52 of a long list
+        - value number 53 of a long list
+        - value number 54 of a long list
+        - value number 55 of a long list
+        - value number 56 of a long list
+        - value number 57 of a long list
+        - value number 58 of a long list
+        - value number 59 of a long list
+        - value number 60 of a long list
+        - value number 61 of a long list
+        - value number 62 of a long list
+        - value number 63 of a long list
+        - value number 64 of a long list
+        - value number 65 of a long list
+        - value number 66 of a long list
+        - value number 67 of a long list
+        - value number 68 of a long list
+        - value number 69 of a long list
+        - value number 70 of a long list
+        - value number 71 of a long list
+        - value number 72 of a long list
+        - value number 73 of a long list
+        - value number 74 of a long list
+        - value number 75 of a long list
+        - value number 76 of a long list
+        - value number 77 of a long list
+        - value number 78 of a long list
+        - value number 79 of a long list
+        - value number 80 of a long list
+        - value number 81 of a long list
+        - value number 82 of a long list
+        - value number 83 of a long list
+        - value number 84 of a long list
+        - value number 85 of a long list
+        - value number 86 of a long list
+        - value number 87 of a long list
+        - value number 88 of a long list
+        - value number 89 of a long list
+        - value number 90 of a long list
+        - value number 91 of a long list
+        - value number 92 of a long list
+        - value number 93 of a long list
+        - value number 94 of a long list
+        - value number 95 of a long list
+        - value number 96 of a long list
+        - value number 97 of a long list
+        - value number 98 of a long list
+        - value number 99 of a long list
+        - value number 100 of a long list
+        - value number 101 of a long list
+        - value number 102 of a long list
+        - value number 103 of a long list
+        - value number 104 of a long list
+        - value number 105 of a long list
+        - value number 106 of a long list
+        - value number 107 of a long list
+        - value number 108 of a long list
+        - value number 109 of a long list
+        - value number 110 of a long list
+        - value number 111 of a long list
+        - value number 112 of a long list
+        - value number 113 of a long list
+        - value number 114 of a long list
+        - value number 115 of a long list
+        - value number 116 of a long list
+        - value number 117 of a long list
+        - value number 118 of a long list
+        - value number 119 of a long list
+    condition: keywords
+level: low

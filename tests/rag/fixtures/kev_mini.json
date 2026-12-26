@@ -1,0 +1,19 @@
+{
+ "catalogVersion": "2026.01.01",
+ "count": 1,
+ "vulnerabilities": [
+  {
+   "cveID": "CVE-2024-0001",
+   "vendorProject": "Acme",
+   "product": "Router",
+   "vulnerabilityName": "Acme Router Command Injection Vulnerability",
+   "dateAdded": "2024-02-01",
+   "shortDescription": "Acme Router allows command injection in the web interface.",
+   "requiredAction": "Apply vendor mitigations",
+   "knownRansomwareCampaignUse": "Unknown",
+   "cwes": [
+    "CWE-78"
+   ]
+  }
+ ]
+}
