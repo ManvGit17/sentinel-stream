@@ -1,6 +1,7 @@
 """Download, verify and unpack the datasets into data/raw/ (git-ignored).
 
-  make data        # runs: python -I scripts/fetch_data.py
+  make data        # runs: python -I scripts/fetch_data.py                (--only datasets)
+  make rag-data    # runs: python -I scripts/fetch_data.py --only rag     (knowledge-base sources)
 
 Standard library only, and run with -I: it reads downloaded files, so nothing from the current
 directory may end up on sys.path. Nothing from the archives is ever executed.
@@ -10,10 +11,14 @@ Citations:
   Dataset: the CICIDS2017 Case Study", IEEE SPW 2021. Original dataset: UNB CIC.
 - Loghub (CC-BY-4.0): Zhu et al., "Loghub: A Large Collection of System Log Datasets for
   AI-driven Log Analytics", ISSRE 2023. Zenodo record 8196385.
+- MITRE ATT&CK (Enterprise, STIX 2.1): (c) The MITRE Corporation, used under the ATT&CK terms
+  of use.
+- SigmaHQ rules (Detection Rule License). CISA Known Exploited Vulnerabilities catalogue (CC0).
 """
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import shutil
 import sys
@@ -37,6 +42,7 @@ class Dataset:
     approx_mb: int
     md5: str | None = None
     sha256: str | None = None
+    unpack: bool = True  # False for plain files that are used as downloaded
 
 
 DATASETS = (
@@ -68,6 +74,45 @@ DATASETS = (
         md5="a44e40b4348697dabf2bba56885e0a38",
     ),
 )
+
+KEV_COMMIT = "cbb262cd85b256a90e9f7a5069b80e313d6bdeb5"  # cisagov/kev-data, 2026-12-22
+
+RAG_SOURCES = (
+    Dataset(
+        name="MITRE ATT&CK Enterprise STIX v20.2",
+        url=(
+            "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/v20.2/"
+            "enterprise-attack/enterprise-attack-20.2.json"
+        ),
+        filename="enterprise-attack-20.2.json",
+        folder="rag/attack",
+        approx_mb=56,
+        sha256="3c1241303e9bac247574e1754c37cb0c21358b322fa95e6475c454c279b0a577",
+        unpack=False,
+    ),
+    Dataset(
+        name="SigmaHQ rules r2026-07-01 (sigma_core)",
+        url="https://github.com/SigmaHQ/sigma/releases/download/r2026-07-01/sigma_core.zip",
+        filename="sigma_core.zip",
+        folder="rag/sigma",
+        approx_mb=2,
+        sha256="45ccbd62cbf0d7ccca6f44eaa010f86bb24f082b5411c5e22c71907e7770ee46",
+    ),
+    Dataset(
+        name="CISA Known Exploited Vulnerabilities",
+        url=(
+            f"https://raw.githubusercontent.com/cisagov/kev-data/{KEV_COMMIT}/"
+            "known_exploited_vulnerabilities.json"
+        ),
+        filename="known_exploited_vulnerabilities.json",
+        folder="rag/kev",
+        approx_mb=2,
+        sha256="2c17d8620652379dd0c5bbf42700ec7ab6176e190d50008ec1ad0a8393dc9e5c",
+        unpack=False,
+    ),
+)
+
+GROUPS = {"datasets": DATASETS, "rag": RAG_SOURCES}
 
 
 def is_unsafe_member(name: str) -> bool:
@@ -127,8 +172,11 @@ def _reject_unsafe(names: list[str]) -> None:
             raise SystemExit(f"unsafe path in archive: {name!r}")
 
 
-def main() -> int:
-    for dataset in DATASETS:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Download and verify data into data/raw/.")
+    parser.add_argument("--only", choices=sorted(GROUPS), default="datasets")
+    args = parser.parse_args(argv)
+    for dataset in GROUPS[args.only]:
         folder = RAW / dataset.folder
         folder.mkdir(parents=True, exist_ok=True)
         archive = folder / dataset.filename
@@ -137,8 +185,13 @@ def main() -> int:
             print(f"  downloading {dataset.url}", flush=True)
             download(dataset.url, archive)
         verify(dataset, archive)
-        for name in extract(archive, folder):
-            print(f"  extracted {name}", flush=True)
+        if dataset.unpack:
+            names = extract(archive, folder)
+            if len(names) > 20:
+                print(f"  extracted {len(names)} entries", flush=True)
+            else:
+                for name in names:
+                    print(f"  extracted {name}", flush=True)
     return 0
 
 
