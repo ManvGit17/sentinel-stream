@@ -1,0 +1,1012 @@
+{
+  "generated_at": "2026-12-24T13:43:52Z",
+  "command": "make eval-rag",
+  "gold": {
+    "sha256": "f538725b6143253587363c698cda82ac9e84a40f69f72f673dcc62d03754fd56",
+    "entries": 60,
+    "verified": 0,
+    "changes": 0
+  },
+  "flagged": [],
+  "machine": {
+    "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "logical_cores": 22,
+    "fastembed_threads": 16
+  },
+  "index": {
+    "built_at": "2026-12-24T13:30:34Z",
+    "sources": {
+      "attack": {
+        "version": "20.2",
+        "sha256": "3c1241303e9bac247574e1754c37cb0c21358b322fa95e6475c454c279b0a577"
+      },
+      "sigma": {
+        "release": "r2026-07-01",
+        "sha256": "45ccbd62cbf0d7ccca6f44eaa010f86bb24f082b5411c5e22c71907e7770ee46"
+      },
+      "kev": {
+        "sha256": "2c17d8620652379dd0c5bbf42700ec7ab6176e190d50008ec1ad0a8393dc9e5c",
+        "catalogVersion": "2026.12.22",
+        "count": 1863
+      }
+    },
+    "attack_counts": {
+      "techniques": 706,
+      "subtechniques": 479,
+      "mitigations": 44,
+      "detection_strategies": 706,
+      "analytics": 1773,
+      "data_components": 106,
+      "tactics": 15,
+      "mitigates": 1477,
+      "detects": 706,
+      "subtechnique_of": 481
+    },
+    "models": {
+      "BAAI/bge-small-en-v1.5": {
+        "file": "model_optimized.onnx",
+        "sha256": "51f1bd0addd6e859e42c2c8021a5e5461385bb676a649f4b269aa445449f2431"
+      },
+      "Qdrant/bm25": {
+        "file": "config.json",
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      }
+    },
+    "chunking": {
+      "budget": 480,
+      "window": 256,
+      "overlap": 32
+    },
+    "collections": {
+      "kb_structured": {
+        "chunker": "structured",
+        "points": 5544,
+        "stats": {
+          "attack": {
+            "documents": 706,
+            "chunks": 2172,
+            "tokens_p50": 205,
+            "tokens_p95": 445,
+            "tokens_max": 480,
+            "sections_split": 152,
+            "sentences_cut": 0
+          },
+          "sigma": {
+            "documents": 1377,
+            "chunks": 1509,
+            "tokens_p50": 145,
+            "tokens_p95": 463,
+            "tokens_max": 480,
+            "sections_split": 71,
+            "sentences_cut": 54
+          },
+          "kev": {
+            "documents": 1863,
+            "chunks": 1863,
+            "tokens_p50": 117,
+            "tokens_p95": 226,
+            "tokens_max": 311,
+            "sections_split": 0,
+            "sentences_cut": 0
+          }
+        }
+      },
+      "kb_fixed": {
+        "chunker": "fixed",
+        "points": 5897,
+        "stats": {
+          "attack": {
+            "documents": 706,
+            "chunks": 2299,
+            "tokens_p50": 256,
+            "tokens_p95": 256,
+            "tokens_max": 256,
+            "sections_split": 0,
+            "sentences_cut": 0
+          },
+          "sigma": {
+            "documents": 1377,
+            "chunks": 1717,
+            "tokens_p50": 147,
+            "tokens_p95": 256,
+            "tokens_max": 256,
+            "sections_split": 0,
+            "sentences_cut": 0
+          },
+          "kev": {
+            "documents": 1863,
+            "chunks": 1881,
+            "tokens_p50": 114,
+            "tokens_p95": 223,
+            "tokens_max": 256,
+            "sections_split": 0,
+            "sentences_cut": 0
+          }
+        }
+      }
+    }
+  },
+  "constants": {
+    "prefetch_limit": 50,
+    "rerank_candidates": 20,
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 17
+  },
+  "reranker_memory": {
+    "minilm": {
+      "model": "Xenova/ms-marco-MiniLM-L-6-v2",
+      "file": "onnx/model.onnx",
+      "sha256": "c623d0bcb99f4622beb413eaef00cfbe5db20df9f1dd982da4b4f26022881870",
+      "rss_before_mb": 263.1,
+      "rss_loaded_mb": 375.8,
+      "rss_after_first_batch_mb": 380.1
+    },
+    "bge": {
+      "model": "BAAI/bge-reranker-base",
+      "file": "onnx/model.onnx",
+      "sha256": "15b9a8c3da82eddf263df571281166e00e9308fe19d077084b642ebfcaf06d2b",
+      "rss_before_mb": 380.1,
+      "rss_loaded_mb": 1696.9,
+      "rss_after_first_batch_mb": 1699.9
+    }
+  },
+  "configs": {
+    "dense": {
+      "collection": "kb_structured",
+      "mode": "dense",
+      "reranker": null,
+      "metrics": {
+        "hit@5": {
+          "mean": 0.5666666666666667,
+          "low": 0.43333333333333335,
+          "high": 0.6833333333333333
+        },
+        "mrr@10": {
+          "mean": 0.37173280423280425,
+          "low": 0.2722089947089947,
+          "high": 0.4772222222222222
+        },
+        "recall@5": {
+          "mean": 0.525,
+          "low": 0.4,
+          "high": 0.65
+        },
+        "precision@5": {
+          "mean": 0.12333333333333334,
+          "low": 0.09333333333333334,
+          "high": 0.15333333333333335
+        }
+      },
+      "by_category": {
+        "behaviour": {
+          "n": 26,
+          "hit@5": 0.4230769230769231,
+          "mrr@10": 0.29017094017094014
+        },
+        "detection": {
+          "n": 10,
+          "hit@5": 0.8,
+          "mrr@10": 0.3416666666666667
+        },
+        "mitigation": {
+          "n": 6,
+          "hit@5": 0.16666666666666666,
+          "mrr@10": 0.08333333333333333
+        },
+        "sigma": {
+          "n": 6,
+          "hit@5": 1.0,
+          "mrr@10": 0.8055555555555555
+        },
+        "kev": {
+          "n": 6,
+          "hit@5": 0.8333333333333334,
+          "mrr@10": 0.6666666666666666
+        },
+        "filtered": {
+          "n": 6,
+          "hit@5": 0.5,
+          "mrr@10": 0.3349206349206349
+        }
+      },
+      "filter_effect": {
+        "n": 6,
+        "with_filter": {
+          "hit@5": 0.5,
+          "mrr@10": 0.3349206349206349
+        },
+        "without_filter": {
+          "hit@5": 0.3333333333333333,
+          "mrr@10": 0.14583333333333334
+        }
+      },
+      "latency_ms": {
+        "p50": 17.9,
+        "p95": 32.9
+      }
+    },
+    "bm25": {
+      "collection": "kb_structured",
+      "mode": "sparse",
+      "reranker": null,
+      "metrics": {
+        "hit@5": {
+          "mean": 0.5166666666666667,
+          "low": 0.38333333333333336,
+          "high": 0.65
+        },
+        "mrr@10": {
+          "mean": 0.43890873015873016,
+          "low": 0.32541666666666663,
+          "high": 0.5564484126984126
+        },
+        "recall@5": {
+          "mean": 0.49444444444444446,
+          "low": 0.36944444444444446,
+          "high": 0.625
+        },
+        "precision@5": {
+          "mean": 0.11666666666666667,
+          "low": 0.08666666666666667,
+          "high": 0.14666666666666667
+        }
+      },
+      "by_category": {
+        "behaviour": {
+          "n": 26,
+          "hit@5": 0.38461538461538464,
+          "mrr@10": 0.33076923076923076
+        },
+        "detection": {
+          "n": 10,
+          "hit@5": 0.7,
+          "mrr@10": 0.43666666666666665
+        },
+        "mitigation": {
+          "n": 6,
+          "hit@5": 0.3333333333333333,
+          "mrr@10": 0.2388888888888889
+        },
+        "sigma": {
+          "n": 6,
+          "hit@5": 1.0,
+          "mrr@10": 0.8888888888888888
+        },
+        "kev": {
+          "n": 6,
+          "hit@5": 0.6666666666666666,
+          "mrr@10": 0.6904761904761906
+        },
+        "filtered": {
+          "n": 6,
+          "hit@5": 0.3333333333333333,
+          "mrr@10": 0.40972222222222227
+        }
+      },
+      "filter_effect": {
+        "n": 6,
+        "with_filter": {
+          "hit@5": 0.3333333333333333,
+          "mrr@10": 0.40972222222222227
+        },
+        "without_filter": {
+          "hit@5": 0.16666666666666666,
+          "mrr@10": 0.1349206349206349
+        }
+      },
+      "latency_ms": {
+        "p50": 10.5,
+        "p95": 32.4
+      }
+    },
+    "hybrid": {
+      "collection": "kb_structured",
+      "mode": "hybrid",
+      "reranker": null,
+      "metrics": {
+        "hit@5": {
+          "mean": 0.6666666666666666,
+          "low": 0.5333333333333333,
+          "high": 0.7833333333333333
+        },
+        "mrr@10": {
+          "mean": 0.4618253968253968,
+          "low": 0.35297619047619044,
+          "high": 0.5719841269841269
+        },
+        "recall@5": {
+          "mean": 0.611111111111111,
+          "low": 0.49166666666666664,
+          "high": 0.725
+        },
+        "precision@5": {
+          "mean": 0.14666666666666667,
+          "low": 0.11666666666666667,
+          "high": 0.1766666666666667
+        }
+      },
+      "by_category": {
+        "behaviour": {
+          "n": 26,
+          "hit@5": 0.5769230769230769,
+          "mrr@10": 0.3685897435897436
+        },
+        "detection": {
+          "n": 10,
+          "hit@5": 0.8,
+          "mrr@10": 0.47595238095238096
+        },
+        "mitigation": {
+          "n": 6,
+          "hit@5": 0.3333333333333333,
+          "mrr@10": 0.11666666666666665
+        },
+        "sigma": {
+          "n": 6,
+          "hit@5": 1.0,
+          "mrr@10": 0.9166666666666666
+        },
+        "kev": {
+          "n": 6,
+          "hit@5": 0.8333333333333334,
+          "mrr@10": 0.7222222222222222
+        },
+        "filtered": {
+          "n": 6,
+          "hit@5": 0.6666666666666666,
+          "mrr@10": 0.47222222222222227
+        }
+      },
+      "filter_effect": {
+        "n": 6,
+        "with_filter": {
+          "hit@5": 0.6666666666666666,
+          "mrr@10": 0.47222222222222227
+        },
+        "without_filter": {
+          "hit@5": 0.3333333333333333,
+          "mrr@10": 0.14186507936507936
+        }
+      },
+      "latency_ms": {
+        "p50": 18.6,
+        "p95": 36.6
+      }
+    },
+    "hybrid_rerank_bge": {
+      "collection": "kb_structured",
+      "mode": "hybrid_rerank",
+      "reranker": "bge",
+      "metrics": {
+        "hit@5": {
+          "mean": 0.6,
+          "low": 0.4666666666666667,
+          "high": 0.7166666666666667
+        },
+        "mrr@10": {
+          "mean": 0.5011309523809524,
+          "low": 0.3903439153439153,
+          "high": 0.6131481481481482
+        },
+        "recall@5": {
+          "mean": 0.5611111111111111,
+          "low": 0.43333333333333335,
+          "high": 0.6833333333333333
+        },
+        "precision@5": {
+          "mean": 0.13333333333333333,
+          "low": 0.10333333333333333,
+          "high": 0.16333333333333336
+        }
+      },
+      "by_category": {
+        "behaviour": {
+          "n": 26,
+          "hit@5": 0.5,
+          "mrr@10": 0.40395299145299146
+        },
+        "detection": {
+          "n": 10,
+          "hit@5": 0.7,
+          "mrr@10": 0.4811111111111111
+        },
+        "mitigation": {
+          "n": 6,
+          "hit@5": 0.3333333333333333,
+          "mrr@10": 0.2738095238095238
+        },
+        "sigma": {
+          "n": 6,
+          "hit@5": 1.0,
+          "mrr@10": 1.0
+        },
+        "kev": {
+          "n": 6,
+          "hit@5": 0.6666666666666666,
+          "mrr@10": 0.6018518518518519
+        },
+        "filtered": {
+          "n": 6,
+          "hit@5": 0.6666666666666666,
+          "mrr@10": 0.5833333333333334
+        }
+      },
+      "filter_effect": {
+        "n": 6,
+        "with_filter": {
+          "hit@5": 0.6666666666666666,
+          "mrr@10": 0.5833333333333334
+        },
+        "without_filter": {
+          "hit@5": 0.5,
+          "mrr@10": 0.2777777777777778
+        }
+      },
+      "latency_ms": {
+        "p50": 4681.3,
+        "p95": 5945.8
+      }
+    },
+    "hybrid_rerank_minilm": {
+      "collection": "kb_structured",
+      "mode": "hybrid_rerank",
+      "reranker": "minilm",
+      "metrics": {
+        "hit@5": {
+          "mean": 0.6166666666666667,
+          "low": 0.48333333333333334,
+          "high": 0.7333333333333333
+        },
+        "mrr@10": {
+          "mean": 0.5461309523809524,
+          "low": 0.4305555555555555,
+          "high": 0.6621031746031746
+        },
+        "recall@5": {
+          "mean": 0.5777777777777777,
+          "low": 0.45,
+          "high": 0.7
+        },
+        "precision@5": {
+          "mean": 0.14,
+          "low": 0.11000000000000001,
+          "high": 0.17
+        }
+      },
+      "by_category": {
+        "behaviour": {
+          "n": 26,
+          "hit@5": 0.46153846153846156,
+          "mrr@10": 0.35966117216117216
+        },
+        "detection": {
+          "n": 10,
+          "hit@5": 0.8,
+          "mrr@10": 0.6625
+        },
+        "mitigation": {
+          "n": 6,
+          "hit@5": 0.3333333333333333,
+          "mrr@10": 0.2777777777777778
+        },
+        "sigma": {
+          "n": 6,
+          "hit@5": 1.0,
+          "mrr@10": 1.0
+        },
+        "kev": {
+          "n": 6,
+          "hit@5": 0.8333333333333334,
+          "mrr@10": 0.8333333333333334
+        },
+        "filtered": {
+          "n": 6,
+          "hit@5": 0.6666666666666666,
+          "mrr@10": 0.6875
+        }
+      },
+      "filter_effect": {
+        "n": 6,
+        "with_filter": {
+          "hit@5": 0.6666666666666666,
+          "mrr@10": 0.6875
+        },
+        "without_filter": {
+          "hit@5": 0.6666666666666666,
+          "mrr@10": 0.375
+        }
+      },
+      "latency_ms": {
+        "p50": 1254.0,
+        "p95": 1494.7
+      }
+    },
+    "fixed_hybrid_rerank_bge": {
+      "collection": "kb_fixed",
+      "mode": "hybrid_rerank",
+      "reranker": "bge",
+      "metrics": {
+        "hit@5": {
+          "mean": 0.7,
+          "low": 0.5833333333333334,
+          "high": 0.8166666666666667
+        },
+        "mrr@10": {
+          "mean": 0.5179166666666667,
+          "low": 0.4119444444444444,
+          "high": 0.6286111111111111
+        },
+        "recall@5": {
+          "mean": 0.6444444444444444,
+          "low": 0.5277777777777778,
+          "high": 0.7583333333333333
+        },
+        "precision@5": {
+          "mean": 0.15666666666666668,
+          "low": 0.12666666666666668,
+          "high": 0.18666666666666668
+        }
+      },
+      "by_category": {
+        "behaviour": {
+          "n": 26,
+          "hit@5": 0.6153846153846154,
+          "mrr@10": 0.4262820512820513
+        },
+        "detection": {
+          "n": 10,
+          "hit@5": 0.7,
+          "mrr@10": 0.5875
+        },
+        "mitigation": {
+          "n": 6,
+          "hit@5": 0.5,
+          "mrr@10": 0.2916666666666667
+        },
+        "sigma": {
+          "n": 6,
+          "hit@5": 1.0,
+          "mrr@10": 0.9166666666666666
+        },
+        "kev": {
+          "n": 6,
+          "hit@5": 0.8333333333333334,
+          "mrr@10": 0.6166666666666667
+        },
+        "filtered": {
+          "n": 6,
+          "hit@5": 0.8333333333333334,
+          "mrr@10": 0.5277777777777778
+        }
+      },
+      "filter_effect": {
+        "n": 6,
+        "with_filter": {
+          "hit@5": 0.8333333333333334,
+          "mrr@10": 0.5277777777777778
+        },
+        "without_filter": {
+          "hit@5": 0.5,
+          "mrr@10": 0.25066137566137564
+        }
+      },
+      "latency_ms": {
+        "p50": 4000.6,
+        "p95": 4650.8
+      }
+    }
+  },
+  "paired": [
+    {
+      "a": "hybrid_rerank_bge",
+      "b": "dense",
+      "hit@5": {
+        "mean": 0.03333333333333333,
+        "low": -0.06666666666666667,
+        "high": 0.13333333333333333
+      },
+      "mrr@10": {
+        "mean": 0.12939814814814815,
+        "low": 0.0365079365079365,
+        "high": 0.22874999999999998
+      }
+    },
+    {
+      "a": "hybrid_rerank_bge",
+      "b": "hybrid",
+      "hit@5": {
+        "mean": -0.06666666666666667,
+        "low": -0.15,
+        "high": 0.0
+      },
+      "mrr@10": {
+        "mean": 0.03930555555555556,
+        "low": -0.031712962962962964,
+        "high": 0.11453703703703705
+      }
+    },
+    {
+      "a": "hybrid_rerank_bge",
+      "b": "hybrid_rerank_minilm",
+      "hit@5": {
+        "mean": -0.016666666666666666,
+        "low": -0.08333333333333333,
+        "high": 0.03333333333333333
+      },
+      "mrr@10": {
+        "mean": -0.045000000000000005,
+        "low": -0.10921296296296297,
+        "high": 0.016726190476190474
+      }
+    },
+    {
+      "a": "hybrid_rerank_bge",
+      "b": "fixed_hybrid_rerank_bge",
+      "hit@5": {
+        "mean": -0.1,
+        "low": -0.18333333333333332,
+        "high": -0.016666666666666666
+      },
+      "mrr@10": {
+        "mean": -0.01678571428571429,
+        "low": -0.07878306878306879,
+        "high": 0.04932539682539682
+      }
+    }
+  ],
+  "reranker_rule": {
+    "bge_hits": 36,
+    "minilm_hits": 37,
+    "difference_questions": -1,
+    "hit@5_difference": {
+      "mean": -0.016666666666666666,
+      "low": -0.08333333333333333,
+      "high": 0.03333333333333333
+    },
+    "chosen": "minilm"
+  },
+  "misses": [
+    {
+      "id": "g001",
+      "question": "Flow records show one internal address opening connections to hundreds of different ports on a single host within a minute, and most are refused. What is the attacker doing?",
+      "relevant": [
+        "attack:T1046"
+      ],
+      "returned": [
+        "attack:T1090",
+        "attack:T1090.001",
+        "attack:T1205",
+        "attack:T1573.002",
+        "attack:T1499.002"
+      ]
+    },
+    {
+      "id": "g010",
+      "question": "An infected host posts a small request to the same outside HTTPS host every 60 seconds and receives commands in the replies. What is this traffic?",
+      "relevant": [
+        "attack:T1071.001"
+      ],
+      "returned": [
+        "attack:T1102.002",
+        "attack:T1104",
+        "attack:T1036.012",
+        "attack:T1132.001",
+        "attack:T1557.002"
+      ]
+    },
+    {
+      "id": "g011",
+      "question": "A workstation sends thousands of name lookups for long random-looking labels under one parent name, and the TXT answers contain what looks like data. What is going on?",
+      "relevant": [
+        "attack:T1071.004",
+        "attack:T1572"
+      ],
+      "returned": [
+        "sigma:8ae51330-899c-4641-8125-e39f2e07da72",
+        "attack:T1568.002",
+        "attack:T1673",
+        "attack:T1036.008",
+        "attack:T1036.005"
+      ]
+    },
+    {
+      "id": "g012",
+      "question": "Several gigabytes leave a file host by plain FTP to an outside address that has nothing to do with the malware's command traffic. What is the attacker doing?",
+      "relevant": [
+        "attack:T1048",
+        "attack:T1048.003"
+      ],
+      "returned": [
+        "attack:T1071.002",
+        "attack:T1105",
+        "attack:T1080",
+        "attack:T1498",
+        "attack:T1499"
+      ]
+    },
+    {
+      "id": "g013",
+      "question": "Stolen files are uploaded through the very same encrypted connection that the implant already uses to receive its instructions. What technique is this?",
+      "relevant": [
+        "attack:T1041"
+      ],
+      "returned": [
+        "attack:T1601.001",
+        "attack:T1525",
+        "attack:T1205",
+        "attack:T1558.004",
+        "attack:T1102.003"
+      ]
+    },
+    {
+      "id": "g015",
+      "question": "Large uploads to an outside host happen only at 03:00 each night, hidden among the backup window traffic. Which technique does this match?",
+      "relevant": [
+        "attack:T1029"
+      ],
+      "returned": [
+        "attack:T1495",
+        "attack:T1496.002",
+        "attack:T1498.001",
+        "attack:T1567.002",
+        "attack:T1552"
+      ]
+    },
+    {
+      "id": "g016",
+      "question": "Ping packets between a compromised box and an outside host carry payloads that decode to commands. What is being used to communicate?",
+      "relevant": [
+        "attack:T1095"
+      ],
+      "returned": [
+        "attack:T1027.009",
+        "attack:T1659",
+        "attack:T1205.002",
+        "attack:T1071.001",
+        "attack:T1071.004"
+      ]
+    },
+    {
+      "id": "g017",
+      "question": "Flow data shows TLS sessions to destination 8088 and SSH sessions to 443 from the same infected machine. What is the technique?",
+      "relevant": [
+        "attack:T1571"
+      ],
+      "returned": [
+        "attack:T1210",
+        "attack:T1557",
+        "attack:T1665",
+        "attack:T1573.001",
+        "attack:T1600.001"
+      ]
+    },
+    {
+      "id": "g019",
+      "question": "After taking one internal machine, the intruder uses a stolen login to open encrypted terminal sessions on other Linux machines from it. What technique is this?",
+      "relevant": [
+        "attack:T1021.004"
+      ],
+      "returned": [
+        "attack:T1563.001",
+        "attack:T1550",
+        "attack:T1573",
+        "attack:T1552",
+        "attack:T1552.001"
+      ]
+    },
+    {
+      "id": "g020",
+      "question": "A successful sign-in with a real employee's login comes from a country they have never visited, at three in the morning, with no failures before it. What is the likely technique?",
+      "relevant": [
+        "attack:T1078"
+      ],
+      "returned": [
+        "sigma:adf9f4d2-559e-4f5c-95be-c28dff0b1476",
+        "attack:T1110",
+        "attack:T1110.001",
+        "attack:T1110.004",
+        "attack:T1078.004"
+      ]
+    },
+    {
+      "id": "g023",
+      "question": "A line for an unfamiliar identity was appended to the file that grants sign-in without a secret to a Linux user. What is the intruder setting up?",
+      "relevant": [
+        "attack:T1098.004"
+      ],
+      "returned": [
+        "attack:T1189",
+        "attack:T1199",
+        "attack:T1538",
+        "attack:T1552",
+        "attack:T1003.008"
+      ]
+    },
+    {
+      "id": "g024",
+      "question": "Right after signing in, an intruder empties the files where the machine records who connected and when. What is this?",
+      "relevant": [
+        "attack:T1685.006"
+      ],
+      "returned": [
+        "attack:T1649",
+        "sigma:2c99737c-585d-4431-b61a-c911d86ff32f",
+        "attack:T1203",
+        "attack:T1048.003",
+        "attack:T1570"
+      ]
+    },
+    {
+      "id": "g026",
+      "question": "A user's table of timed commands gains an entry that downloads and runs a script every five minutes. What is this?",
+      "relevant": [
+        "attack:T1053.003"
+      ],
+      "returned": [
+        "attack:T1546.013",
+        "attack:T1070.006",
+        "attack:T1204.004",
+        "attack:T1124",
+        "attack:T1053"
+      ]
+    },
+    {
+      "id": "g031",
+      "question": "How do you detect malware that computes a fresh rendezvous hostname every day, leaving many lookups for names that do not exist?",
+      "relevant": [
+        "attack:T1568.002"
+      ],
+      "returned": [
+        "attack:T1584.001",
+        "attack:T1568",
+        "sigma:6ec820f2-e963-4801-9127-d8b2dce4d31b",
+        "attack:T1587.001",
+        "attack:T1588.001"
+      ]
+    },
+    {
+      "id": "g033",
+      "question": "What activity indicates that files across many directories are being rewritten as ciphertext to extort their owner?",
+      "relevant": [
+        "attack:T1486"
+      ],
+      "returned": [
+        "attack:T1074.001",
+        "attack:T1222",
+        "attack:T1570",
+        "attack:T1564.013",
+        "attack:T1048.001"
+      ]
+    },
+    {
+      "id": "g034",
+      "question": "How could a LAN monitor spot forged address-resolution replies that redirect traffic through an attacker's machine?",
+      "relevant": [
+        "attack:T1557.002"
+      ],
+      "returned": [
+        "attack:T1568",
+        "attack:T1040",
+        "attack:T1557.003",
+        "attack:T1020.001",
+        "attack:T1665"
+      ]
+    },
+    {
+      "id": "g037",
+      "question": "What controls stop an outsider from trying many secrets against our SSH daemon until one works?",
+      "relevant": [
+        "attack:T1110",
+        "attack:T1110.001"
+      ],
+      "returned": [
+        "attack:T1668",
+        "attack:T1021.004",
+        "attack:T1205",
+        "attack:T1021",
+        "attack:T1563.001"
+      ]
+    },
+    {
+      "id": "g039",
+      "question": "How should we reduce the chance that someone compromises the software we expose to the internet?",
+      "relevant": [
+        "attack:T1190"
+      ],
+      "returned": [
+        "attack:T1136",
+        "sigma:1fc0809e-06bf-4de3-ad52-25e5263b7623",
+        "attack:T1600.001",
+        "attack:T1608.001",
+        "attack:T1539"
+      ]
+    },
+    {
+      "id": "g040",
+      "question": "Which measures limit an intruder's ability to learn which daemons are listening across our subnets?",
+      "relevant": [
+        "attack:T1046"
+      ],
+      "returned": [
+        "attack:T1205",
+        "attack:T1571",
+        "attack:T1205.001",
+        "attack:T1030",
+        "attack:T1078"
+      ]
+    },
+    {
+      "id": "g042",
+      "question": "What defences help against command traffic hidden inside name-resolution lookups?",
+      "relevant": [
+        "attack:T1071.004"
+      ],
+      "returned": [
+        "attack:T1001",
+        "attack:T1040",
+        "attack:T1665",
+        "attack:T1557.001",
+        "attack:T1568.002"
+      ]
+    },
+    {
+      "id": "g049",
+      "question": "A Java logging library lets an attacker-controlled string trigger a lookup to a remote endpoint and run code. Which known exploited flaw is this?",
+      "relevant": [
+        "kev:CVE-2021-44228",
+        "kev:CVE-2021-45046"
+      ],
+      "returned": [
+        "attack:T1499.004",
+        "kev:CVE-2025-55182",
+        "kev:CVE-2016-7256",
+        "kev:CVE-2011-3544",
+        "kev:CVE-2015-2590"
+      ]
+    },
+    {
+      "id": "g053",
+      "question": "On an F5 load balancer, a management function can be reached without logging in, allowing commands to be run. Which known exploited flaws match?",
+      "relevant": [
+        "kev:CVE-2022-1388",
+        "kev:CVE-2023-46747"
+      ],
+      "returned": [
+        "sigma:7aaaf4b8-e47c-4295-92ee-6ed40a6f60c8",
+        "sigma:05296024-fe8a-4baf-8f3d-9a5f5624ceb2",
+        "kev:CVE-2025-32433",
+        "attack:T1211",
+        "kev:CVE-2026-41225"
+      ]
+    },
+    {
+      "id": "g059",
+      "question": "Messages are being wrapped inside a different kind of traffic so that they can pass through the firewall.",
+      "relevant": [
+        "attack:T1572",
+        "attack:T1071.004"
+      ],
+      "returned": [
+        "attack:T1132",
+        "attack:T1071.003",
+        "attack:T1090.004",
+        "attack:T1090.001",
+        "attack:T1205.001"
+      ]
+    },
+    {
+      "id": "g060",
+      "question": "An intruder keeps their way back in by adding a new user on a Linux machine.",
+      "relevant": [
+        "attack:T1136.001"
+      ],
+      "returned": [
+        "sigma:0ac15ec3-d24f-4246-aa2a-3077bb1cf90e",
+        "attack:T1136",
+        "attack:T1098.007",
+        "attack:T1136.002",
+        "attack:T1098.004"
+      ]
+    }
+  ]
+}

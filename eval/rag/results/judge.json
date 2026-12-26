@@ -1,0 +1,673 @@
+{
+  "generated_at": "2026-12-24T14:50:47Z",
+  "command": "make eval-rag-judge",
+  "ragas_version": "0.4.4",
+  "questions": 60,
+  "gold_entries": 60,
+  "note": null,
+  "runs_sha256": "3702ce2723ab9425facb8a681f703db58ca7d7b0f793166a43f37b30acab63fa",
+  "models": {
+    "generator": [
+      "claude-sonnet-5-6"
+    ],
+    "judge": [
+      "claude-opus-5-6"
+    ]
+  },
+  "requests": {
+    "answer": 120,
+    "faithfulness": 240,
+    "context_precision": 519,
+    "context_recall": 120
+  },
+  "configs": {
+    "dense": {
+      "metrics": {
+        "faithfulness": {
+          "mean": 0.9041468253968254,
+          "low": 0.8557738095238094,
+          "high": 0.9449603174603175,
+          "n": 60
+        },
+        "context_precision": {
+          "mean": 0.47092592588519827,
+          "low": 0.37611111107649303,
+          "high": 0.5652777777276713,
+          "n": 60
+        },
+        "context_recall": {
+          "mean": 0.5930555555555556,
+          "low": 0.4722222222222222,
+          "high": 0.7097222222222223,
+          "n": 60
+        }
+      },
+      "per_question": {
+        "g001": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g002": {
+          "faithfulness": 0.8571428571428571,
+          "context_precision": 0.3333333333,
+          "context_recall": 1.0
+        },
+        "g003": {
+          "faithfulness": 1.0,
+          "context_precision": 0.49999999995,
+          "context_recall": 0.5
+        },
+        "g004": {
+          "faithfulness": 1.0,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g005": {
+          "faithfulness": 1.0,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g006": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g007": {
+          "faithfulness": 1.0,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g008": {
+          "faithfulness": 1.0,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g009": {
+          "faithfulness": 0.0,
+          "context_precision": 0.249999999975,
+          "context_recall": 1.0
+        },
+        "g010": {
+          "faithfulness": 0.75,
+          "context_precision": 0.699999999965,
+          "context_recall": 1.0
+        },
+        "g011": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g012": {
+          "faithfulness": 0.4,
+          "context_precision": 0.3333333333,
+          "context_recall": 0.0
+        },
+        "g013": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g014": {
+          "faithfulness": 1.0,
+          "context_precision": 0.49999999995,
+          "context_recall": 1.0
+        },
+        "g015": {
+          "faithfulness": 1.0,
+          "context_precision": 0.249999999975,
+          "context_recall": 1.0
+        },
+        "g016": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g017": {
+          "faithfulness": 0.75,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g018": {
+          "faithfulness": 1.0,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g019": {
+          "faithfulness": 0.75,
+          "context_precision": 0.49999999995,
+          "context_recall": 1.0
+        },
+        "g020": {
+          "faithfulness": 1.0,
+          "context_precision": 0.49999999995,
+          "context_recall": 0.0
+        },
+        "g021": {
+          "faithfulness": 1.0,
+          "context_precision": 0.49999999995,
+          "context_recall": 1.0
+        },
+        "g022": {
+          "faithfulness": 0.75,
+          "context_precision": 0.49999999995,
+          "context_recall": 0.0
+        },
+        "g023": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g024": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g025": {
+          "faithfulness": 0.6666666666666666,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g026": {
+          "faithfulness": 0.6666666666666666,
+          "context_precision": 0.249999999975,
+          "context_recall": 1.0
+        },
+        "g027": {
+          "faithfulness": 1.0,
+          "context_precision": 0.499999999975,
+          "context_recall": 1.0
+        },
+        "g028": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g029": {
+          "faithfulness": 1.0,
+          "context_precision": 0.3333333333,
+          "context_recall": 1.0
+        },
+        "g030": {
+          "faithfulness": 0.8,
+          "context_precision": 0.3333333333,
+          "context_recall": 1.0
+        },
+        "g031": {
+          "faithfulness": 1.0,
+          "context_precision": 0.7499999999625,
+          "context_recall": 1.0
+        },
+        "g032": {
+          "faithfulness": 1.0,
+          "context_precision": 0.49999999995,
+          "context_recall": 0.0
+        },
+        "g033": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g034": {
+          "faithfulness": 0.875,
+          "context_precision": 0.3333333333,
+          "context_recall": 0.5
+        },
+        "g035": {
+          "faithfulness": 1.0,
+          "context_precision": 0.3333333333,
+          "context_recall": 1.0
+        },
+        "g036": {
+          "faithfulness": 0.75,
+          "context_precision": 0.9999999999,
+          "context_recall": 0.25
+        },
+        "g037": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g038": {
+          "faithfulness": 1.0,
+          "context_precision": 0.94999999997625,
+          "context_recall": 1.0
+        },
+        "g039": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g040": {
+          "faithfulness": 1.0,
+          "context_precision": 0.4166666666458333,
+          "context_recall": 0.3333333333333333
+        },
+        "g041": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g042": {
+          "faithfulness": 1.0,
+          "context_precision": 0.19999999998,
+          "context_recall": 0.0
+        },
+        "g043": {
+          "faithfulness": 1.0,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g044": {
+          "faithfulness": 1.0,
+          "context_precision": 0.8055555555287036,
+          "context_recall": 1.0
+        },
+        "g045": {
+          "faithfulness": 1.0,
+          "context_precision": 0.8666666666377778,
+          "context_recall": 1.0
+        },
+        "g046": {
+          "faithfulness": 1.0,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g047": {
+          "faithfulness": 1.0,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g048": {
+          "faithfulness": 1.0,
+          "context_precision": 0.5833333333041666,
+          "context_recall": 1.0
+        },
+        "g049": {
+          "faithfulness": 0.6666666666666666,
+          "context_precision": 0.49999999995,
+          "context_recall": 0.5
+        },
+        "g050": {
+          "faithfulness": 1.0,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g051": {
+          "faithfulness": 1.0,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g052": {
+          "faithfulness": 1.0,
+          "context_precision": 0.49999999995,
+          "context_recall": 0.5
+        },
+        "g053": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g054": {
+          "faithfulness": 0.8,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g055": {
+          "faithfulness": 0.75,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g056": {
+          "faithfulness": 0.75,
+          "context_precision": 0.19999999998,
+          "context_recall": 1.0
+        },
+        "g057": {
+          "faithfulness": 0.8,
+          "context_precision": 0.4499999999775,
+          "context_recall": 1.0
+        },
+        "g058": {
+          "faithfulness": 0.6666666666666666,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g059": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g060": {
+          "faithfulness": 0.8,
+          "context_precision": 0.5833333333041666,
+          "context_recall": 1.0
+        }
+      }
+    },
+    "hybrid_rerank_bge": {
+      "metrics": {
+        "faithfulness": {
+          "mean": 0.8880555555555555,
+          "low": 0.836388888888889,
+          "high": 0.9322222222222223,
+          "n": 60
+        },
+        "context_precision": {
+          "mean": 0.5753703703228117,
+          "low": 0.46740740736910497,
+          "high": 0.6842592592056636,
+          "n": 60
+        },
+        "context_recall": {
+          "mean": 0.6361111111111111,
+          "low": 0.5083333333333333,
+          "high": 0.75,
+          "n": 60
+        }
+      },
+      "per_question": {
+        "g001": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g002": {
+          "faithfulness": 1.0,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g003": {
+          "faithfulness": 1.0,
+          "context_precision": 0.9999999999,
+          "context_recall": 0.5
+        },
+        "g004": {
+          "faithfulness": 0.75,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g005": {
+          "faithfulness": 0.8,
+          "context_precision": 0.49999999995,
+          "context_recall": 1.0
+        },
+        "g006": {
+          "faithfulness": 0.8333333333333334,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g007": {
+          "faithfulness": 0.8,
+          "context_precision": 0.36666666664833336,
+          "context_recall": 1.0
+        },
+        "g008": {
+          "faithfulness": 0.8,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g009": {
+          "faithfulness": 0.5,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g010": {
+          "faithfulness": 0.25,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g011": {
+          "faithfulness": 0.8,
+          "context_precision": 0.9999999999,
+          "context_recall": 0.0
+        },
+        "g012": {
+          "faithfulness": 0.5,
+          "context_precision": 0.9999999999,
+          "context_recall": 0.0
+        },
+        "g013": {
+          "faithfulness": 0.8,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g014": {
+          "faithfulness": 0.8,
+          "context_precision": 0.49999999995,
+          "context_recall": 1.0
+        },
+        "g015": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g016": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g017": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g018": {
+          "faithfulness": 0.6,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g019": {
+          "faithfulness": 0.3333333333333333,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g020": {
+          "faithfulness": 0.2,
+          "context_precision": 0.699999999965,
+          "context_recall": 1.0
+        },
+        "g021": {
+          "faithfulness": 0.75,
+          "context_precision": 0.3333333333,
+          "context_recall": 1.0
+        },
+        "g022": {
+          "faithfulness": 0.8,
+          "context_precision": 0.699999999965,
+          "context_recall": 1.0
+        },
+        "g023": {
+          "faithfulness": 0.75,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g024": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g025": {
+          "faithfulness": 1.0,
+          "context_precision": 0.5333333333155555,
+          "context_recall": 1.0
+        },
+        "g026": {
+          "faithfulness": 0.75,
+          "context_precision": 0.19999999998,
+          "context_recall": 1.0
+        },
+        "g027": {
+          "faithfulness": 1.0,
+          "context_precision": 0.49999999995,
+          "context_recall": 1.0
+        },
+        "g028": {
+          "faithfulness": 1.0,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g029": {
+          "faithfulness": 1.0,
+          "context_precision": 0.99999999995,
+          "context_recall": 1.0
+        },
+        "g030": {
+          "faithfulness": 1.0,
+          "context_precision": 0.3333333333,
+          "context_recall": 1.0
+        },
+        "g031": {
+          "faithfulness": 1.0,
+          "context_precision": 0.49999999995,
+          "context_recall": 0.6666666666666666
+        },
+        "g032": {
+          "faithfulness": 1.0,
+          "context_precision": 0.9999999999666667,
+          "context_recall": 1.0
+        },
+        "g033": {
+          "faithfulness": 0.8,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g034": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g035": {
+          "faithfulness": 1.0,
+          "context_precision": 0.19999999998,
+          "context_recall": 0.5
+        },
+        "g036": {
+          "faithfulness": 0.8333333333333334,
+          "context_precision": 0.9999999999,
+          "context_recall": 0.0
+        },
+        "g037": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g038": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g039": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g040": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g041": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g042": {
+          "faithfulness": 1.0,
+          "context_precision": 0.19999999998,
+          "context_recall": 0.0
+        },
+        "g043": {
+          "faithfulness": 1.0,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g044": {
+          "faithfulness": 1.0,
+          "context_precision": 0.8666666666377778,
+          "context_recall": 1.0
+        },
+        "g045": {
+          "faithfulness": 1.0,
+          "context_precision": 0.99999999995,
+          "context_recall": 1.0
+        },
+        "g046": {
+          "faithfulness": 1.0,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g047": {
+          "faithfulness": 1.0,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g048": {
+          "faithfulness": 1.0,
+          "context_precision": 0.7555555555303703,
+          "context_recall": 1.0
+        },
+        "g049": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g050": {
+          "faithfulness": 1.0,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g051": {
+          "faithfulness": 1.0,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g052": {
+          "faithfulness": 1.0,
+          "context_precision": 0.499999999975,
+          "context_recall": 1.0
+        },
+        "g053": {
+          "faithfulness": 1.0,
+          "context_precision": 0.0,
+          "context_recall": 0.0
+        },
+        "g054": {
+          "faithfulness": 1.0,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g055": {
+          "faithfulness": 1.0,
+          "context_precision": 0.999999999975,
+          "context_recall": 1.0
+        },
+        "g056": {
+          "faithfulness": 1.0,
+          "context_precision": 0.9999999999,
+          "context_recall": 1.0
+        },
+        "g057": {
+          "faithfulness": 1.0,
+          "context_precision": 0.99999999995,
+          "context_recall": 1.0
+        },
+        "g058": {
+          "faithfulness": 0.8333333333333334,
+          "context_precision": 0.3333333333,
+          "context_recall": 0.5
+        },
+        "g059": {
+          "faithfulness": 1.0,
+          "context_precision": 0.49999999995,
+          "context_recall": 1.0
+        },
+        "g060": {
+          "faithfulness": 1.0,
+          "context_precision": 0.99999999995,
+          "context_recall": 1.0
+        }
+      }
+    }
+  }
+}
