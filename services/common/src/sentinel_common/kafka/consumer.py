@@ -40,6 +40,7 @@ BATCH_SIZE = Histogram(
 )
 
 DLQ_FLUSH_TIMEOUT_S = 30.0
+DEFAULT_ASSIGNOR = "cooperative-sticky"
 
 
 class MessageLike(Protocol):
@@ -87,10 +88,12 @@ def consumer_config(bootstrap: str, group_id: str) -> dict[str, Any]:
         "client.id": group_id,
         "enable.auto.commit": False,
         "auto.offset.reset": "earliest",
-        "partition.assignment.strategy": "cooperative-sticky",
+        "partition.assignment.strategy": os.environ.get("KAFKA_ASSIGNOR") or DEFAULT_ASSIGNOR,
     }
     if instance_id := os.environ.get("KAFKA_GROUP_INSTANCE_ID"):
-        config["group.instance.id"] = instance_id  # static membership
+        # Static membership: a restart within session.timeout.ms (45 s, librdkafka's default)
+        # keeps the member's partitions and causes no rebalance (docs/adr/0043).
+        config["group.instance.id"] = instance_id
     return config
 
 
@@ -146,7 +149,12 @@ class BaseConsumer:
         previous = self._install_signal_handlers()
         health.ok = True
         try:
-            self._consumer.subscribe([self.topic], on_revoke=self._on_revoke, on_lost=self._on_lost)
+            self._consumer.subscribe(
+                [self.topic],
+                on_assign=self._on_assign,
+                on_revoke=self._on_revoke,
+                on_lost=self._on_lost,
+            )
             while not self._stop.is_set() and not (until and until()):
                 messages = self._consumer.consume(self._max_batch, self._max_wait_s)
                 if messages:
@@ -332,7 +340,21 @@ class BaseConsumer:
             self.committed[tp.topic, tp.partition] = tp.offset
             del self._pending[tp.topic, tp.partition]
 
+    def _log_rebalance(self, change: str, partitions: list[TopicPartition]) -> None:
+        """With a cooperative assignor these are only the partitions that move."""
+        moved = sorted(tp.partition for tp in partitions)
+        log.info(
+            "REBALANCE %s",
+            change,
+            extra={"topic": self.topic, "change": change, "partitions": moved},
+        )
+
+    def _on_assign(self, _consumer: Any, partitions: list[TopicPartition]) -> None:
+        # Not calling (incremental_)assign here leaves that to the client, as without a callback.
+        self._log_rebalance("assigned", partitions)
+
     def _on_revoke(self, _consumer: Any, partitions: list[TopicPartition]) -> None:
+        self._log_rebalance("revoked", partitions)
         revoked = {(tp.topic, tp.partition) for tp in partitions}
         self._commit(only=revoked)
         for key in revoked:
@@ -341,5 +363,6 @@ class BaseConsumer:
 
     def _on_lost(self, _consumer: Any, partitions: list[TopicPartition]) -> None:
         """Another member already owns these; committing would overwrite its progress."""
+        self._log_rebalance("lost", partitions)
         for tp in partitions:
             self._pending.pop((tp.topic, tp.partition), None)

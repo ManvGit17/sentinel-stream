@@ -195,3 +195,20 @@ def test_revoke_commits_and_lost_does_not() -> None:
     consumer._on_revoke(None, [TopicPartition("raw.flows", 0)])
     assert fakes.commits == [[(0, 5)]]
     assert consumer._pending == {}
+
+
+def test_rebalances_are_logged_with_the_partitions_that_move(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    fakes = Fakes([])
+    consumer = _run(fakes, Handler())
+    with caplog.at_level("INFO"):
+        consumer._on_assign(None, [TopicPartition("raw.flows", p) for p in (4, 1)])
+        consumer._on_revoke(None, [TopicPartition("raw.flows", 4)])
+        consumer._on_lost(None, [TopicPartition("raw.flows", 1)])
+    rows = [r for r in caplog.records if r.getMessage().startswith("REBALANCE")]
+    assert [(r.__dict__["change"], r.__dict__["partitions"]) for r in rows] == [
+        ("assigned", [1, 4]),
+        ("revoked", [4]),
+        ("lost", [1]),
+    ]

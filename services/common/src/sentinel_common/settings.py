@@ -6,6 +6,18 @@ import os
 from collections.abc import Mapping
 from dataclasses import dataclass
 
+PLACEHOLDER = "change-me-local-only"  # the value of every secret in .env.example
+
+
+def refuse_placeholders(env: Mapping[str, str], *names: str) -> None:
+    """A service must not run with a secret that is public because it is in .env.example."""
+    found = [name for name in names if env.get(name) == PLACEHOLDER]
+    if found:
+        raise ValueError(
+            f"{', '.join(found)} still holds the placeholder from .env.example; delete that line "
+            "from .env and run `make env`"
+        )
+
 
 @dataclass(frozen=True)
 class Settings:
