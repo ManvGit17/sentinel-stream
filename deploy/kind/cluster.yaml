@@ -1,0 +1,15 @@
+# One node: control plane and workloads together (6 GB Docker VM). No ports are published; the
+# scripts talk to the cluster through its kubeconfig in .tools/, and Prometheus over the Compose
+# network. Create it with `make k8s-up`, run from the repository root (the mount is relative).
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: sentinelstream
+nodes:
+  - role: control-plane
+    # KEDA 2.21 is tested on Kubernetes 1.34 to 1.36, so not kind's default of 1.37 (ADR 0042).
+    image: kindest/node:v1.36.4@sha256:099e049362a1526b2db71494e1947aae99bd16290d7c895f2b7ea312e3cbfaed
+    extraMounts:
+      # The embedding models of the investigator, or the stub bundles of the CI smoke test.
+      - hostPath: data/models
+        containerPath: /sentinelstream/models
+        readOnly: true

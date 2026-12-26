@@ -1,0 +1,11 @@
+# KEDA on the local cluster. The chart's own limits are 1000Mi for each of its three pods.
+resources:
+  operator:
+    requests: {cpu: 50m, memory: 64Mi}
+    limits: {memory: 256Mi}
+  metricServer:
+    requests: {cpu: 50m, memory: 48Mi}
+    limits: {memory: 192Mi}
+  webhooks:
+    requests: {cpu: 10m, memory: 24Mi}
+    limits: {memory: 128Mi}
