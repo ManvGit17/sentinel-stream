@@ -17,7 +17,11 @@ public record CorrelatorProperties(
     @DefaultValue("PT10S") Duration punctuateEvery,
     @DefaultValue("PT30S") Duration mergeHold,
     @DefaultValue("PT2H") Duration retention,
-    @DefaultValue("PT5S") Duration mergePunctuateEvery) {
+    @DefaultValue("PT5S") Duration mergePunctuateEvery,
+    // The merge stage's bounds (ADR 0019): an incident this large takes in no further incidents,
+    // and above the retained cap the longest-idle incidents are dropped.
+    @DefaultValue("2000") int maxIncidentAlerts,
+    @DefaultValue("50000") int maxRetainedAlerts) {
 
   public static CorrelatorProperties defaults() {
     return new CorrelatorProperties(
@@ -31,6 +35,8 @@ public record CorrelatorProperties(
         Duration.ofSeconds(10),
         Duration.ofSeconds(30),
         Duration.ofHours(2),
-        Duration.ofSeconds(5));
+        Duration.ofSeconds(5),
+        2_000,
+        50_000);
   }
 }

@@ -83,3 +83,20 @@ state must survive a restart.
   cluster it must be 3 (ADR 0020).
 - A fatal error stops the Streams client (`SHUTDOWN_CLIENT`), `/healthz` turns DOWN and Compose
   shows the container unhealthy. The thread is never silently replaced.
+
+## Update 2026-12-26: a fixed heap and a measured limit
+
+The image set the heap to 70% of the container limit (`MaxRAMPercentage`), and the limit was an
+estimate. A heap given as a share of the limit grows when the limit is raised, so it hides how much
+the program needs: under a long attack the container's peak reached its 768 MiB limit while only
+about 40 MiB had survived the last full collection.
+
+- **The heap is fixed**: `-Xmx256m`, which is twice the measured live data rounded up to 64 MiB, with
+  256 MiB as the least.
+- **The limit is the measured peak plus 25%**, rounded up to 64 MiB: 704 MiB, for a peak of 535 MiB
+  with the fixed heap. The chart requests 512 MiB, the peak after the scripted scenario.
+
+Measured by `make correlator-memory` ([memory report](../../eval/correlation/memory.md)): a run of
+60,000 alerts past the cap of retained alerts (ADR 0019), with the state of an earlier run restored
+from the changelogs. A change to the merge stage's caps, the session limits or the Java version needs
+a new run.

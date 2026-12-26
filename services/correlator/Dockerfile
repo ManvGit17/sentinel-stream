@@ -20,6 +20,8 @@ RUN groupadd --gid 10002 correlator \
  && chown correlator:correlator /var/lib/correlator
 COPY --from=build /correlator.jar /app/correlator.jar
 USER correlator
-ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=70 -XX:+ExitOnOutOfMemoryError"
+# A fixed heap from the measured live data, not a share of the container limit (ADR 0017,
+# eval/correlation/memory.md).
+ENV JAVA_TOOL_OPTIONS="-Xmx256m -XX:+ExitOnOutOfMemoryError"
 EXPOSE 9104
 ENTRYPOINT ["java", "-jar", "/app/correlator.jar"]

@@ -5,7 +5,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.IntStream;
 import org.apache.kafka.common.serialization.Serdes;
 import org.apache.kafka.streams.StreamsBuilder;
 import org.apache.kafka.streams.TestInputTopic;
@@ -13,6 +16,7 @@ import org.apache.kafka.streams.TestOutputTopic;
 import org.apache.kafka.streams.TopologyTestDriver;
 import org.apache.kafka.streams.kstream.Consumed;
 import org.apache.kafka.streams.kstream.Produced;
+import org.apache.kafka.streams.state.KeyValueIterator;
 import org.apache.kafka.streams.state.KeyValueStore;
 import org.apache.kafka.streams.state.Stores;
 import org.junit.jupiter.api.AfterEach;
@@ -27,6 +31,7 @@ import sentinelstream.correlator.model.Incident;
 import sentinelstream.correlator.model.Redirect;
 import sentinelstream.correlator.model.Session;
 import sentinelstream.correlator.ops.CorrelatorMetrics;
+import sentinelstream.correlator.serde.Contracts;
 import sentinelstream.correlator.serde.JsonSerde;
 import tools.jackson.databind.JsonNode;
 
@@ -41,6 +46,10 @@ class MergeProcessorTest {
 
   @BeforeEach
   void setUp() {
+    start(TestKit.props());
+  }
+
+  private void start(CorrelatorProperties props) {
     clock = new TestKit.Clock();
     registry = new SimpleMeterRegistry();
     wall = TestKit.T0.toEpochMilli();
@@ -59,7 +68,6 @@ class MergeProcessorTest {
             Stores.inMemoryKeyValueStore(MergeProcessor.REDIRECTS),
             strings,
             new JsonSerde<>(Redirect.class)));
-    CorrelatorProperties props = TestKit.props();
     builder.stream("candidates", Consumed.with(strings, new JsonSerde<>(Candidate.class)))
         .<String, JsonNode>process(
             () ->
@@ -134,6 +142,127 @@ class MergeProcessorTest {
 
   private static final String SRC = TestKit.id("incident-src");
   private static final String DST = TestKit.id("incident-dst");
+
+  /** Alert {@code i} of a long attack: four sources take turns against one host. */
+  private static AlertRef attack(int i) {
+    return new AlertRef(
+        TestKit.id("chain" + i),
+        i * 100L,
+        "flow",
+        "SSH-Patator",
+        "198.18.0." + (1 + i % 4),
+        "192.168.0.1",
+        null,
+        0.9);
+  }
+
+  /**
+   * A long attack: host sessions of 500 alerts, and one session per source that covers 2,000 of the
+   * host's alerts and so overlaps four of them. Every session shares alerts with the one before.
+   */
+  @Test
+  void aChainOfOverlappingSessionsStaysBounded() {
+    int total = 10_000;
+    Set<String> sent = new HashSet<>();
+    List<JsonNode> out = new ArrayList<>();
+    for (int end = 500; end <= total; end += 500) {
+      List<AlertRef> host = IntStream.range(end - 500, end).mapToObj(i -> attack(i)).toList();
+      send(TestKit.id("chain-dst" + end), "dst_host", "192.168.0.1", host, "window_closed");
+      int source = (end / 500) % 4;
+      List<AlertRef> own =
+          IntStream.range(Math.max(0, end - 2000), end)
+              .filter(i -> i % 4 == source)
+              .mapToObj(i -> attack(i))
+              .toList();
+      send(
+          TestKit.id("chain-src" + end),
+          "src_ip",
+          "198.18.0." + (1 + source),
+          own,
+          "window_closed");
+      host.forEach(a -> sent.add(a.eventId()));
+      advance(Duration.ofSeconds(40));
+      out.addAll(output.readValuesToList());
+    }
+
+    assertThat(out).isNotEmpty();
+    for (JsonNode incident : out) {
+      assertThat(Contracts.get().validate("incidents.open", incident)).isEmpty();
+      assertThat(incident.get("alert_count").asInt()).isLessThanOrEqualTo(2_000);
+    }
+    Set<String> kept = new HashSet<>();
+    KeyValueStore<String, Incident> incidents = driver.getKeyValueStore(MergeProcessor.INCIDENTS);
+    try (KeyValueIterator<String, Incident> all = incidents.all()) {
+      while (all.hasNext()) {
+        Incident incident = all.next().value;
+        assertThat(incident.alerts).hasSizeLessThanOrEqualTo(2_000);
+        incident.alerts.forEach(a -> kept.add(a.eventId()));
+      }
+    }
+    assertThat(kept).containsExactlyInAnyOrderElementsOf(sent);
+    for (JsonNode incident : out) {
+      incident.get("alert_ids").forEach(id -> assertThat(kept).contains(id.asString()));
+    }
+  }
+
+  /** A test that needs other properties replaces the driver built for the defaults. */
+  private void restart(CorrelatorProperties props) {
+    driver.close();
+    start(props);
+  }
+
+  @Test
+  void aboveTheRetainedAlertCapTheLongestIdleIncidentsGoFirstAndPendingOnesStay() {
+    restart(TestKit.propsWithStateLimits(2_000, 12));
+    String oldest = TestKit.id("cap-oldest");
+    String older = TestKit.id("cap-older");
+    String recent = TestKit.id("cap-recent");
+    String pending = TestKit.id("cap-pending");
+    for (String id : List.of(oldest, older, recent)) {
+      send(id, "src_ip", id, alerts(id, 0, 5, "SSH-Patator"), "window_closed");
+      advance(Duration.ofSeconds(40));
+    }
+    // 15 alerts are held and 12 may be: the oldest goes.
+    KeyValueStore<String, Incident> incidents = driver.getKeyValueStore(MergeProcessor.INCIDENTS);
+    KeyValueStore<String, String> index = driver.getKeyValueStore(MergeProcessor.ALERT_INDEX);
+    assertThat(incidents.get(oldest)).isNull();
+    assertThat(incidents.get(older)).isNotNull();
+    assertThat(incidents.get(recent)).isNotNull();
+    assertThat(index.approximateNumEntries()).isEqualTo(10);
+    assertThat(count("correlator.evicted.incidents")).isEqualTo(1);
+
+    // A pending incident is spared, however many alerts it holds.
+    send(pending, "src_ip", pending, alerts(pending, 0, 30, "SSH-Patator"), "window_closed");
+    advance(Duration.ofSeconds(10));
+    assertThat(incidents.get(pending)).isNotNull();
+    assertThat(incidents.get(older)).isNull();
+    assertThat(incidents.get(recent)).isNull();
+    assertThat(count("correlator.evicted.incidents")).isEqualTo(3);
+  }
+
+  @Test
+  void aSharedIndexEntrySurvivesTheOtherIncidentsRemoval() {
+    restart(TestKit.propsWithStateLimits(10, 12));
+    String first = TestKit.id("shared-first");
+    String second = TestKit.id("shared-second");
+    List<AlertRef> a = alerts("sh", 0, 9, "SSH-Patator");
+    send(first, "src_ip", "198.18.0.1", a, "window_closed");
+    advance(Duration.ofSeconds(40));
+    // One shared alert and five new ones: 14 would pass the cap of 10, so it stays apart.
+    List<AlertRef> b =
+        concat(alerts("sh", 8, 9, "SSH-Patator"), alerts("sh2", 0, 5, "SSH-Patator"));
+    send(second, "dst_host", "192.168.0.1", b, "window_closed");
+    advance(Duration.ofSeconds(40));
+
+    // 14 indexed alerts and 12 may be kept, so the first (idle longer) has been dropped.
+    KeyValueStore<String, Incident> incidents = driver.getKeyValueStore(MergeProcessor.INCIDENTS);
+    KeyValueStore<String, String> index = driver.getKeyValueStore(MergeProcessor.ALERT_INDEX);
+    assertThat(incidents.get(first)).isNull();
+    assertThat(incidents.get(second)).isNotNull();
+    assertThat(index.get(TestKit.id("sh8"))).isEqualTo(second);
+    assertThat(index.get(TestKit.id("sh0"))).isNull();
+    assertThat(index.approximateNumEntries()).isEqualTo(6);
+  }
 
   @Test
   void theIncidentWithTheMostAlertsSurvives() {

@@ -63,7 +63,9 @@ class CorrelatorIntegrationTest {
         Duration.ofSeconds(1),
         Duration.ofSeconds(3),
         Duration.ofHours(2),
-        Duration.ofSeconds(1));
+        Duration.ofSeconds(1),
+        2_000,
+        50_000);
   }
 
   private KafkaStreams start(Path stateDir) {

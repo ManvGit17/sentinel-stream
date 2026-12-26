@@ -53,6 +53,11 @@ public class CorrelatorMetrics {
     count("correlator.merges");
   }
 
+  /** An incident dropped from state because too many alerts were retained. */
+  public void evictedIncident() {
+    count("correlator.evicted.incidents");
+  }
+
   public void suppressed() {
     count("correlator.suppressed");
   }

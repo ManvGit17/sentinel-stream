@@ -8,6 +8,7 @@ import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -39,7 +40,9 @@ import tools.jackson.databind.node.ObjectNode;
 /**
  * Merges candidates that share alerts into one incident, holds closing incidents briefly so
  * overlapping ones can merge first, and emits an incident only when its content changed (ADR 0019).
- * It runs on one partition because it must see every candidate.
+ * It runs on one partition because it must see every candidate. Its state is bounded by count as
+ * well as by time: an incident stops taking in others at maxIncidentAlerts, and above
+ * maxRetainedAlerts the longest-idle incidents are dropped.
  */
 public final class MergeProcessor implements Processor<String, Candidate, String, JsonNode> {
   public static final String INCIDENTS = "incidents";
@@ -128,24 +131,22 @@ public final class MergeProcessor implements Processor<String, Candidate, String
         }
       }
     }
-    Incident survivor = own;
-    if (parts.size() > 1) {
-      survivor = merge(parts.values().stream().toList(), now);
-    }
-    survivor.updatedAt = now;
+    List<Incident> changed =
+        parts.size() > 1 ? merge(own, parts.values().stream().toList(), now) : List.of(own);
 
     // 4. Emit now for an early emit; hold a closing incident so overlapping ones can join it.
-    if (candidate.emitReason().equals("severity_threshold")) {
-      emit(survivor, candidate.emitReason(), now);
-      incidents.put(survivor.incidentId, survivor);
-      indexAlerts(survivor);
-    } else {
-      if (survivor.pendingSince == 0) {
-        survivor.pendingSince = now;
+    for (Incident incident : changed) {
+      incident.updatedAt = now;
+      if (candidate.emitReason().equals("severity_threshold")) {
+        emit(incident, candidate.emitReason(), now);
+      } else {
+        if (incident.pendingSince == 0) {
+          incident.pendingSince = now;
+        }
+        incident.pendingReason = candidate.emitReason();
       }
-      survivor.pendingReason = candidate.emitReason();
-      incidents.put(survivor.incidentId, survivor);
-      indexAlerts(survivor);
+      incidents.put(incident.incidentId, incident);
+      indexAlerts(incident);
     }
   }
 
@@ -174,9 +175,13 @@ public final class MergeProcessor implements Processor<String, Candidate, String
   }
 
   /**
-   * The survivor has the most alerts; ties go to the earliest start, then dst_host, then the id.
+   * The survivor has the most alerts; ties go to the earliest start, then dst_host, then the id. It
+   * takes in the others, largest first, as long as it stays within maxIncidentAlerts; the rest stay
+   * incidents of their own.
+   *
+   * @return the incidents to write, the candidate's own last so that a shared alert points to it
    */
-  private Incident merge(List<Incident> parts, long now) {
+  private List<Incident> merge(Incident own, List<Incident> parts, long now) {
     Comparator<Incident> order =
         Comparator.<Incident>comparingInt(i -> -i.alerts.size())
             .thenComparingLong(i -> i.firstSeen)
@@ -185,7 +190,19 @@ public final class MergeProcessor implements Processor<String, Candidate, String
     List<Incident> sorted = new ArrayList<>(parts);
     sorted.sort(order);
     Incident survivor = sorted.getFirst();
+    Set<String> held = new HashSet<>();
+    survivor.alerts.forEach(a -> held.add(a.eventId()));
+    boolean absorbed = false;
+    boolean ownAbsorbed = false;
     for (Incident loser : sorted.subList(1, sorted.size())) {
+      long added = loser.alerts.stream().filter(a -> !held.contains(a.eventId())).count();
+      // One that brings no new alert is a duplicate and is merged whatever the size.
+      if (added > 0 && held.size() + added > props.maxIncidentAlerts()) {
+        continue;
+      }
+      absorbed = true;
+      ownAbsorbed |= loser == own;
+      loser.alerts.forEach(a -> held.add(a.eventId()));
       union(survivor, loser.alerts);
       survivor.firstSeen = Math.min(survivor.firstSeen, loser.firstSeen);
       survivor.lastSeen = Math.max(survivor.lastSeen, loser.lastSeen);
@@ -204,7 +221,10 @@ public final class MergeProcessor implements Processor<String, Candidate, String
       }
       metrics.merge();
     }
-    return survivor;
+    if (survivor == own || ownAbsorbed) {
+      return List.of(survivor);
+    }
+    return absorbed ? List.of(survivor, own) : List.of(own);
   }
 
   private void indexAlerts(Incident incident) {
@@ -232,12 +252,8 @@ public final class MergeProcessor implements Processor<String, Candidate, String
       i.updatedAt = now;
       incidents.put(i.incidentId, i);
     }
-    for (Incident i : expired) {
-      for (AlertRef a : i.alerts) {
-        alertIndex.delete(a.eventId());
-      }
-      incidents.delete(i.incidentId);
-    }
+    expired.forEach(this::remove);
+    evictAboveCap();
     List<String> oldRedirects = new ArrayList<>();
     try (KeyValueIterator<String, Redirect> all = redirects.all()) {
       while (all.hasNext()) {
@@ -248,6 +264,43 @@ public final class MergeProcessor implements Processor<String, Candidate, String
       }
     }
     oldRedirects.forEach(redirects::delete);
+  }
+
+  /** Drop an incident and the index entries that still point to it (an alert can be in two). */
+  private void remove(Incident incident) {
+    for (AlertRef a : incident.alerts) {
+      if (incident.incidentId.equals(alertIndex.get(a.eventId()))) {
+        alertIndex.delete(a.eventId());
+      }
+    }
+    incidents.delete(incident.incidentId);
+  }
+
+  /**
+   * Above maxRetainedAlerts, drop the longest-idle incidents that are not waiting to be emitted.
+   */
+  private void evictAboveCap() {
+    if (alertIndex.approximateNumEntries() <= props.maxRetainedAlerts()) {
+      return; // the in-memory store counts exactly
+    }
+    record Idle(String id, long updatedAt) {}
+    List<Idle> idle = new ArrayList<>();
+    try (KeyValueIterator<String, Incident> all = incidents.all()) {
+      while (all.hasNext()) {
+        Incident i = all.next().value;
+        if (i.pendingSince == 0) {
+          idle.add(new Idle(i.incidentId, i.updatedAt));
+        }
+      }
+    }
+    idle.sort(Comparator.comparingLong(Idle::updatedAt).thenComparing(Idle::id));
+    for (Idle oldest : idle) {
+      if (alertIndex.approximateNumEntries() <= props.maxRetainedAlerts()) {
+        return;
+      }
+      remove(incidents.get(oldest.id()));
+      metrics.evictedIncident();
+    }
   }
 
   /** Emit the incident unless nothing changed since the last emit. */

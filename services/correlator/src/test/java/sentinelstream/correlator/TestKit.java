@@ -189,6 +189,27 @@ public final class TestKit {
         d.punctuateEvery(),
         d.mergeHold(),
         d.retention(),
-        d.mergePunctuateEvery());
+        d.mergePunctuateEvery(),
+        d.maxIncidentAlerts(),
+        d.maxRetainedAlerts());
+  }
+
+  /** The defaults with smaller bounds on the merge stage's state. */
+  public static CorrelatorProperties propsWithStateLimits(int incidentAlerts, int retainedAlerts) {
+    CorrelatorProperties d = CorrelatorProperties.defaults();
+    return new CorrelatorProperties(
+        d.sessionGap(),
+        d.grace(),
+        d.maxDuration(),
+        d.maxAlerts(),
+        d.minAlerts(),
+        d.dstMinSources(),
+        d.idleAfter(),
+        d.punctuateEvery(),
+        d.mergeHold(),
+        d.retention(),
+        d.mergePunctuateEvery(),
+        incidentAlerts,
+        retainedAlerts);
   }
 }

@@ -57,3 +57,23 @@ that. But then the same alert sits in two sessions, and the analyst must see one
   revision; the survivor lists it in `merged_from`, and consumers should treat merged-away ids as
   superseded.
 - The hold adds up to 30 s (plus the 5 s punctuation) to the latency of a closing emit.
+
+## Update 2026-12-26: the merge state is bounded by count as well as time
+
+Expiry after 2 hours bounds the stores only if incidents stop growing. Overlapping sessions chain:
+each shares an alert with the one before, so a long attack kept merging into one incident whose
+state, message and index entries grew for as long as it lasted.
+
+- **An incident with 2,000 alerts takes in no further incidents** (`maxIncidentAlerts`). A candidate
+  that would take it past that is kept as an incident of its own.
+- **At most 50,000 alerts are kept in the index** (`maxRetainedAlerts`). Above that, the punctuator
+  drops the incidents updated longest ago and counts them (`correlator.evicted.incidents`). An
+  incident still waiting to be emitted is not dropped.
+
+The 2,000 is a limit on taking in other incidents, not on the incident's size: the sessions it has
+already taken in still add their later alerts to it, so it can pass 2,000 by at most 500 for each of
+those sessions that is still open.
+
+Consequences: a very long attack is reported as several incidents (one source alone already gives
+one per 500 alerts), and an incident that was evicted and then receives a late update starts again
+at revision 1.
