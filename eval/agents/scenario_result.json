@@ -1,0 +1,469 @@
+{
+  "checked_at": "2026-12-26T07:05:18+00:00",
+  "incident_id": "1e1ecc7d-674f-5842-aaa9-95d8a8e6e2d1",
+  "revision": 1,
+  "status": "done",
+  "incident": {
+    "ts": "2026-12-26T07:00:28.601Z",
+    "source": "correlator",
+    "tactics": [
+      "TA0006",
+      "TA0007"
+    ],
+    "event_id": "54c425dc-df45-53bc-860f-9ecb356bf466",
+    "revision": 1,
+    "severity": "high",
+    "alert_ids": [
+      "040ae096-eed3-4548-87f0-68ef6386586e",
+      "0a95f8b8-47a1-4810-9d23-f2e2975e31d4",
+      "11d99825-8ef8-4cd5-9874-126faa97155a",
+      "142d3c20-7584-4db1-8ad3-47dd3210234c",
+      "17631471-e464-4003-ade8-19915466df6d",
+      "27479d18-90d4-4719-93f3-b3d8e964ef9e",
+      "2b0bc2d5-1bde-40fd-8656-63110725db68",
+      "320e0afb-b383-4b07-8d5c-2de060b10cec",
+      "3f3ce2b3-fff2-4cb3-aba8-b77586dfdadb",
+      "40f53d72-f64c-4c07-ac13-69e1aa6a5cc8",
+      "4c1fdf94-66e6-483d-bad7-28af248cdb19",
+      "59708c74-2e4d-4c30-8e33-19833f8048b6",
+      "669066f0-ccfd-4922-8706-73fe92a39a5b",
+      "67c5d670-ac11-455a-9b5b-46e6387d0774",
+      "685375b6-8789-48a1-bcd3-c89de7d73cff",
+      "6ac39f34-eb94-4971-8760-be44c7452e9a",
+      "6ce8e21b-0b69-468c-ba0d-181570a15940",
+      "6e525afc-bb31-409a-84ac-28c6d00cc66d",
+      "6fbdc8b5-745f-401e-8ca9-3c821e418a6f",
+      "77bfe600-64bf-4b77-a173-303305d88c16",
+      "803e6763-ffeb-4c9b-8276-c2cb717d3a46",
+      "8865628a-06f3-47d3-a9ca-cf0adfd84e9f",
+      "91a3dd61-fda8-476e-9550-b5aec704ed4f",
+      "95cc5e44-da9e-4cd2-b63f-d356952ca7c3",
+      "9e003272-d4d5-4846-a986-4dff2db0d1ff",
+      "a5b9d0f8-1033-4e26-be9b-e2f27ed70b6e",
+      "a5e93699-6f49-41c6-8db3-6ade3598b6e4",
+      "a9102fd5-bff9-4451-a345-e79dd0d4565c",
+      "abd07c02-d0c3-4b5a-822e-b9d78635d319",
+      "bb2d223a-e402-44d3-89c4-70db8bb428df",
+      "bd2f62f6-dca2-4dc1-80c4-2c45327acf81",
+      "c006953d-b79d-4adc-af52-e5bc4d3c49d5",
+      "c5b0ba5e-54e8-473e-93df-42befa961626",
+      "cbab353c-99de-4c77-9cbe-b85e50034ceb",
+      "d35b270b-ab1e-4e7d-bd60-81085c7b6f0b",
+      "debe0716-9b66-41dd-9543-943d7ee45894",
+      "e7f32c2c-c11f-44b7-ba73-eb084423a928",
+      "e9d8edee-bded-4eac-a57c-241790d3b0d9",
+      "eaf5b520-c65d-4b87-a9aa-d7dafe90becb",
+      "eee68562-204f-46fb-a91e-3cadee609a52",
+      "f1cc9468-d7e1-41eb-96fc-9aa031a4590f"
+    ],
+    "last_seen": "2026-12-26T07:00:28.601Z",
+    "first_seen": "2026-12-26T06:57:58.600Z",
+    "techniques": [
+      "T1046",
+      "T1110.001"
+    ],
+    "alert_count": 41,
+    "emit_reason": "severity_threshold",
+    "incident_id": "1e1ecc7d-674f-5842-aaa9-95d8a8e6e2d1",
+    "merged_from": [],
+    "schema_version": "1.1",
+    "correlation_key": {
+      "type": "src_ip",
+      "value": "198.18.160.7"
+    },
+    "counts_by_label": {
+      "PortScan": 40,
+      "SSH-Patator": 1
+    }
+  },
+  "report": {
+    "incident_id": "1e1ecc7d-674f-5842-aaa9-95d8a8e6e2d1",
+    "revision": 1,
+    "verdict": {
+      "verdict": "malicious",
+      "severity": "high",
+      "citations": [
+        {
+          "claim": "198.18.160.7 triggered 40 PortScan alerts and 30 SSH-Patator alerts against the same host, 198.19.160.10, each with a maximum score of 0.95.",
+          "evidence_id": "sql:1"
+        },
+        {
+          "claim": "The SSH-Patator alerts began at 07:00:28, about 90 seconds after the last PortScan alert at 06:58:57.",
+          "evidence_id": "sql:1"
+        },
+        {
+          "claim": "The source has 40 PortScan and 30 SSH-Patator alerts in 24 hours, so the SSH activity was repeated and not a single alert.",
+          "evidence_id": "enr:2"
+        },
+        {
+          "claim": "T1046: port scans are a common method of listing the services running on remote hosts, which matches the PortScan alerts.",
+          "evidence_id": "kb:attack:T1046"
+        },
+        {
+          "claim": "T1110.001: adversaries may guess passwords repeatedly, and SSH on port 22 is a commonly targeted service, which matches the SSH-Patator alerts.",
+          "evidence_id": "kb:attack:T1110.001"
+        },
+        {
+          "claim": "No raw flows were found for the source between 06:50 and 07:10, so the ports probed and the use of port 22 are unconfirmed.",
+          "evidence_id": "sql:2"
+        },
+        {
+          "claim": "No logs mention the source between 06:50 and 07:10, so login success or failure cannot be determined.",
+          "evidence_id": "sql:3"
+        },
+        {
+          "claim": "Neither the source nor the target has an asset record, so ownership and authorisation are unknown.",
+          "evidence_id": "enr:3"
+        },
+        {
+          "claim": "There were no prior incidents for this source in the last 24 hours.",
+          "evidence_id": "enr:1"
+        }
+      ],
+      "report_md": "## Summary\n\nSource 198.18.160.7 triggered 40 PortScan alerts and then 30 SSH-Patator alerts against one host, 198.19.160.10, in about three and a half minutes. The order (scan, short pause, SSH password guessing on the same target) fits an attacker finding a service and then attacking it. There is no evidence that a login succeeded, and the raw flows and logs that would confirm the activity were not found.\n\n## What happened (UTC, 2026-12-26)\n\n| Time | Activity | Alerts | Max score |\n|---|---|---|---|\n| 06:57:58 to 06:58:57 | PortScan against 198.19.160.10 | 40 | 0.95 |\n| 07:00:28 to 07:01:26 | SSH-Patator against 198.19.160.10 | 30 | 0.95 |\n\nThe incident record counts only 1 SSH-Patator alert because it was emitted when the severity threshold was reached. The later queries show 30, so the SSH activity was not a single stray alert.\n\n## What supports the verdict\n\n- Both alert types share the same source and the same target [sql:1].\n- The SSH alerts began about 90 seconds after the last scan alert [sql:1].\n- The volume is repeated: 40 scan alerts and 30 SSH alerts, each within about one minute [enr:2].\n- The behaviour matches Network Service Discovery (T1046) and Password Guessing (T1110.001), for which SSH is a commonly targeted service [kb:attack:T1046] [kb:attack:T1110.001].\n\n## What is uncertain\n\n- **No raw flows were found** for the source between 06:50 and 07:10 [sql:2]. The number of ports probed and the use of port 22 are therefore unconfirmed. Because alerts exist without matching flows, this may be a data gap or alerts that did not come from recorded traffic; it does not show that the activity did not happen.\n- **No logs mention the source** [sql:3]. Failed or successful logins cannot be confirmed or ruled out.\n- The verdict rests on detection labels and scores from one alert source, without independent confirmation.\n- An authorised scan or security test is possible. Neither address has an asset record, and nothing in the evidence shows authorisation [enr:3].\n- There are no prior incidents for this source in 24 hours, so there is no history to compare with [enr:1].\n\n## What to check next\n\n1. Review the SSH authentication logs on 198.19.160.10 from 06:57 onwards for failed logins and, above all, any accepted login from 198.18.160.7.\n2. Find out why raw flows and logs are missing for this window, then confirm the ports probed and the SSH connection count.\n3. Identify the owners of both addresses and ask whether a scan or test was scheduled. If it was, downgrade the incident.\n4. If 198.18.160.7 is an internal host, check it for compromise.\n5. Check whether the source has continued after 07:01:26 or contacted other hosts.\n6. If no authorisation is found, consider proposing a temporary block of 198.18.160.7 for analyst approval. If a login succeeded, raise the severity and treat 198.19.160.10 as compromised.",
+      "confidence": 0.7,
+      "techniques": [
+        "T1046",
+        "T1110.001"
+      ]
+    },
+    "report_md": "## Summary\n\nSource 198.18.160.7 triggered 40 PortScan alerts and then 30 SSH-Patator alerts against one host, 198.19.160.10, in about three and a half minutes. The order (scan, short pause, SSH password guessing on the same target) fits an attacker finding a service and then attacking it. There is no evidence that a login succeeded, and the raw flows and logs that would confirm the activity were not found.\n\n## What happened (UTC, 2026-12-26)\n\n| Time | Activity | Alerts | Max score |\n|---|---|---|---|\n| 06:57:58 to 06:58:57 | PortScan against 198.19.160.10 | 40 | 0.95 |\n| 07:00:28 to 07:01:26 | SSH-Patator against 198.19.160.10 | 30 | 0.95 |\n\nThe incident record counts only 1 SSH-Patator alert because it was emitted when the severity threshold was reached. The later queries show 30, so the SSH activity was not a single stray alert.\n\n## What supports the verdict\n\n- Both alert types share the same source and the same target [sql:1].\n- The SSH alerts began about 90 seconds after the last scan alert [sql:1].\n- The volume is repeated: 40 scan alerts and 30 SSH alerts, each within about one minute [enr:2].\n- The behaviour matches Network Service Discovery (T1046) and Password Guessing (T1110.001), for which SSH is a commonly targeted service [kb:attack:T1046] [kb:attack:T1110.001].\n\n## What is uncertain\n\n- **No raw flows were found** for the source between 06:50 and 07:10 [sql:2]. The number of ports probed and the use of port 22 are therefore unconfirmed. Because alerts exist without matching flows, this may be a data gap or alerts that did not come from recorded traffic; it does not show that the activity did not happen.\n- **No logs mention the source** [sql:3]. Failed or successful logins cannot be confirmed or ruled out.\n- The verdict rests on detection labels and scores from one alert source, without independent confirmation.\n- An authorised scan or security test is possible. Neither address has an asset record, and nothing in the evidence shows authorisation [enr:3].\n- There are no prior incidents for this source in 24 hours, so there is no history to compare with [enr:1].\n\n## What to check next\n\n1. Review the SSH authentication logs on 198.19.160.10 from 06:57 onwards for failed logins and, above all, any accepted login from 198.18.160.7.\n2. Find out why raw flows and logs are missing for this window, then confirm the ports probed and the SSH connection count.\n3. Identify the owners of both addresses and ask whether a scan or test was scheduled. If it was, downgrade the incident.\n4. If 198.18.160.7 is an internal host, check it for compromise.\n5. Check whether the source has continued after 07:01:26 or contacted other hosts.\n6. If no authorisation is found, consider proposing a temporary block of 198.18.160.7 for analyst approval. If a login succeeded, raise the severity and treat 198.19.160.10 as compromised.",
+    "techniques": [
+      "T1046",
+      "T1110.001"
+    ],
+    "citations": [
+      {
+        "claim": "198.18.160.7 triggered 40 PortScan alerts and 30 SSH-Patator alerts against the same host, 198.19.160.10, each with a maximum score of 0.95.",
+        "evidence_id": "sql:1"
+      },
+      {
+        "claim": "The SSH-Patator alerts began at 07:00:28, about 90 seconds after the last PortScan alert at 06:58:57.",
+        "evidence_id": "sql:1"
+      },
+      {
+        "claim": "The source has 40 PortScan and 30 SSH-Patator alerts in 24 hours, so the SSH activity was repeated and not a single alert.",
+        "evidence_id": "enr:2"
+      },
+      {
+        "claim": "T1046: port scans are a common method of listing the services running on remote hosts, which matches the PortScan alerts.",
+        "evidence_id": "kb:attack:T1046"
+      },
+      {
+        "claim": "T1110.001: adversaries may guess passwords repeatedly, and SSH on port 22 is a commonly targeted service, which matches the SSH-Patator alerts.",
+        "evidence_id": "kb:attack:T1110.001"
+      },
+      {
+        "claim": "No raw flows were found for the source between 06:50 and 07:10, so the ports probed and the use of port 22 are unconfirmed.",
+        "evidence_id": "sql:2"
+      },
+      {
+        "claim": "No logs mention the source between 06:50 and 07:10, so login success or failure cannot be determined.",
+        "evidence_id": "sql:3"
+      },
+      {
+        "claim": "Neither the source nor the target has an asset record, so ownership and authorisation are unknown.",
+        "evidence_id": "enr:3"
+      },
+      {
+        "claim": "There were no prior incidents for this source in the last 24 hours.",
+        "evidence_id": "enr:1"
+      }
+    ],
+    "unsupported_claims": [],
+    "models": {
+      "cheap": "claude-sonnet-5-6",
+      "strong": "claude-opus-5-6"
+    },
+    "estimated_tokens": 13525,
+    "estimated_cost_usd": "0.078180",
+    "degraded": false,
+    "cached_from": null,
+    "langfuse_trace_id": null,
+    "prompt_versions": {
+      "triage": "local",
+      "analyst": "local",
+      "responder": "local",
+      "followup_sql": "local",
+      "investigator": "local",
+      "followup_answer": "local"
+    },
+    "created_at": "2026-12-26 07:04:14.490245+00:00",
+    "eval_run": null
+  },
+  "techniques": [
+    {
+      "technique": "T1046",
+      "kb_citations": [
+        "kb:attack:T1046"
+      ]
+    },
+    {
+      "technique": "T1110.001",
+      "kb_citations": [
+        "kb:attack:T1110.001"
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "proposal_id": "2183c810-3995-56cb-b7c7-671599295e20",
+      "incident_id": "1e1ecc7d-674f-5842-aaa9-95d8a8e6e2d1",
+      "revision": 1,
+      "action_type": "open_ticket",
+      "target": "198.19.160.10",
+      "rationale": "A person should check whether any SSH login from 198.18.160.7 succeeded on this host. No logs mention the source between 06:50 and 07:10 UTC, so login success or failure cannot be determined. The follow-up should review the host's own SSH authentication logs from 07:00 UTC onwards, identify the owners of both addresses, confirm whether a scan or security test was authorised, and find out why no raw flows or logs were recorded for the source. Isolating the host is not proposed because nothing in the evidence shows it is compromised; reconsider if a successful login is found.",
+      "evidence_id": "sql:3",
+      "gate_allowed": true,
+      "gate_reason": "",
+      "status": "approved",
+      "eval_run": null
+    },
+    {
+      "proposal_id": "37d29714-a663-5c21-9b38-7a16e3a24b4a",
+      "incident_id": "1e1ecc7d-674f-5842-aaa9-95d8a8e6e2d1",
+      "revision": 1,
+      "action_type": "block_ip",
+      "target": "198.18.160.7",
+      "rationale": "This address is the only source of the activity: 40 PortScan alerts followed about 90 seconds later by 30 SSH-Patator alerts against the same host, 198.19.160.10, each with a maximum score of 0.95. Blocking this single address would stop further scanning and password guessing from it. It is not marked as protected, but it has no asset record and no raw flows or logs confirm the alerts, so check that it is not an authorised scanner before approving.",
+      "evidence_id": "sql:1",
+      "gate_allowed": true,
+      "gate_reason": "",
+      "status": "rejected",
+      "eval_run": null
+    }
+  ],
+  "decisions": [
+    {
+      "proposal_id": "2183c810-3995-56cb-b7c7-671599295e20",
+      "incident_id": "1e1ecc7d-674f-5842-aaa9-95d8a8e6e2d1",
+      "decision": "approved",
+      "analyst": "analyst",
+      "decided_at": "2026-12-26 07:04:45.712861+00:00",
+      "note": null
+    },
+    {
+      "proposal_id": "37d29714-a663-5c21-9b38-7a16e3a24b4a",
+      "incident_id": "1e1ecc7d-674f-5842-aaa9-95d8a8e6e2d1",
+      "decision": "rejected",
+      "analyst": "analyst",
+      "decided_at": "2026-12-26 07:04:48.474216+00:00",
+      "note": null
+    }
+  ],
+  "audit": [
+    {
+      "proposal_id": "2183c810-3995-56cb-b7c7-671599295e20",
+      "incident_id": "1e1ecc7d-674f-5842-aaa9-95d8a8e6e2d1",
+      "revision": 1,
+      "event_id": "6d92ac43-554f-5a8c-8053-2bd123d26589",
+      "action_type": "open_ticket",
+      "target": "198.19.160.10",
+      "decision": "approved",
+      "decided_by": "analyst",
+      "decided_at": "2026-12-26 07:04:45.712000+00:00",
+      "simulated": true,
+      "message": {
+        "ts": "2026-12-26T07:04:45.712Z",
+        "source": "agent-service.executor",
+        "target": "198.19.160.10",
+        "decision": "approved",
+        "event_id": "6d92ac43-554f-5a8c-8053-2bd123d26589",
+        "rationale": "A person should check whether any SSH login from 198.18.160.7 succeeded on this host. No logs mention the source between 06:50 and 07:10 UTC, so login success or failure cannot be determined. The follow-up should review the host's own SSH authentication logs from 07:00 UTC onwards, identify the owners of both addresses, confirm whether a scan or security test was authorised, and find out why no raw flows or logs were recorded for the source. Isolating the host is not proposed because nothing in the evidence shows it is compromised; reconsider if a successful login is found.",
+        "simulated": true,
+        "decided_at": "2026-12-26T07:04:45.712Z",
+        "decided_by": "analyst",
+        "action_type": "open_ticket",
+        "incident_id": "1e1ecc7d-674f-5842-aaa9-95d8a8e6e2d1",
+        "proposed_by": "responder",
+        "schema_version": "1.0"
+      },
+      "recorded_at": "2026-12-26 07:04:48.845151+00:00"
+    },
+    {
+      "proposal_id": "37d29714-a663-5c21-9b38-7a16e3a24b4a",
+      "incident_id": "1e1ecc7d-674f-5842-aaa9-95d8a8e6e2d1",
+      "revision": 1,
+      "event_id": "91981506-756a-5747-a7ac-d2f184975d74",
+      "action_type": "block_ip",
+      "target": "198.18.160.7",
+      "decision": "rejected",
+      "decided_by": "analyst",
+      "decided_at": "2026-12-26 07:04:48.474000+00:00",
+      "simulated": true,
+      "message": {
+        "ts": "2026-12-26T07:04:48.474Z",
+        "source": "agent-service.executor",
+        "target": "198.18.160.7",
+        "decision": "rejected",
+        "event_id": "91981506-756a-5747-a7ac-d2f184975d74",
+        "rationale": "This address is the only source of the activity: 40 PortScan alerts followed about 90 seconds later by 30 SSH-Patator alerts against the same host, 198.19.160.10, each with a maximum score of 0.95. Blocking this single address would stop further scanning and password guessing from it. It is not marked as protected, but it has no asset record and no raw flows or logs confirm the alerts, so check that it is not an authorised scanner before approving.",
+        "simulated": true,
+        "decided_at": "2026-12-26T07:04:48.474Z",
+        "decided_by": "analyst",
+        "action_type": "block_ip",
+        "incident_id": "1e1ecc7d-674f-5842-aaa9-95d8a8e6e2d1",
+        "proposed_by": "responder",
+        "schema_version": "1.0"
+      },
+      "recorded_at": "2026-12-26 07:04:48.853265+00:00"
+    }
+  ],
+  "actions": [
+    {
+      "event_id": "6d92ac43-554f-5a8c-8053-2bd123d26589",
+      "ts": "2026-12-26T07:04:45.712Z",
+      "source": "agent-service.executor",
+      "schema_version": "1.0",
+      "incident_id": "1e1ecc7d-674f-5842-aaa9-95d8a8e6e2d1",
+      "action_type": "open_ticket",
+      "target": "198.19.160.10",
+      "rationale": "A person should check whether any SSH login from 198.18.160.7 succeeded on this host. No logs mention the source between 06:50 and 07:10 UTC, so login success or failure cannot be determined. The follow-up should review the host's own SSH authentication logs from 07:00 UTC onwards, identify the owners of both addresses, confirm whether a scan or security test was authorised, and find out why no raw flows or logs were recorded for the source. Isolating the host is not proposed because nothing in the evidence shows it is compromised; reconsider if a successful login is found.",
+      "proposed_by": "responder",
+      "decision": "approved",
+      "decided_by": "analyst",
+      "decided_at": "2026-12-26T07:04:45.712Z",
+      "simulated": true
+    },
+    {
+      "event_id": "91981506-756a-5747-a7ac-d2f184975d74",
+      "ts": "2026-12-26T07:04:48.474Z",
+      "source": "agent-service.executor",
+      "schema_version": "1.0",
+      "incident_id": "1e1ecc7d-674f-5842-aaa9-95d8a8e6e2d1",
+      "action_type": "block_ip",
+      "target": "198.18.160.7",
+      "rationale": "This address is the only source of the activity: 40 PortScan alerts followed about 90 seconds later by 30 SSH-Patator alerts against the same host, 198.19.160.10, each with a maximum score of 0.95. Blocking this single address would stop further scanning and password guessing from it. It is not marked as protected, but it has no asset record and no raw flows or logs confirm the alerts, so check that it is not an authorised scanner before approving.",
+      "proposed_by": "responder",
+      "decision": "rejected",
+      "decided_by": "analyst",
+      "decided_at": "2026-12-26T07:04:48.474Z",
+      "simulated": true
+    }
+  ],
+  "actions_valid": [
+    true,
+    true
+  ],
+  "requests": [
+    {
+      "request_id": "292d9f0f8a5d181c0bd50b2489037d768df057b0086bb8c1e087589ff6bf34c3",
+      "role": "cheap",
+      "node": "triage",
+      "status": "answered",
+      "answered_model": "claude-sonnet-5-6",
+      "created_at": "2026-12-26 07:00:29.859986+00:00",
+      "answered_at": "2026-12-26 07:01:39.949117+00:00",
+      "reject_count": 0
+    },
+    {
+      "request_id": "ff1fb6c7394372cefa893964a0def4417413abef17875498b5e175a7364cf298",
+      "role": "cheap",
+      "node": "investigator",
+      "status": "answered",
+      "answered_model": "claude-sonnet-5-6",
+      "created_at": "2026-12-26 07:01:40.942219+00:00",
+      "answered_at": "2026-12-26 07:02:31.460318+00:00",
+      "reject_count": 0
+    },
+    {
+      "request_id": "695d7858bc63d57c0d731e735e5413b389362c1caac5b1d24b2283c75d6a8cca",
+      "role": "strong",
+      "node": "analyst",
+      "status": "answered",
+      "answered_model": "claude-opus-5-6",
+      "created_at": "2026-12-26 07:02:33.554172+00:00",
+      "answered_at": "2026-12-26 07:03:29.624910+00:00",
+      "reject_count": 0
+    },
+    {
+      "request_id": "cbce8373f60093d07e91d4bf30fa1ee1ee147f476e83e7826c1b80bcfec4939c",
+      "role": "strong",
+      "node": "responder",
+      "status": "answered",
+      "answered_model": "claude-opus-5-6",
+      "created_at": "2026-12-26 07:03:30.076192+00:00",
+      "answered_at": "2026-12-26 07:04:13.254380+00:00",
+      "reject_count": 0
+    }
+  ],
+  "rounds": 4,
+  "steps": [
+    {
+      "node": "triage",
+      "started_at": "2026-12-26 07:01:40.918000+00:00",
+      "ended_at": "2026-12-26 07:01:40.926000+00:00"
+    },
+    {
+      "node": "enricher",
+      "started_at": "2026-12-26 07:01:40.937000+00:00",
+      "ended_at": "2026-12-26 07:01:41.016000+00:00"
+    },
+    {
+      "node": "investigator",
+      "started_at": "2026-12-26 07:02:33.451000+00:00",
+      "ended_at": "2026-12-26 07:02:33.541000+00:00"
+    },
+    {
+      "node": "knowledge",
+      "started_at": "2026-12-26 07:01:40.941000+00:00",
+      "ended_at": "2026-12-26 07:01:42.211000+00:00"
+    },
+    {
+      "node": "analyst",
+      "started_at": "2026-12-26 07:03:30.059000+00:00",
+      "ended_at": "2026-12-26 07:03:30.067000+00:00"
+    },
+    {
+      "node": "responder",
+      "started_at": "2026-12-26 07:04:14.472000+00:00",
+      "ended_at": "2026-12-26 07:04:14.478000+00:00"
+    },
+    {
+      "node": "gate",
+      "started_at": "2026-12-26 07:04:14.483000+00:00",
+      "ended_at": "2026-12-26 07:04:14.495000+00:00"
+    },
+    {
+      "node": "approval",
+      "started_at": "2026-12-26 07:04:48.807000+00:00",
+      "ended_at": "2026-12-26 07:04:48.807000+00:00"
+    },
+    {
+      "node": "executor",
+      "started_at": "2026-12-26 07:04:48.816000+00:00",
+      "ended_at": "2026-12-26 07:04:48.856000+00:00"
+    }
+  ],
+  "sql": [
+    {
+      "id": "sql:1",
+      "ok": true,
+      "sql": "SELECT dst_ip, label, uniqExact(event_id) AS alerts, min(ts) AS first_ts, max(ts) AS last_ts, max(score) AS max_score, max(anomaly_score) AS max_anomaly FROM sentinel.alerts_scored WHERE src_ip = '198.18.160.7' AND ts >= toDateTime64('2026-12-26 06:57:00', 3, 'UTC') AND ts <= toDateTime64('2026-12-26 07:02:00', 3, 'UTC') GROUP BY dst_ip, label ORDER BY label = 'SSH-Patator' DESC, alerts DESC LIMIT 200",
+      "row_count": 2,
+      "reason": null
+    },
+    {
+      "id": "sql:2",
+      "ok": true,
+      "sql": "SELECT dst_ip, uniqExact(dst_port) AS distinct_ports, uniqExact(event_id) AS flows, uniqExactIf(event_id, dst_port = 22) AS ssh_flows, min(ts) AS first_ts, max(ts) AS last_ts, minIf(ts, dst_port = 22) AS first_ssh_ts FROM sentinel.raw_flows WHERE src_ip = '198.18.160.7' AND ts >= toDateTime64('2026-12-26 06:50:00', 3, 'UTC') AND ts <= toDateTime64('2026-12-26 07:10:00', 3, 'UTC') GROUP BY dst_ip ORDER BY ssh_flows DESC, distinct_ports DESC LIMIT 200",
+      "row_count": 0,
+      "reason": null
+    },
+    {
+      "id": "sql:3",
+      "ok": true,
+      "sql": "SELECT event_id, any(ts) AS log_ts, any(host) AS log_host, any(source) AS log_source, any(line) AS log_line FROM sentinel.raw_logs WHERE ts >= toDateTime64('2026-12-26 06:50:00', 3, 'UTC') AND ts <= toDateTime64('2026-12-26 07:10:00', 3, 'UTC') AND match(line, '(^|[^0-9.])198[.]18[.]160[.]7([^0-9]|$)') GROUP BY event_id ORDER BY positionCaseInsensitive(log_line, 'accepted') > 0 DESC, log_ts ASC LIMIT 200",
+      "row_count": 0,
+      "reason": null
+    }
+  ],
+  "restart": {
+    "restarted_at": "2026-12-26T07:00:38Z",
+    "container_started_at": "2026-12-26T07:00:40.355133622Z",
+    "requests_waiting_across_the_restart": [
+      "triage (revision 1)"
+    ],
+    "final_status": "done"
+  }
+}
