@@ -1,11 +1,14 @@
 """Apply infra/clickhouse/migrations/*.sql in order (`make ch-migrate`). Safe to run twice.
 
+A file may carry one `-- only-if: <SELECT count() ...>` line, for changes that have no IF NOT
+EXISTS form (dropping and recreating a table). It runs only while that query returns more than 0.
 Runs clickhouse-client inside the `clickhouse` container. Credentials come from .env and are never
 printed.
 """
 
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -47,9 +50,20 @@ def query(sql: str) -> str:
     return result.stdout
 
 
+def guard(sql: str) -> str | None:
+    """The `-- only-if:` query of a migration, or None if it always runs."""
+    match = re.search(r"^-- only-if: (.+)$", sql, re.MULTILINE)
+    return match[1].strip() if match else None
+
+
 def main() -> int:
     for path in sorted(MIGRATIONS.glob("*.sql")):
-        query(path.read_text(encoding="utf-8"))
+        sql = path.read_text(encoding="utf-8")
+        condition = guard(sql)
+        if condition and query(condition).strip() == "0":
+            print(f"skipped {path.name} (nothing to change)")
+            continue
+        query(sql)
         print(f"applied {path.name}")
     return 0
 
