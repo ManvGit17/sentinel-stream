@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import base64
 import json
+import subprocess
 from typing import Any
+
+import pytest
 
 from scripts import k8s
 from scripts.k8s_bridge import SERVICES, addresses, manifest, render
@@ -56,6 +59,26 @@ def test_kafka_also_exists_for_keda_unless_keda_is_absent() -> None:
 def test_the_same_input_renders_the_same_manifest() -> None:
     found = {name: f"172.18.0.{i}" for i, name in enumerate(SERVICES, 2)}
     assert render(found) == render(dict(reversed(found.items())))
+
+
+def test_the_bridge_creates_its_namespace_first(monkeypatch: pytest.MonkeyPatch) -> None:
+    """On a cluster that `up` did not make, as in the kind workflow, the namespace is missing."""
+    applied: list[str] = []
+
+    def kubectl(*args: str, **options: Any) -> subprocess.CompletedProcess[str]:
+        if args[0] == "apply":
+            applied.append(json.loads(options["stdin"])["kind"])
+        return subprocess.CompletedProcess(args, 0 if args[0] == "apply" else 1, "", "")
+
+    node: list[dict[str, Any]] = [{"NetworkSettings": {"Networks": {"net": {}}}}]
+    monkeypatch.setattr(k8s, "kubectl", kubectl)
+    monkeypatch.setattr(k8s, "network", lambda: "net")
+    monkeypatch.setattr(k8s, "compose_containers", lambda: [_container("kafka", "172.18.0.4")])
+    monkeypatch.setattr(
+        k8s, "run", lambda args, **_: subprocess.CompletedProcess(args, 0, json.dumps(node), "")
+    )
+    k8s.bridge()
+    assert applied == ["Namespace", "List"]
 
 
 def test_the_secret_holds_only_the_listed_names_that_have_a_value() -> None:

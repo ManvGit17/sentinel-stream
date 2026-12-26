@@ -146,6 +146,7 @@ def bridge() -> None:
     found = k8s_bridge.addresses(compose_containers(), name)
     if "kafka" not in found:
         raise SystemExit("the kafka container is not running; run `make up PROFILE=core,ml,ops`")
+    ensure_namespace()  # `bridge` also runs on its own, on a cluster `up` did not make
     keda = kubectl("get", "namespace", KEDA_NAMESPACE, capture=True, check=False).returncode == 0
     kubectl("apply", "-f", "-", stdin=k8s_bridge.render(found, extra=keda), capture=True)
     print(f"bridge: {', '.join(sorted(found))}")
@@ -167,7 +168,6 @@ def up() -> None:
     else:
         (ROOT / "data" / "models").mkdir(parents=True, exist_ok=True)
         tool("kind", "create", "cluster", "--config", str(CLUSTER_CONFIG), "--wait", "120s")
-    ensure_namespace()
     tool(
         "helm", "upgrade", "--install", "keda", "keda", "--repo", KEDA_REPO,
         "--version", KEDA_VERSION, "--namespace", KEDA_NAMESPACE, "--create-namespace",
