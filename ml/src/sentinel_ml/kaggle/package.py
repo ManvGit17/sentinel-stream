@@ -21,8 +21,14 @@ log = logging.getLogger("kaggle.package")
 OUT = Path("dist/kaggle/sentinelstream-ml")
 SOURCES = (Path("ml/src"), Path("services/common/src"), Path("services/replayer/src"))
 NOTEBOOKS = Path("ml/notebooks")
-# Kaggle has its own CUDA torch; installing another one would break it.
-_DROPPED = re.compile(r"^(torch|nvidia-[\w-]+|triton)\b|^--(extra-)?index-url")
+# Kaggle has its own CUDA torch; installing another one would break it. setuptools stays Kaggle's
+# too: its torch needs an older one than ours.
+_DROPPED = re.compile(r"^(torch|setuptools|nvidia-[\w-]+|triton)(?![\w.-])|^--(extra-)?index-url")
+_EXPORT = (
+    # Only what training imports: not the dev group (every other service), not the registry client.
+    *("uv", "export", "--package", "sentinel-ml", "--extra", "train", "--no-dev"),
+    *("--prune", "mlflow-skinny", "--no-hashes", "--no-emit-workspace", "--locked"),
+)
 
 
 def filter_requirements(text: str) -> str:
@@ -30,12 +36,7 @@ def filter_requirements(text: str) -> str:
 
 
 def export_requirements() -> str:
-    text = subprocess.run(
-        ["uv", "export", "--group", "ml", "--no-hashes", "--no-emit-workspace", "--locked"],
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout
+    text = subprocess.run(_EXPORT, capture_output=True, text=True, check=True).stdout
     return filter_requirements(text)
 
 
@@ -47,6 +48,16 @@ def zip_code(target: Path) -> None:
                 if path.is_file() and "__pycache__" not in path.parts:
                     archive.write(path, path.relative_to(source).as_posix())
         archive.writestr("GIT_SHA", f"{commit} {'dirty' if dirty else 'clean'}\n")
+
+
+def zip_upload(folder: Path) -> Path:
+    """One file to upload: Kaggle unpacks it and keeps the folders, which loose files would lose."""
+    target = folder.with_suffix(".zip")
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
+        for path in sorted(folder.rglob("*")):
+            if path.is_file():
+                archive.write(path, path.relative_to(folder).as_posix())
+    return target
 
 
 def build(processed: Path, out: Path = OUT) -> int:
@@ -73,7 +84,9 @@ def build(processed: Path, out: Path = OUT) -> int:
 def main() -> int:
     config.setup_logging()
     total = build(Path("data/processed"))
-    print(f"{OUT}: {total / 1024**2:.1f} MiB to upload")
+    target = zip_upload(OUT)
+    print(f"{OUT}: {total / 1024**2:.1f} MiB")
+    print(f"upload {target}: {target.stat().st_size / 1024**2:.1f} MiB")
     return 0
 
 

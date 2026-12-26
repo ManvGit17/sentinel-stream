@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import zipfile
 from pathlib import Path
 from typing import Any
 
@@ -9,10 +10,11 @@ import onnx
 import pytest
 import torch
 from onnx import TensorProto, helper
-from sentinel_ml import bundle, metrics
+from sentinel_ml import bundle, metrics, registry
 from sentinel_ml.export import parity
 from sentinel_ml.flows import autoencoder, scoring
 from sentinel_ml.kaggle import package
+from sentinel_ml.logs import scoring as log_scoring
 from sentinel_ml.stages import Stages, write_json
 
 pytestmark = pytest.mark.ml
@@ -148,6 +150,33 @@ def test_parity_fails_on_a_perturbed_output(tmp_path: Path) -> None:
     assert not bad.passed
 
 
+def test_ready_made_batches_may_differ_in_length(tmp_path: Path) -> None:
+    tiny_onnx(tmp_path / "model.onnx")
+    parts = [np.ones(3, dtype=np.float32), np.zeros(1, dtype=np.float32)]
+    joined = parity.run_onnx_batches(tmp_path / "model.onnx", ({"x": p} for p in parts), "y")
+    assert joined.tolist() == [1, 1, 1, 0]
+
+
+def test_import_rechecks_the_log_model_in_small_batches(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """512 rows of 128 tokens at once need about 17 GB with the real model."""
+    logits = np.eye(2, dtype=np.float32)[np.zeros(40, dtype=int)]
+    ids = np.ones((40, 128), dtype=np.int64)
+    np.savez(tmp_path / "parity_sample.npz", logits=logits, input_ids=ids, attention_mask=ids)
+    write_json(tmp_path / "parity.json", {"fp32": {"atol": 1e-4}})
+    used: list[int] = []
+
+    def fake(path: Path, inputs: Any, output: str, batch: int = 4096) -> Array:
+        used.append(batch)
+        return logits
+
+    monkeypatch.setattr(parity, "run_onnx", fake)
+    assert registry.recheck_parity(tmp_path)[0].passed
+    assert used == [log_scoring.BATCH_ROWS] * 2
+    assert log_scoring.BATCH_ROWS <= 32
+
+
 def test_parity_fallback_needs_full_argmax_agreement() -> None:
     native = np.array([[0.6, 0.4], [0.50002, 0.49998]])
     close = native + 5e-5
@@ -174,6 +203,25 @@ def test_stages_skip_done_work_and_rerun_what_follows(tmp_path: Path) -> None:
 def test_kaggle_requirements_leave_kaggles_torch_alone() -> None:
     text = (
         "--index-url https://pypi.org/simple\n--extra-index-url https://x\n"
-        "torch==2.16.0+cpu\nnvidia-cuda-toolkit==1\ntriton==3\ntorchmetrics==1\nnumpy==2.5.5\n"
+        "torch==2.16.0+cpu\nnvidia-cuda-toolkit==1\ntriton==3\nsetuptools==84.2.1\n"
+        "torchmetrics==1\nnumpy==2.5.5\n"
     )
     assert package.filter_requirements(text) == "torchmetrics==1\nnumpy==2.5.5\n"
+
+
+def test_kaggle_requirements_hold_only_what_training_needs() -> None:
+    names = {line.partition("==")[0] for line in package.export_requirements().splitlines()}
+    assert {"lightgbm", "transformers", "onnxruntime", "onnxscript", "polars"} <= names
+    # The other services, the dev tools and the registry client stay on this machine.
+    assert not {"langgraph", "fastapi", "pytest", "mlflow-skinny", "setuptools"} & names
+
+
+def test_the_upload_is_one_zip_that_keeps_the_folders(tmp_path: Path) -> None:
+    folder = tmp_path / "sentinelstream-ml"
+    for part in ("flows", "logs"):  # the same file names in both, so loose files would collide
+        (folder / "data" / part).mkdir(parents=True)
+        (folder / "data" / part / "train.parquet").write_text(part)
+    target = package.zip_upload(folder)
+    assert target.name == "sentinelstream-ml.zip"
+    with zipfile.ZipFile(target) as archive:
+        assert archive.namelist() == ["data/flows/train.parquet", "data/logs/train.parquet"]

@@ -17,12 +17,15 @@ make ml-prepare
 make kaggle-bundle
 ```
 
-The result is `dist/kaggle/sentinelstream-ml/`: the code (`code.zip`), `requirements-kaggle.txt`,
-the processed data and both notebooks. The command prints its size.
+The result is `dist/kaggle/sentinelstream-ml.zip`, the one file to upload: the code,
+`requirements-kaggle.txt`, the processed data and both notebooks. The same files are unpacked next to
+it in `dist/kaggle/sentinelstream-ml/`; the notebooks to import are there.
 
 ## 2. Create the dataset (once)
 
-1. Kaggle → Datasets → New Dataset. Upload the **contents** of `dist/kaggle/sentinelstream-ml/`.
+1. Kaggle → Datasets → New Dataset. Upload `dist/kaggle/sentinelstream-ml.zip`. Kaggle unpacks it
+   and keeps the folders; do not upload the loose files, because `flows` and `logs` use the same
+   file names.
 2. Title it exactly `sentinelstream-ml`.
 3. Keep it **private**: it holds processed CIC-IDS2017 and BGL data.
 
@@ -39,8 +42,9 @@ the processed data and both notebooks. The command prints its size.
 2. **Logs, smoke run.** `02_logs_finetune`, accelerator **None**, "Run All". `DRY_RUN` is `"1"` by
    default. It checks the environment, versions and paths without queueing for a GPU.
 3. **Logs, real run.** Same notebook: change the default in the first code cell to
-   `os.environ.get("DRY_RUN", "0")`, set the accelerator to **GPU T4**, then "Save & Run All". It
-   runs in the background and its outputs persist.
+   `os.environ.get("DRY_RUN", "0")`, set the accelerator to **GPU T4 x2** (one is used), then
+   "Save & Run All". It runs in the background and its outputs persist. Do not pick the P100:
+   Kaggle's CUDA 13 torch does not support it, and the first cell stops there.
 
 If the first cell says Python is below 3.12, or `pip install` fails, stop and report the printed
 versions. Do not edit the pins on Kaggle.
@@ -64,6 +68,6 @@ every parity check passed. A name containing `-dryrun` is a smoke run, not a mod
 ## How long it should take
 
 Expectations, not measurements. The log fine-tune is small: 1,818 unique training messages for at
-most 3 epochs, so minutes on a T4 (evaluation on 12,182 val messages included). The flows notebook
-fits four LightGBM models on about 1.1 million rows on a few CPU cores; expect anything from tens
-of minutes to a few hours.
+most 3 epochs, so minutes on a T4. Checking the ONNX files on 12,182 val messages then runs on the CPU
+and prints nothing for a while; allow up to an hour or so in total. The flows notebook fits four
+LightGBM models on about 1.1 million rows on a few CPU cores; expect an hour to a few hours.
