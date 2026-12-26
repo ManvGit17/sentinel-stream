@@ -1,0 +1,18 @@
+{
+  "started_at": "2026-12-25T01:59:54.001Z",
+  "cases_sha256": "b0273c2c719602f99b48af19f5a2e55e31066edff2dc380fbadb41890c74ba75",
+  "prompts_sha256": {
+    "v1": "9c4eed16bb42aabee5b8836bc25d3771f9b154d0b647f48164792a073c1fc44f",
+    "v2": "52befea764118389d7144b805915b6c85d4b33cd082f25b355c9ce830dd861c3"
+  },
+  "ingestion_check": {
+    "ok": true,
+    "seconds": 2.6
+  },
+  "rows_inserted": {
+    "alerts_scored": 1685,
+    "raw_flows": 883,
+    "raw_logs": 39
+  },
+  "failures": {}
+}

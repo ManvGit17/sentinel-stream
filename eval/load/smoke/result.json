@@ -1,0 +1,199 @@
+{
+  "path": "flows",
+  "smoke": true,
+  "stand_in_models": true,
+  "started_at": "2026-12-25T07:34:53+00:00",
+  "conditions": {
+    "cpu": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "logical_cores_host": 22,
+    "docker_cpus": 22,
+    "docker_memory_mib": 5923,
+    "docker_version": "29.5.3",
+    "scorer_settings": {
+      "MODEL_ALIAS": "production",
+      "FLOW_CLF_MODEL": "dryrun-flow-clf",
+      "FLOW_AE_MODEL": "dryrun-flow-ae"
+    },
+    "model_versions": [
+      "dryrun-flow-ae@3",
+      "dryrun-flow-clf@3"
+    ],
+    "partitions": {
+      "raw.flows": 6,
+      "alerts.scored": 6
+    },
+    "git_commit": "da30774",
+    "git_dirty": true,
+    "containers": [
+      {
+        "name": "sentinelstream-agent-service-1",
+        "cpu_percent": 0.49,
+        "mem_mib": 284.8
+      },
+      {
+        "name": "sentinelstream-gateway-1",
+        "cpu_percent": 0.46,
+        "mem_mib": 53.2
+      },
+      {
+        "name": "sentinelstream-console-1",
+        "cpu_percent": 0.0,
+        "mem_mib": 98.0
+      },
+      {
+        "name": "sentinelstream-log-scorer-1",
+        "cpu_percent": 0.21,
+        "mem_mib": 147.9
+      },
+      {
+        "name": "sentinelstream-flow-scorer-1",
+        "cpu_percent": 0.21,
+        "mem_mib": 201.3
+      },
+      {
+        "name": "sentinelstream-prometheus-1",
+        "cpu_percent": 0.95,
+        "mem_mib": 117.6
+      },
+      {
+        "name": "sentinelstream-grafana-1",
+        "cpu_percent": 1.34,
+        "mem_mib": 340.4
+      },
+      {
+        "name": "sentinelstream-correlator-1",
+        "cpu_percent": 1.23,
+        "mem_mib": 332.8
+      },
+      {
+        "name": "sentinelstream-mlflow-1",
+        "cpu_percent": 0.18,
+        "mem_mib": 219.1
+      },
+      {
+        "name": "sentinelstream-kafka-ui-1",
+        "cpu_percent": 0.03,
+        "mem_mib": 225.3
+      },
+      {
+        "name": "sentinelstream-clickhouse-1",
+        "cpu_percent": 4.46,
+        "mem_mib": 281.9
+      },
+      {
+        "name": "sentinelstream-redis-1",
+        "cpu_percent": 0.25,
+        "mem_mib": 10.9
+      },
+      {
+        "name": "sentinelstream-postgres-1",
+        "cpu_percent": 0.32,
+        "mem_mib": 76.6
+      },
+      {
+        "name": "sentinelstream-qdrant-1",
+        "cpu_percent": 0.36,
+        "mem_mib": 104.0
+      },
+      {
+        "name": "sentinelstream-kafka-1",
+        "cpu_percent": 8.86,
+        "mem_mib": 562.7
+      },
+      {
+        "name": "other-project-1",
+        "cpu_percent": 0.17,
+        "mem_mib": 32.6
+      },
+      {
+        "name": "other-project-2",
+        "cpu_percent": 0.15,
+        "mem_mib": 20.3
+      }
+    ]
+  },
+  "steps": [
+    {
+      "offered_eps": 500,
+      "drain": {
+        "waited_s": 2.4,
+        "timed_out": false,
+        "lag": {
+          "flow-scorer": 0,
+          "clickhouse-raw-flows": 0,
+          "clickhouse-alerts-scored": 0
+        },
+        "threshold": 100
+      },
+      "sent_eps": 499.9,
+      "offered_reached": true,
+      "processed_eps": 424.5,
+      "lag_start": 481.0,
+      "lag_end": 4905.0,
+      "lag_slope_per_s": 88.99,
+      "sustained": false,
+      "latency_to_kafka": {
+        "count": 1517,
+        "p50_s": 5.255,
+        "p95_s": 10.032,
+        "p99_s": 10.144
+      },
+      "latency_to_clickhouse": {
+        "count": 1379,
+        "p50_s": 8.965,
+        "p95_s": 15.104,
+        "p99_s": 15.989
+      },
+      "max_lag_by_group": {
+        "flow-scorer": 4905,
+        "correlator": 40,
+        "clickhouse-raw-flows": 3614,
+        "clickhouse-raw-logs": 0,
+        "clickhouse-alerts-scored": 226
+      },
+      "containers": {
+        "flow-scorer": {
+          "samples": 13,
+          "cpu_mean": 494.3,
+          "cpu_max": 717.45,
+          "mem_mean_mib": 201.6,
+          "mem_max_mib": 202.1
+        },
+        "kafka": {
+          "samples": 13,
+          "cpu_mean": 271.2,
+          "cpu_max": 442.09,
+          "mem_mean_mib": 679.2,
+          "mem_max_mib": 719.1
+        },
+        "clickhouse": {
+          "samples": 13,
+          "cpu_mean": 23.9,
+          "cpu_max": 83.43,
+          "mem_mean_mib": 295.8,
+          "mem_max_mib": 302.1
+        },
+        "correlator": {
+          "samples": 13,
+          "cpu_mean": 6.7,
+          "cpu_max": 16.0,
+          "mem_mean_mib": 333.0,
+          "mem_max_mib": 333.4
+        },
+        "redis": {
+          "samples": 13,
+          "cpu_mean": 0.5,
+          "cpu_max": 0.88,
+          "mem_mean_mib": 11.0,
+          "mem_max_mib": 11.1
+        }
+      },
+      "warmup_s": 30,
+      "measure_s": 60,
+      "ingestion_check": {
+        "ok": true,
+        "seconds": 6.6
+      }
+    }
+  ]
+}

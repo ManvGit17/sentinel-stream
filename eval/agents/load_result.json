@@ -1,0 +1,1318 @@
+{
+  "runs": [
+    {
+      "rate_per_min": 10,
+      "simulated_delay_s": 0,
+      "started_at": "2026-12-25T02:31:44+00:00",
+      "settings": {
+        "AGENT_LLM_BACKEND": "scripted",
+        "AGENT_SCRIPTED_COST": "notional",
+        "AGENT_SCRIPTED_CACHE": "on",
+        "AGENT_SCRIPTED_DELAY_S": "0",
+        "AGENT_MAX_ACTIVE": "2",
+        "AGENT_BUDGET_USD_PER_HOUR": "0.495270"
+      },
+      "ingestion_check": {
+        "ok": true,
+        "seconds": 2.6
+      },
+      "leftovers_reset_before": 0,
+      "feed_s": 174.0,
+      "published_count": 30,
+      "drained": true,
+      "proposals_rejected_by_harness": 17,
+      "notional_cost_usd": 0.46989,
+      "notional_cost_per_hour_usd": 9.3978,
+      "crossed_a_budget_hour": false,
+      "published": 30,
+      "investigated": 30,
+      "full": 12,
+      "cached": 18,
+      "degraded": 0,
+      "failed": 0,
+      "backlog_at_end": 0,
+      "investigated_per_min_steady": 10.0,
+      "queue_wait_p50_s": 0.47,
+      "queue_wait_p95_s": 0.88,
+      "cache_hit_rate": 0.6,
+      "degraded_share": 0.0,
+      "drain_after_feed_s": -4.7,
+      "step_seconds": {
+        "knowledge": 1.113,
+        "enricher": 0.028,
+        "investigator": 0.018,
+        "executor": 0.005,
+        "analyst": 0.004,
+        "gate": 0.004,
+        "responder": 0.004,
+        "triage": 0.003,
+        "approval": 0.0
+      },
+      "agent_service": {
+        "samples": 36,
+        "cpu_mean": 74.1,
+        "cpu_max": 522.1,
+        "mem_mean_mib": 555.3,
+        "mem_max_mib": 560.0
+      },
+      "containers_at_start": [
+        {
+          "name": "sentinelstream-agent-service-1",
+          "cpu_percent": 0.4,
+          "mem_mib": 419.1
+        },
+        {
+          "name": "sentinelstream-log-scorer-1",
+          "cpu_percent": 0.19,
+          "mem_mib": 75.1
+        },
+        {
+          "name": "sentinelstream-flow-scorer-1",
+          "cpu_percent": 0.19,
+          "mem_mib": 145.5
+        },
+        {
+          "name": "sentinelstream-prometheus-1",
+          "cpu_percent": 0.41,
+          "mem_mib": 109.8
+        },
+        {
+          "name": "sentinelstream-grafana-1",
+          "cpu_percent": 2.21,
+          "mem_mib": 293.4
+        },
+        {
+          "name": "sentinelstream-mlflow-1",
+          "cpu_percent": 0.19,
+          "mem_mib": 197.6
+        },
+        {
+          "name": "sentinelstream-kafka-ui-1",
+          "cpu_percent": 0.02,
+          "mem_mib": 186.4
+        },
+        {
+          "name": "sentinelstream-clickhouse-1",
+          "cpu_percent": 4.0,
+          "mem_mib": 305.1
+        },
+        {
+          "name": "sentinelstream-redis-1",
+          "cpu_percent": 1.98,
+          "mem_mib": 7.6
+        },
+        {
+          "name": "sentinelstream-postgres-1",
+          "cpu_percent": 0.07,
+          "mem_mib": 66.0
+        },
+        {
+          "name": "sentinelstream-qdrant-1",
+          "cpu_percent": 2.31,
+          "mem_mib": 115.4
+        },
+        {
+          "name": "sentinelstream-kafka-1",
+          "cpu_percent": 2.0,
+          "mem_mib": 678.1
+        },
+        {
+          "name": "other-project-1",
+          "cpu_percent": 0.18,
+          "mem_mib": 20.1
+        },
+        {
+          "name": "other-project-2",
+          "cpu_percent": 0.13,
+          "mem_mib": 8.1
+        }
+      ]
+    },
+    {
+      "rate_per_min": 50,
+      "simulated_delay_s": 0,
+      "started_at": "2026-12-25T02:34:56+00:00",
+      "settings": {
+        "AGENT_LLM_BACKEND": "scripted",
+        "AGENT_SCRIPTED_COST": "notional",
+        "AGENT_SCRIPTED_CACHE": "on",
+        "AGENT_SCRIPTED_DELAY_S": "0",
+        "AGENT_MAX_ACTIVE": "2",
+        "AGENT_BUDGET_USD_PER_HOUR": "0.495270"
+      },
+      "ingestion_check": {
+        "ok": true,
+        "seconds": 2.6
+      },
+      "leftovers_reset_before": 0,
+      "feed_s": 178.9,
+      "published_count": 150,
+      "drained": true,
+      "proposals_rejected_by_harness": 18,
+      "notional_cost_usd": 0.522986,
+      "notional_cost_per_hour_usd": 10.4597,
+      "crossed_a_budget_hour": false,
+      "published": 150,
+      "investigated": 150,
+      "full": 13,
+      "cached": 127,
+      "degraded": 10,
+      "failed": 0,
+      "backlog_at_end": 0,
+      "investigated_per_min_steady": 50.0,
+      "queue_wait_p50_s": 0.51,
+      "queue_wait_p95_s": 0.97,
+      "cache_hit_rate": 0.847,
+      "degraded_share": 0.067,
+      "drain_after_feed_s": -0.3,
+      "step_seconds": {
+        "knowledge": 1.128,
+        "enricher": 0.035,
+        "investigator": 0.027,
+        "executor": 0.01,
+        "triage": 0.005,
+        "analyst": 0.004,
+        "gate": 0.004,
+        "responder": 0.004,
+        "approval": 0.0
+      },
+      "agent_service": {
+        "samples": 37,
+        "cpu_mean": 68.8,
+        "cpu_max": 667.84,
+        "mem_mean_mib": 652.5,
+        "mem_max_mib": 667.3
+      },
+      "containers_at_start": [
+        {
+          "name": "sentinelstream-agent-service-1",
+          "cpu_percent": 0.21,
+          "mem_mib": 418.9
+        },
+        {
+          "name": "sentinelstream-log-scorer-1",
+          "cpu_percent": 0.39,
+          "mem_mib": 75.5
+        },
+        {
+          "name": "sentinelstream-flow-scorer-1",
+          "cpu_percent": 0.47,
+          "mem_mib": 146.0
+        },
+        {
+          "name": "sentinelstream-prometheus-1",
+          "cpu_percent": 0.59,
+          "mem_mib": 110.3
+        },
+        {
+          "name": "sentinelstream-grafana-1",
+          "cpu_percent": 1.66,
+          "mem_mib": 292.3
+        },
+        {
+          "name": "sentinelstream-mlflow-1",
+          "cpu_percent": 0.17,
+          "mem_mib": 197.7
+        },
+        {
+          "name": "sentinelstream-kafka-ui-1",
+          "cpu_percent": 0.02,
+          "mem_mib": 187.8
+        },
+        {
+          "name": "sentinelstream-clickhouse-1",
+          "cpu_percent": 3.92,
+          "mem_mib": 313.1
+        },
+        {
+          "name": "sentinelstream-redis-1",
+          "cpu_percent": 0.23,
+          "mem_mib": 7.8
+        },
+        {
+          "name": "sentinelstream-postgres-1",
+          "cpu_percent": 0.44,
+          "mem_mib": 68.2
+        },
+        {
+          "name": "sentinelstream-qdrant-1",
+          "cpu_percent": 0.32,
+          "mem_mib": 118.5
+        },
+        {
+          "name": "sentinelstream-kafka-1",
+          "cpu_percent": 3.29,
+          "mem_mib": 680.8
+        },
+        {
+          "name": "other-project-1",
+          "cpu_percent": 0.25,
+          "mem_mib": 22.3
+        },
+        {
+          "name": "other-project-2",
+          "cpu_percent": 0.13,
+          "mem_mib": 8.1
+        }
+      ]
+    },
+    {
+      "rate_per_min": 200,
+      "simulated_delay_s": 0,
+      "started_at": "2026-12-25T04:07:24+00:00",
+      "settings": {
+        "AGENT_LLM_BACKEND": "scripted",
+        "AGENT_SCRIPTED_COST": "notional",
+        "AGENT_SCRIPTED_CACHE": "on",
+        "AGENT_SCRIPTED_DELAY_S": "0",
+        "AGENT_MAX_ACTIVE": "2",
+        "AGENT_BUDGET_USD_PER_HOUR": "0.495270"
+      },
+      "ingestion_check": {
+        "ok": true,
+        "seconds": 3.6
+      },
+      "leftovers_reset_before": 0,
+      "feed_s": 179.8,
+      "published_count": 600,
+      "drained": true,
+      "proposals_rejected_by_harness": 18,
+      "notional_cost_usd": 0.765196,
+      "notional_cost_per_hour_usd": 15.2534,
+      "crossed_a_budget_hour": false,
+      "published": 600,
+      "investigated": 600,
+      "full": 13,
+      "cached": 386,
+      "degraded": 201,
+      "failed": 0,
+      "backlog_at_end": 0,
+      "investigated_per_min_steady": 199.5,
+      "queue_wait_p50_s": 0.6,
+      "queue_wait_p95_s": 3.11,
+      "cache_hit_rate": 0.643,
+      "degraded_share": 0.335,
+      "drain_after_feed_s": 0.6,
+      "step_seconds": {
+        "knowledge": 1.975,
+        "enricher": 0.066,
+        "investigator": 0.039,
+        "executor": 0.022,
+        "responder": 0.007,
+        "triage": 0.006,
+        "gate": 0.006,
+        "analyst": 0.006,
+        "approval": 0.0
+      },
+      "agent_service": {
+        "samples": 37,
+        "cpu_mean": 77.6,
+        "cpu_max": 707.81,
+        "mem_mean_mib": 707.7,
+        "mem_max_mib": 712.4
+      },
+      "containers_at_start": [
+        {
+          "name": "sentinelstream-agent-service-1",
+          "cpu_percent": 0.42,
+          "mem_mib": 421.9
+        },
+        {
+          "name": "other-project-3",
+          "cpu_percent": 93.34,
+          "mem_mib": 276.6
+        },
+        {
+          "name": "sentinelstream-kafka-ui-1",
+          "cpu_percent": 0.01,
+          "mem_mib": 340.4
+        },
+        {
+          "name": "sentinelstream-clickhouse-1",
+          "cpu_percent": 4.52,
+          "mem_mib": 303.2
+        },
+        {
+          "name": "sentinelstream-redis-1",
+          "cpu_percent": 0.27,
+          "mem_mib": 9.9
+        },
+        {
+          "name": "sentinelstream-postgres-1",
+          "cpu_percent": 0.25,
+          "mem_mib": 56.0
+        },
+        {
+          "name": "sentinelstream-qdrant-1",
+          "cpu_percent": 0.36,
+          "mem_mib": 249.9
+        },
+        {
+          "name": "sentinelstream-kafka-1",
+          "cpu_percent": 4.3,
+          "mem_mib": 543.1
+        },
+        {
+          "name": "other-project-1",
+          "cpu_percent": 0.21,
+          "mem_mib": 49.1
+        },
+        {
+          "name": "other-project-2",
+          "cpu_percent": 0.16,
+          "mem_mib": 44.3
+        }
+      ]
+    },
+    {
+      "rate_per_min": 10,
+      "simulated_delay_s": 2,
+      "started_at": "2026-12-25T04:10:49+00:00",
+      "settings": {
+        "AGENT_LLM_BACKEND": "scripted",
+        "AGENT_SCRIPTED_COST": "notional",
+        "AGENT_SCRIPTED_CACHE": "on",
+        "AGENT_SCRIPTED_DELAY_S": "2",
+        "AGENT_MAX_ACTIVE": "2",
+        "AGENT_BUDGET_USD_PER_HOUR": "0.495270"
+      },
+      "ingestion_check": {
+        "ok": true,
+        "seconds": 3.6
+      },
+      "leftovers_reset_before": 0,
+      "feed_s": 174.0,
+      "published_count": 30,
+      "drained": true,
+      "proposals_rejected_by_harness": 17,
+      "notional_cost_usd": 0.490666,
+      "notional_cost_per_hour_usd": 9.8133,
+      "crossed_a_budget_hour": false,
+      "published": 30,
+      "investigated": 30,
+      "full": 12,
+      "cached": 18,
+      "degraded": 0,
+      "failed": 0,
+      "backlog_at_end": 0,
+      "investigated_per_min_steady": 10.0,
+      "queue_wait_p50_s": 0.37,
+      "queue_wait_p95_s": 0.88,
+      "cache_hit_rate": 0.6,
+      "degraded_share": 0.0,
+      "drain_after_feed_s": -5.3,
+      "step_seconds": {
+        "investigator": 2.026,
+        "responder": 2.01,
+        "triage": 2.008,
+        "analyst": 2.006,
+        "knowledge": 1.816,
+        "enricher": 0.05,
+        "executor": 0.013,
+        "gate": 0.009,
+        "approval": 0.0
+      },
+      "agent_service": {
+        "samples": 36,
+        "cpu_mean": 66.7,
+        "cpu_max": 600.02,
+        "mem_mean_mib": 557.9,
+        "mem_max_mib": 567.7
+      },
+      "containers_at_start": [
+        {
+          "name": "sentinelstream-agent-service-1",
+          "cpu_percent": 0.5,
+          "mem_mib": 422.9
+        },
+        {
+          "name": "other-project-3",
+          "cpu_percent": 2.87,
+          "mem_mib": 636.7
+        },
+        {
+          "name": "sentinelstream-kafka-ui-1",
+          "cpu_percent": 0.01,
+          "mem_mib": 333.5
+        },
+        {
+          "name": "sentinelstream-clickhouse-1",
+          "cpu_percent": 3.81,
+          "mem_mib": 595.6
+        },
+        {
+          "name": "sentinelstream-redis-1",
+          "cpu_percent": 0.25,
+          "mem_mib": 17.5
+        },
+        {
+          "name": "sentinelstream-postgres-1",
+          "cpu_percent": 0.2,
+          "mem_mib": 83.0
+        },
+        {
+          "name": "sentinelstream-qdrant-1",
+          "cpu_percent": 0.32,
+          "mem_mib": 203.9
+        },
+        {
+          "name": "sentinelstream-kafka-1",
+          "cpu_percent": 1.86,
+          "mem_mib": 528.5
+        },
+        {
+          "name": "other-project-1",
+          "cpu_percent": 0.19,
+          "mem_mib": 55.8
+        },
+        {
+          "name": "other-project-2",
+          "cpu_percent": 0.14,
+          "mem_mib": 50.0
+        }
+      ]
+    },
+    {
+      "rate_per_min": 50,
+      "simulated_delay_s": 2,
+      "started_at": "2026-12-25T04:14:02+00:00",
+      "settings": {
+        "AGENT_LLM_BACKEND": "scripted",
+        "AGENT_SCRIPTED_COST": "notional",
+        "AGENT_SCRIPTED_CACHE": "on",
+        "AGENT_SCRIPTED_DELAY_S": "2",
+        "AGENT_MAX_ACTIVE": "2",
+        "AGENT_BUDGET_USD_PER_HOUR": "0.495270"
+      },
+      "ingestion_check": {
+        "ok": true,
+        "seconds": 3.6
+      },
+      "leftovers_reset_before": 0,
+      "feed_s": 178.8,
+      "published_count": 150,
+      "drained": true,
+      "proposals_rejected_by_harness": 20,
+      "notional_cost_usd": 0.605572,
+      "notional_cost_per_hour_usd": 11.9246,
+      "crossed_a_budget_hour": false,
+      "published": 150,
+      "investigated": 150,
+      "full": 14,
+      "cached": 96,
+      "degraded": 40,
+      "failed": 0,
+      "backlog_at_end": 0,
+      "investigated_per_min_steady": 55.0,
+      "queue_wait_p50_s": 0.87,
+      "queue_wait_p95_s": 25.32,
+      "cache_hit_rate": 0.64,
+      "degraded_share": 0.267,
+      "drain_after_feed_s": 2.8,
+      "step_seconds": {
+        "investigator": 2.018,
+        "analyst": 2.004,
+        "triage": 2.003,
+        "responder": 2.003,
+        "knowledge": 1.086,
+        "enricher": 0.035,
+        "executor": 0.009,
+        "gate": 0.005,
+        "approval": 0.0
+      },
+      "agent_service": {
+        "samples": 37,
+        "cpu_mean": 52.1,
+        "cpu_max": 409.62,
+        "mem_mean_mib": 611.8,
+        "mem_max_mib": 619.7
+      },
+      "containers_at_start": [
+        {
+          "name": "sentinelstream-agent-service-1",
+          "cpu_percent": 0.42,
+          "mem_mib": 421.1
+        },
+        {
+          "name": "sentinelstream-kafka-ui-1",
+          "cpu_percent": 0.02,
+          "mem_mib": 338.1
+        },
+        {
+          "name": "sentinelstream-clickhouse-1",
+          "cpu_percent": 5.01,
+          "mem_mib": 615.8
+        },
+        {
+          "name": "sentinelstream-redis-1",
+          "cpu_percent": 0.2,
+          "mem_mib": 17.5
+        },
+        {
+          "name": "sentinelstream-postgres-1",
+          "cpu_percent": 0.28,
+          "mem_mib": 84.6
+        },
+        {
+          "name": "sentinelstream-qdrant-1",
+          "cpu_percent": 0.34,
+          "mem_mib": 213.3
+        },
+        {
+          "name": "sentinelstream-kafka-1",
+          "cpu_percent": 1.81,
+          "mem_mib": 538.6
+        },
+        {
+          "name": "other-project-1",
+          "cpu_percent": 0.17,
+          "mem_mib": 55.8
+        },
+        {
+          "name": "other-project-2",
+          "cpu_percent": 0.14,
+          "mem_mib": 50.0
+        }
+      ]
+    },
+    {
+      "rate_per_min": 200,
+      "simulated_delay_s": 2,
+      "started_at": "2026-12-25T04:17:22+00:00",
+      "settings": {
+        "AGENT_LLM_BACKEND": "scripted",
+        "AGENT_SCRIPTED_COST": "notional",
+        "AGENT_SCRIPTED_CACHE": "on",
+        "AGENT_SCRIPTED_DELAY_S": "2",
+        "AGENT_MAX_ACTIVE": "2",
+        "AGENT_BUDGET_USD_PER_HOUR": "0.495270"
+      },
+      "ingestion_check": {
+        "ok": true,
+        "seconds": 3.6
+      },
+      "leftovers_reset_before": 0,
+      "feed_s": 179.7,
+      "published_count": 600,
+      "drained": true,
+      "proposals_rejected_by_harness": 18,
+      "notional_cost_usd": 0.836718,
+      "notional_cost_per_hour_usd": 8.2058,
+      "crossed_a_budget_hour": false,
+      "published": 600,
+      "investigated": 600,
+      "full": 14,
+      "cached": 377,
+      "degraded": 209,
+      "failed": 0,
+      "backlog_at_end": 0,
+      "investigated_per_min_steady": 201.5,
+      "queue_wait_p50_s": 17.79,
+      "queue_wait_p95_s": 200.56,
+      "cache_hit_rate": 0.628,
+      "degraded_share": 0.348,
+      "drain_after_feed_s": 187.1,
+      "step_seconds": {
+        "responder": 2.114,
+        "investigator": 2.017,
+        "triage": 2.015,
+        "analyst": 2.006,
+        "knowledge": 1.391,
+        "enricher": 0.046,
+        "executor": 0.01,
+        "gate": 0.006,
+        "approval": 0.0
+      },
+      "agent_service": {
+        "samples": 74,
+        "cpu_mean": 19.5,
+        "cpu_max": 717.51,
+        "mem_mean_mib": 747.7,
+        "mem_max_mib": 772.5
+      },
+      "containers_at_start": [
+        {
+          "name": "sentinelstream-agent-service-1",
+          "cpu_percent": 0.24,
+          "mem_mib": 418.7
+        },
+        {
+          "name": "sentinelstream-kafka-ui-1",
+          "cpu_percent": 14.08,
+          "mem_mib": 340.2
+        },
+        {
+          "name": "sentinelstream-clickhouse-1",
+          "cpu_percent": 5.48,
+          "mem_mib": 635.9
+        },
+        {
+          "name": "sentinelstream-redis-1",
+          "cpu_percent": 0.2,
+          "mem_mib": 17.8
+        },
+        {
+          "name": "sentinelstream-postgres-1",
+          "cpu_percent": 0.46,
+          "mem_mib": 91.9
+        },
+        {
+          "name": "sentinelstream-qdrant-1",
+          "cpu_percent": 0.43,
+          "mem_mib": 216.5
+        },
+        {
+          "name": "sentinelstream-kafka-1",
+          "cpu_percent": 12.57,
+          "mem_mib": 550.5
+        },
+        {
+          "name": "other-project-1",
+          "cpu_percent": 0.19,
+          "mem_mib": 55.8
+        },
+        {
+          "name": "other-project-2",
+          "cpu_percent": 0.15,
+          "mem_mib": 50.0
+        }
+      ]
+    },
+    {
+      "rate_per_min": 10,
+      "simulated_delay_s": 5,
+      "started_at": "2026-12-25T04:23:56+00:00",
+      "settings": {
+        "AGENT_LLM_BACKEND": "scripted",
+        "AGENT_SCRIPTED_COST": "notional",
+        "AGENT_SCRIPTED_CACHE": "on",
+        "AGENT_SCRIPTED_DELAY_S": "5",
+        "AGENT_MAX_ACTIVE": "2",
+        "AGENT_BUDGET_USD_PER_HOUR": "0.495270"
+      },
+      "ingestion_check": {
+        "ok": true,
+        "seconds": 3.7
+      },
+      "leftovers_reset_before": 0,
+      "feed_s": 174.1,
+      "published_count": 30,
+      "drained": true,
+      "proposals_rejected_by_harness": 19,
+      "notional_cost_usd": 0.544028,
+      "notional_cost_per_hour_usd": 10.8806,
+      "crossed_a_budget_hour": false,
+      "published": 30,
+      "investigated": 30,
+      "full": 13,
+      "cached": 17,
+      "degraded": 0,
+      "failed": 0,
+      "backlog_at_end": 0,
+      "investigated_per_min_steady": 12.5,
+      "queue_wait_p50_s": 0.67,
+      "queue_wait_p95_s": 23.52,
+      "cache_hit_rate": 0.567,
+      "degraded_share": 0.0,
+      "drain_after_feed_s": -5.5,
+      "step_seconds": {
+        "investigator": 5.026,
+        "responder": 5.004,
+        "analyst": 5.004,
+        "triage": 5.002,
+        "knowledge": 1.458,
+        "enricher": 0.041,
+        "executor": 0.009,
+        "gate": 0.006,
+        "approval": 0.0
+      },
+      "agent_service": {
+        "samples": 36,
+        "cpu_mean": 37.4,
+        "cpu_max": 641.34,
+        "mem_mean_mib": 553.8,
+        "mem_max_mib": 564.7
+      },
+      "containers_at_start": [
+        {
+          "name": "sentinelstream-agent-service-1",
+          "cpu_percent": 0.45,
+          "mem_mib": 419.1
+        },
+        {
+          "name": "sentinelstream-kafka-ui-1",
+          "cpu_percent": 0.02,
+          "mem_mib": 342.8
+        },
+        {
+          "name": "sentinelstream-clickhouse-1",
+          "cpu_percent": 5.24,
+          "mem_mib": 668.8
+        },
+        {
+          "name": "sentinelstream-redis-1",
+          "cpu_percent": 0.22,
+          "mem_mib": 17.8
+        },
+        {
+          "name": "sentinelstream-postgres-1",
+          "cpu_percent": 0.34,
+          "mem_mib": 108.6
+        },
+        {
+          "name": "sentinelstream-qdrant-1",
+          "cpu_percent": 0.36,
+          "mem_mib": 218.4
+        },
+        {
+          "name": "sentinelstream-kafka-1",
+          "cpu_percent": 2.99,
+          "mem_mib": 556.9
+        },
+        {
+          "name": "other-project-1",
+          "cpu_percent": 0.18,
+          "mem_mib": 55.8
+        },
+        {
+          "name": "other-project-2",
+          "cpu_percent": 0.16,
+          "mem_mib": 50.0
+        }
+      ]
+    },
+    {
+      "rate_per_min": 50,
+      "simulated_delay_s": 5,
+      "started_at": "2026-12-25T04:27:15+00:00",
+      "settings": {
+        "AGENT_LLM_BACKEND": "scripted",
+        "AGENT_SCRIPTED_COST": "notional",
+        "AGENT_SCRIPTED_CACHE": "on",
+        "AGENT_SCRIPTED_DELAY_S": "5",
+        "AGENT_MAX_ACTIVE": "2",
+        "AGENT_BUDGET_USD_PER_HOUR": "0.495270"
+      },
+      "ingestion_check": {
+        "ok": true,
+        "seconds": 3.6
+      },
+      "leftovers_reset_before": 0,
+      "feed_s": 178.9,
+      "published_count": 150,
+      "drained": true,
+      "proposals_rejected_by_harness": 19,
+      "notional_cost_usd": 0.624216,
+      "notional_cost_per_hour_usd": 8.7203,
+      "crossed_a_budget_hour": false,
+      "published": 150,
+      "investigated": 150,
+      "full": 14,
+      "cached": 94,
+      "degraded": 42,
+      "failed": 0,
+      "backlog_at_end": 0,
+      "investigated_per_min_steady": 56.5,
+      "queue_wait_p50_s": 49.51,
+      "queue_wait_p95_s": 136.74,
+      "cache_hit_rate": 0.627,
+      "degraded_share": 0.28,
+      "drain_after_feed_s": 77.7,
+      "step_seconds": {
+        "investigator": 5.017,
+        "responder": 5.005,
+        "analyst": 5.005,
+        "triage": 5.003,
+        "knowledge": 1.043,
+        "enricher": 0.04,
+        "executor": 0.007,
+        "gate": 0.005,
+        "approval": 0.0
+      },
+      "agent_service": {
+        "samples": 52,
+        "cpu_mean": 53.0,
+        "cpu_max": 630.58,
+        "mem_mean_mib": 618.1,
+        "mem_max_mib": 626.5
+      },
+      "containers_at_start": [
+        {
+          "name": "sentinelstream-agent-service-1",
+          "cpu_percent": 1.24,
+          "mem_mib": 418.1
+        },
+        {
+          "name": "sentinelstream-kafka-ui-1",
+          "cpu_percent": 0.03,
+          "mem_mib": 343.8
+        },
+        {
+          "name": "sentinelstream-clickhouse-1",
+          "cpu_percent": 8.46,
+          "mem_mib": 633.0
+        },
+        {
+          "name": "sentinelstream-redis-1",
+          "cpu_percent": 0.44,
+          "mem_mib": 17.6
+        },
+        {
+          "name": "sentinelstream-postgres-1",
+          "cpu_percent": 0.34,
+          "mem_mib": 110.4
+        },
+        {
+          "name": "sentinelstream-qdrant-1",
+          "cpu_percent": 0.65,
+          "mem_mib": 220.2
+        },
+        {
+          "name": "sentinelstream-kafka-1",
+          "cpu_percent": 56.12,
+          "mem_mib": 562.5
+        },
+        {
+          "name": "other-project-1",
+          "cpu_percent": 0.33,
+          "mem_mib": 55.8
+        },
+        {
+          "name": "other-project-2",
+          "cpu_percent": 0.21,
+          "mem_mib": 50.0
+        }
+      ]
+    },
+    {
+      "rate_per_min": 200,
+      "simulated_delay_s": 5,
+      "started_at": "2026-12-25T04:31:51+00:00",
+      "settings": {
+        "AGENT_LLM_BACKEND": "scripted",
+        "AGENT_SCRIPTED_COST": "notional",
+        "AGENT_SCRIPTED_CACHE": "on",
+        "AGENT_SCRIPTED_DELAY_S": "5",
+        "AGENT_MAX_ACTIVE": "2",
+        "AGENT_BUDGET_USD_PER_HOUR": "0.495270"
+      },
+      "ingestion_check": {
+        "ok": true,
+        "seconds": 3.6
+      },
+      "leftovers_reset_before": 0,
+      "feed_s": 179.8,
+      "published_count": 600,
+      "drained": false,
+      "proposals_rejected_by_harness": 18,
+      "notional_cost_usd": 0.734714,
+      "notional_cost_per_hour_usd": 5.5125,
+      "crossed_a_budget_hour": false,
+      "published": 600,
+      "investigated": 488,
+      "full": 14,
+      "cached": 347,
+      "degraded": 127,
+      "failed": 0,
+      "backlog_at_end": 112,
+      "investigated_per_min_steady": 105.5,
+      "queue_wait_p50_s": 100.8,
+      "queue_wait_p95_s": 258.65,
+      "cache_hit_rate": 0.711,
+      "degraded_share": 0.26,
+      "drain_after_feed_s": 299.8,
+      "step_seconds": {
+        "investigator": 5.014,
+        "triage": 5.006,
+        "analyst": 5.004,
+        "responder": 5.001,
+        "knowledge": 1.138,
+        "enricher": 0.045,
+        "executor": 0.007,
+        "gate": 0.005,
+        "approval": 0.0
+      },
+      "agent_service": {
+        "samples": 96,
+        "cpu_mean": 35.8,
+        "cpu_max": 765.32,
+        "mem_mean_mib": 639.9,
+        "mem_max_mib": 660.7
+      },
+      "containers_at_start": [
+        {
+          "name": "sentinelstream-agent-service-1",
+          "cpu_percent": 0.2,
+          "mem_mib": 418.7
+        },
+        {
+          "name": "sentinelstream-kafka-ui-1",
+          "cpu_percent": 0.03,
+          "mem_mib": 345.0
+        },
+        {
+          "name": "sentinelstream-clickhouse-1",
+          "cpu_percent": 6.24,
+          "mem_mib": 647.4
+        },
+        {
+          "name": "sentinelstream-redis-1",
+          "cpu_percent": 0.19,
+          "mem_mib": 17.6
+        },
+        {
+          "name": "sentinelstream-postgres-1",
+          "cpu_percent": 0.28,
+          "mem_mib": 113.7
+        },
+        {
+          "name": "sentinelstream-qdrant-1",
+          "cpu_percent": 0.48,
+          "mem_mib": 220.7
+        },
+        {
+          "name": "sentinelstream-kafka-1",
+          "cpu_percent": 2.21,
+          "mem_mib": 566.1
+        },
+        {
+          "name": "other-project-1",
+          "cpu_percent": 0.2,
+          "mem_mib": 55.8
+        },
+        {
+          "name": "other-project-2",
+          "cpu_percent": 0.16,
+          "mem_mib": 50.0
+        }
+      ]
+    },
+    {
+      "rate_per_min": 10,
+      "simulated_delay_s": 10,
+      "started_at": "2026-12-25T04:40:14+00:00",
+      "settings": {
+        "AGENT_LLM_BACKEND": "scripted",
+        "AGENT_SCRIPTED_COST": "notional",
+        "AGENT_SCRIPTED_CACHE": "on",
+        "AGENT_SCRIPTED_DELAY_S": "10",
+        "AGENT_MAX_ACTIVE": "2",
+        "AGENT_BUDGET_USD_PER_HOUR": "0.495270"
+      },
+      "ingestion_check": {
+        "ok": true,
+        "seconds": 3.6
+      },
+      "leftovers_reset_before": 112,
+      "feed_s": 174.0,
+      "published_count": 30,
+      "drained": true,
+      "proposals_rejected_by_harness": 18,
+      "notional_cost_usd": 0.547638,
+      "notional_cost_per_hour_usd": 6.822,
+      "crossed_a_budget_hour": false,
+      "published": 30,
+      "investigated": 30,
+      "full": 13,
+      "cached": 13,
+      "degraded": 4,
+      "failed": 0,
+      "backlog_at_end": 0,
+      "investigated_per_min_steady": 9.0,
+      "queue_wait_p50_s": 46.91,
+      "queue_wait_p95_s": 189.98,
+      "cache_hit_rate": 0.433,
+      "degraded_share": 0.133,
+      "drain_after_feed_s": 109.0,
+      "step_seconds": {
+        "investigator": 10.019,
+        "analyst": 10.006,
+        "responder": 10.005,
+        "triage": 10.003,
+        "knowledge": 0.938,
+        "enricher": 0.037,
+        "executor": 0.009,
+        "gate": 0.008,
+        "approval": 0.0
+      },
+      "agent_service": {
+        "samples": 59,
+        "cpu_mean": 50.0,
+        "cpu_max": 537.76,
+        "mem_mean_mib": 550.4,
+        "mem_max_mib": 559.9
+      },
+      "containers_at_start": [
+        {
+          "name": "sentinelstream-agent-service-1",
+          "cpu_percent": 0.38,
+          "mem_mib": 417.9
+        },
+        {
+          "name": "sentinelstream-kafka-ui-1",
+          "cpu_percent": 0.02,
+          "mem_mib": 347.6
+        },
+        {
+          "name": "sentinelstream-clickhouse-1",
+          "cpu_percent": 5.98,
+          "mem_mib": 654.2
+        },
+        {
+          "name": "sentinelstream-redis-1",
+          "cpu_percent": 0.22,
+          "mem_mib": 17.6
+        },
+        {
+          "name": "sentinelstream-postgres-1",
+          "cpu_percent": 0.26,
+          "mem_mib": 121.6
+        },
+        {
+          "name": "sentinelstream-qdrant-1",
+          "cpu_percent": 0.56,
+          "mem_mib": 219.0
+        },
+        {
+          "name": "sentinelstream-kafka-1",
+          "cpu_percent": 30.37,
+          "mem_mib": 577.7
+        },
+        {
+          "name": "other-project-1",
+          "cpu_percent": 0.2,
+          "mem_mib": 55.8
+        },
+        {
+          "name": "other-project-2",
+          "cpu_percent": 0.13,
+          "mem_mib": 50.0
+        }
+      ]
+    },
+    {
+      "rate_per_min": 50,
+      "simulated_delay_s": 10,
+      "started_at": "2026-12-25T04:45:29+00:00",
+      "settings": {
+        "AGENT_LLM_BACKEND": "scripted",
+        "AGENT_SCRIPTED_COST": "notional",
+        "AGENT_SCRIPTED_CACHE": "on",
+        "AGENT_SCRIPTED_DELAY_S": "10",
+        "AGENT_MAX_ACTIVE": "2",
+        "AGENT_BUDGET_USD_PER_HOUR": "0.495270"
+      },
+      "ingestion_check": {
+        "ok": true,
+        "seconds": 2.6
+      },
+      "leftovers_reset_before": 0,
+      "feed_s": 178.9,
+      "published_count": 150,
+      "drained": false,
+      "proposals_rejected_by_harness": 18,
+      "notional_cost_usd": 0.599452,
+      "notional_cost_per_hour_usd": 4.5245,
+      "crossed_a_budget_hour": false,
+      "published": 150,
+      "investigated": 146,
+      "full": 13,
+      "cached": 91,
+      "degraded": 42,
+      "failed": 0,
+      "backlog_at_end": 4,
+      "investigated_per_min_steady": 6.5,
+      "queue_wait_p50_s": 177.14,
+      "queue_wait_p95_s": 332.56,
+      "cache_hit_rate": 0.623,
+      "degraded_share": 0.288,
+      "drain_after_feed_s": 297.0,
+      "step_seconds": {
+        "investigator": 10.018,
+        "responder": 10.005,
+        "analyst": 10.003,
+        "triage": 10.002,
+        "knowledge": 1.131,
+        "enricher": 0.05,
+        "executor": 0.009,
+        "gate": 0.006,
+        "approval": 0.0
+      },
+      "agent_service": {
+        "samples": 96,
+        "cpu_mean": 16.2,
+        "cpu_max": 701.5,
+        "mem_mean_mib": 694.5,
+        "mem_max_mib": 708.2
+      },
+      "containers_at_start": [
+        {
+          "name": "sentinelstream-agent-service-1",
+          "cpu_percent": 0.54,
+          "mem_mib": 420.7
+        },
+        {
+          "name": "sentinelstream-kafka-ui-1",
+          "cpu_percent": 0.02,
+          "mem_mib": 348.1
+        },
+        {
+          "name": "sentinelstream-clickhouse-1",
+          "cpu_percent": 6.83,
+          "mem_mib": 597.6
+        },
+        {
+          "name": "sentinelstream-redis-1",
+          "cpu_percent": 0.25,
+          "mem_mib": 17.6
+        },
+        {
+          "name": "sentinelstream-postgres-1",
+          "cpu_percent": 0.75,
+          "mem_mib": 123.3
+        },
+        {
+          "name": "sentinelstream-qdrant-1",
+          "cpu_percent": 0.79,
+          "mem_mib": 219.2
+        },
+        {
+          "name": "sentinelstream-kafka-1",
+          "cpu_percent": 4.05,
+          "mem_mib": 582.3
+        },
+        {
+          "name": "other-project-1",
+          "cpu_percent": 0.24,
+          "mem_mib": 55.8
+        },
+        {
+          "name": "other-project-2",
+          "cpu_percent": 0.14,
+          "mem_mib": 50.0
+        }
+      ]
+    },
+    {
+      "rate_per_min": 200,
+      "simulated_delay_s": 10,
+      "started_at": "2026-12-25T04:53:51+00:00",
+      "settings": {
+        "AGENT_LLM_BACKEND": "scripted",
+        "AGENT_SCRIPTED_COST": "notional",
+        "AGENT_SCRIPTED_CACHE": "on",
+        "AGENT_SCRIPTED_DELAY_S": "10",
+        "AGENT_MAX_ACTIVE": "2",
+        "AGENT_BUDGET_USD_PER_HOUR": "0.495270"
+      },
+      "ingestion_check": {
+        "ok": true,
+        "seconds": 4.6
+      },
+      "leftovers_reset_before": 4,
+      "feed_s": 179.8,
+      "published_count": 600,
+      "drained": false,
+      "proposals_rejected_by_harness": 22,
+      "notional_cost_usd": 0.685756,
+      "notional_cost_per_hour_usd": 5.3937,
+      "crossed_a_budget_hour": true,
+      "published": 600,
+      "investigated": 230,
+      "full": 16,
+      "cached": 188,
+      "degraded": 26,
+      "failed": 0,
+      "backlog_at_end": 370,
+      "investigated_per_min_steady": 8.0,
+      "queue_wait_p50_s": 264.81,
+      "queue_wait_p95_s": 326.66,
+      "cache_hit_rate": 0.817,
+      "degraded_share": 0.113,
+      "drain_after_feed_s": 277.7,
+      "step_seconds": {
+        "investigator": 10.014,
+        "responder": 10.0,
+        "triage": 9.997,
+        "analyst": 9.996,
+        "knowledge": 3.008,
+        "enricher": 0.049,
+        "executor": 0.01,
+        "gate": 0.005,
+        "approval": 0.0
+      },
+      "agent_service": {
+        "samples": 97,
+        "cpu_mean": 35.1,
+        "cpu_max": 694.5,
+        "mem_mean_mib": 725.3,
+        "mem_max_mib": 764.1
+      },
+      "containers_at_start": [
+        {
+          "name": "sentinelstream-agent-service-1",
+          "cpu_percent": 0.5,
+          "mem_mib": 418.8
+        },
+        {
+          "name": "sentinelstream-kafka-ui-1",
+          "cpu_percent": 0.02,
+          "mem_mib": 349.7
+        },
+        {
+          "name": "sentinelstream-clickhouse-1",
+          "cpu_percent": 5.15,
+          "mem_mib": 588.2
+        },
+        {
+          "name": "sentinelstream-redis-1",
+          "cpu_percent": 0.22,
+          "mem_mib": 17.8
+        },
+        {
+          "name": "sentinelstream-postgres-1",
+          "cpu_percent": 0.32,
+          "mem_mib": 126.3
+        },
+        {
+          "name": "sentinelstream-qdrant-1",
+          "cpu_percent": 0.37,
+          "mem_mib": 218.9
+        },
+        {
+          "name": "sentinelstream-kafka-1",
+          "cpu_percent": 207.97,
+          "mem_mib": 670.6
+        },
+        {
+          "name": "other-project-1",
+          "cpu_percent": 0.2,
+          "mem_mib": 56.6
+        },
+        {
+          "name": "other-project-2",
+          "cpu_percent": 0.15,
+          "mem_mib": 50.0
+        }
+      ]
+    }
+  ],
+  "calibration": {
+    "full_run_cost_usd": 0.033018,
+    "budget_usd_per_hour": 0.49527,
+    "budget_reason": "15 x the notional cost of one full scripted run: above the 12 distinct fingerprints a 3-minute feed at 10/min holds (each needs a full run) and below the 17 at 50/min, so 50/min and 200/min should meet degraded mode",
+    "distinct_fingerprints": {
+      "10": 12,
+      "50": 17,
+      "200": 20
+    },
+    "chosen_at": "2026-12-25T02:31:29+00:00"
+  },
+  "leftovers_reset": 0,
+  "notes": [
+    "Run date: 2026-12-25. Docker Desktop's WSL engine crashed during the first 200/min, 0 s run, which was discarded; the matrix was resumed after Docker was restarted.",
+    "An earlier attempt the same morning failed in its first run (ClickHouse out of memory) and recorded no run. It had closed 9 unfinished incidents as `failed`; its budget was recalibrated by the attempt reported here.",
+    "ClickHouse's `clickhouse-raw-flows` consumer was stuck on its memory limit, so `sentinel.raw_flows_queue` was detached for these runs. The feed does not use it.",
+    "The 10/min and 50/min runs at 0 s were measured with the ml, app and ops containers also running; the other runs with only core and agents. Containers named `other-project-N` belong to other projects on the same Docker VM (their names are left out of this public report): they were running, were not stopped, and their CPU and memory are not part of the investigator's figures."
+  ]
+}
