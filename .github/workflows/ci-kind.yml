@@ -1,0 +1,60 @@
+name: ci-kind
+
+# The chart on a real cluster: one flow scorer with stub models, Kafka in Compose (ADR 0045).
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+      # The same pinned kind, Helm and kubectl as on a laptop, checked by SHA-256.
+      - run: make k8s-tools
+      - run: make helm-lint
+      - name: Chart and bridge tests against the rendered templates
+        run: uv run pytest tests/k8s
+
+      - name: Kafka in Compose, and the topics
+        run: |
+          make env
+          docker compose --profile core up -d --wait --wait-timeout 180 kafka
+          make topics
+
+      # The folder is mounted into the node, so it has to exist first.
+      - run: uv run python -m tests.k8s.smoke bundles
+      - uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
+        with:
+          version: v0.33.0
+          cluster_name: sentinelstream
+          config: deploy/kind/cluster.yaml
+          wait: 120s
+      - run: .tools/bin/kind export kubeconfig --name sentinelstream --kubeconfig .tools/kubeconfig
+
+      - name: Build the scorers image and load it
+        run: |
+          docker compose --profile app build flow-scorer
+          .tools/bin/kind load docker-image sentinelstream/scorers:dev --name sentinelstream
+      - name: Bridge to Compose, then install the chart
+        run: |
+          make k8s-bridge
+          uv run python -m scripts.k8s install --values values-ci
+      - run: make k8s-test
+      - name: Flows in, alerts out
+        run: uv run python -m tests.k8s.smoke run
+
+      - name: What went wrong
+        if: failure()
+        env:
+          KUBECONFIG: .tools/kubeconfig
+        run: |
+          .tools/bin/kubectl get pods,events -n sentinelstream || true
+          .tools/bin/kubectl logs -n sentinelstream flow-scorer-0 --tail 100 || true

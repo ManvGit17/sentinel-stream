@@ -10,6 +10,12 @@ on:
       - ".dockerignore"
       - "services/scorers/**"
       - "services/correlator/**"
+      - "services/gateway/**"
+      - "services/investigator/**"
+      - "services/rag/**"
+      - "services/*/pyproject.toml"
+      - "ml/pyproject.toml"
+      - "console/**"
       - "services/common/**"
       - "contracts/**"
       - "pyproject.toml"
@@ -24,13 +30,13 @@ permissions:
 jobs:
   config:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Validate every profile of the Compose file
         run: |
           cp .env.example .env
           docker compose --profile "*" config --quiet
-          for p in core ops ml app; do docker compose --profile "$p" config --services; done
-      - name: Build the app images (scorers and correlator)
-        run: docker compose --profile app build
+          for p in core ops ml app agents ui; do docker compose --profile "$p" config --services; done
+      - name: Build the app images (scorers, correlator, investigator, gateway and console)
+        run: docker compose --profile app --profile agents --profile ui build
