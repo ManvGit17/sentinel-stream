@@ -1,0 +1,936 @@
+{
+  "runs": [
+    {
+      "label": "percentage-heap",
+      "started_at": "2026-12-26T05:16:34+00:00",
+      "command": "make correlator-memory ARGS=\"--fresh --label percentage-heap\"",
+      "java_options": "-XX:MaxRAMPercentage=70 -XX:+ExitOnOutOfMemoryError",
+      "limit_bytes": 805306368,
+      "stages": [
+        {
+          "stage": "idle",
+          "seconds": 73,
+          "max_current_bytes": 465743872,
+          "peak_so_far_bytes": 469909504,
+          "max_heap_used_bytes": 252308064,
+          "max_heap_committed_bytes": 255057920,
+          "min_old_used_bytes": 42020816,
+          "max_old_used_bytes": 223298064,
+          "max_live_data_bytes": 42020816,
+          "max_nonheap_bytes": 89500248,
+          "max_direct_bytes": 10240,
+          "major_gcs": 0,
+          "gc_pause_s": 1.022,
+          "gc_pause_share": 0.014
+        },
+        {
+          "stage": "scenario",
+          "seconds": 216,
+          "max_current_bytes": 481669120,
+          "peak_so_far_bytes": 485715968,
+          "max_heap_used_bytes": 255039192,
+          "max_heap_committed_bytes": 258007040,
+          "min_old_used_bytes": 223298064,
+          "max_old_used_bytes": 226399128,
+          "max_live_data_bytes": 42020816,
+          "max_nonheap_bytes": 100743240,
+          "max_direct_bytes": 10240,
+          "major_gcs": 0,
+          "gc_pause_s": 0.191,
+          "gc_pause_share": 0.0009
+        },
+        {
+          "stage": "replay",
+          "seconds": 578,
+          "max_current_bytes": 515014656,
+          "peak_so_far_bytes": 519204864,
+          "max_heap_used_bytes": 257772224,
+          "max_heap_committed_bytes": 261349376,
+          "min_old_used_bytes": 226399128,
+          "max_old_used_bytes": 229676192,
+          "max_live_data_bytes": 42020816,
+          "max_nonheap_bytes": 107966384,
+          "max_direct_bytes": 10240,
+          "major_gcs": 0,
+          "gc_pause_s": 0.892,
+          "gc_pause_share": 0.0015
+        },
+        {
+          "stage": "long attack",
+          "seconds": 547,
+          "max_current_bytes": 804212736,
+          "peak_so_far_bytes": 805560320,
+          "max_heap_used_bytes": 349393248,
+          "max_heap_committed_bytes": 534499328,
+          "min_old_used_bytes": 41513320,
+          "max_old_used_bytes": 323553008,
+          "max_live_data_bytes": 42020816,
+          "max_nonheap_bytes": 112159736,
+          "max_direct_bytes": 10240,
+          "major_gcs": 1,
+          "gc_pause_s": 12.881,
+          "gc_pause_share": 0.0235
+        },
+        {
+          "stage": "quiet",
+          "seconds": 481,
+          "max_current_bytes": 805224448,
+          "peak_so_far_bytes": 805560320,
+          "max_heap_used_bytes": 233609096,
+          "max_heap_committed_bytes": 534499328,
+          "min_old_used_bytes": 84560920,
+          "max_old_used_bytes": 86947792,
+          "max_live_data_bytes": 41513320,
+          "max_nonheap_bytes": 112254928,
+          "max_direct_bytes": 10240,
+          "major_gcs": 0,
+          "gc_pause_s": 0.369,
+          "gc_pause_share": 0.0008
+        }
+      ],
+      "series": [
+        {
+          "at_s": 2,
+          "current_bytes": 245481472,
+          "old_used_bytes": 42020816,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 34,
+          "current_bytes": 463859712,
+          "old_used_bytes": 223298064,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 66,
+          "current_bytes": 465670144,
+          "old_used_bytes": 223298064,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 96,
+          "current_bytes": 472178688,
+          "old_used_bytes": 225494792,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 128,
+          "current_bytes": 475062272,
+          "old_used_bytes": 225494792,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 159,
+          "current_bytes": 475361280,
+          "old_used_bytes": 225494792,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 190,
+          "current_bytes": 475963392,
+          "old_used_bytes": 225494792,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 221,
+          "current_bytes": 477413376,
+          "old_used_bytes": 225494792,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 252,
+          "current_bytes": 479424512,
+          "old_used_bytes": 226399128,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 283,
+          "current_bytes": 479993856,
+          "old_used_bytes": 226399128,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 315,
+          "current_bytes": 481128448,
+          "old_used_bytes": 226399128,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 347,
+          "current_bytes": 481345536,
+          "old_used_bytes": 226399128,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 379,
+          "current_bytes": 482832384,
+          "old_used_bytes": 226433328,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 412,
+          "current_bytes": 483880960,
+          "old_used_bytes": 226521968,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 443,
+          "current_bytes": 484696064,
+          "old_used_bytes": 226646648,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 475,
+          "current_bytes": 484966400,
+          "old_used_bytes": 226804408,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 505,
+          "current_bytes": 498610176,
+          "old_used_bytes": 227079400,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 535,
+          "current_bytes": 499785728,
+          "old_used_bytes": 227299656,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 566,
+          "current_bytes": 499724288,
+          "old_used_bytes": 227340136,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 598,
+          "current_bytes": 505958400,
+          "old_used_bytes": 227958768,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 629,
+          "current_bytes": 506224640,
+          "old_used_bytes": 228084568,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 659,
+          "current_bytes": 506646528,
+          "old_used_bytes": 228099744,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 689,
+          "current_bytes": 506683392,
+          "old_used_bytes": 228700880,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 720,
+          "current_bytes": 507383808,
+          "old_used_bytes": 228700880,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 752,
+          "current_bytes": 507342848,
+          "old_used_bytes": 228701240,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 784,
+          "current_bytes": 509415424,
+          "old_used_bytes": 229204672,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 816,
+          "current_bytes": 509923328,
+          "old_used_bytes": 229232176,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 846,
+          "current_bytes": 509804544,
+          "old_used_bytes": 229574600,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 876,
+          "current_bytes": 511033344,
+          "old_used_bytes": 229676192,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 906,
+          "current_bytes": 515145728,
+          "old_used_bytes": 233217728,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 936,
+          "current_bytes": 524378112,
+          "old_used_bytes": 240859336,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 966,
+          "current_bytes": 530763776,
+          "old_used_bytes": 245169544,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 999,
+          "current_bytes": 543105024,
+          "old_used_bytes": 257145896,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 1030,
+          "current_bytes": 549474304,
+          "old_used_bytes": 263961000,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 1060,
+          "current_bytes": 554995712,
+          "old_used_bytes": 268576920,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 1090,
+          "current_bytes": 561696768,
+          "old_used_bytes": 274838872,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 1122,
+          "current_bytes": 567746560,
+          "old_used_bytes": 280725672,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 1153,
+          "current_bytes": 573198336,
+          "old_used_bytes": 286351040,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 1185,
+          "current_bytes": 579399680,
+          "old_used_bytes": 292136272,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 1216,
+          "current_bytes": 587399168,
+          "old_used_bytes": 300754576,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 1247,
+          "current_bytes": 594223104,
+          "old_used_bytes": 306479960,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 1278,
+          "current_bytes": 597893120,
+          "old_used_bytes": 310247824,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 1310,
+          "current_bytes": 606851072,
+          "old_used_bytes": 319611736,
+          "live_data_bytes": 42020816
+        },
+        {
+          "at_s": 1343,
+          "current_bytes": 658173952,
+          "old_used_bytes": 41513320,
+          "live_data_bytes": 41513320
+        },
+        {
+          "at_s": 1374,
+          "current_bytes": 800223232,
+          "old_used_bytes": 76676272,
+          "live_data_bytes": 41513320
+        },
+        {
+          "at_s": 1406,
+          "current_bytes": 802283520,
+          "old_used_bytes": 84560920,
+          "live_data_bytes": 41513320
+        },
+        {
+          "at_s": 1436,
+          "current_bytes": 800923648,
+          "old_used_bytes": 84560920,
+          "live_data_bytes": 41513320
+        },
+        {
+          "at_s": 1468,
+          "current_bytes": 802308096,
+          "old_used_bytes": 84560920,
+          "live_data_bytes": 41513320
+        },
+        {
+          "at_s": 1499,
+          "current_bytes": 801783808,
+          "old_used_bytes": 84560920,
+          "live_data_bytes": 41513320
+        },
+        {
+          "at_s": 1532,
+          "current_bytes": 802009088,
+          "old_used_bytes": 84560920,
+          "live_data_bytes": 41513320
+        },
+        {
+          "at_s": 1563,
+          "current_bytes": 802324480,
+          "old_used_bytes": 85122928,
+          "live_data_bytes": 41513320
+        },
+        {
+          "at_s": 1594,
+          "current_bytes": 801435648,
+          "old_used_bytes": 85122928,
+          "live_data_bytes": 41513320
+        },
+        {
+          "at_s": 1626,
+          "current_bytes": 802103296,
+          "old_used_bytes": 85123136,
+          "live_data_bytes": 41513320
+        },
+        {
+          "at_s": 1658,
+          "current_bytes": 799531008,
+          "old_used_bytes": 85558904,
+          "live_data_bytes": 41513320
+        },
+        {
+          "at_s": 1690,
+          "current_bytes": 800911360,
+          "old_used_bytes": 85831048,
+          "live_data_bytes": 41513320
+        },
+        {
+          "at_s": 1720,
+          "current_bytes": 800583680,
+          "old_used_bytes": 86922416,
+          "live_data_bytes": 41513320
+        },
+        {
+          "at_s": 1752,
+          "current_bytes": 799653888,
+          "old_used_bytes": 86923896,
+          "live_data_bytes": 41513320
+        },
+        {
+          "at_s": 1782,
+          "current_bytes": 800718848,
+          "old_used_bytes": 86924008,
+          "live_data_bytes": 41513320
+        },
+        {
+          "at_s": 1812,
+          "current_bytes": 800010240,
+          "old_used_bytes": 86935056,
+          "live_data_bytes": 41513320
+        },
+        {
+          "at_s": 1842,
+          "current_bytes": 799342592,
+          "old_used_bytes": 86935056,
+          "live_data_bytes": 41513320
+        },
+        {
+          "at_s": 1873,
+          "current_bytes": 802775040,
+          "old_used_bytes": 86935080,
+          "live_data_bytes": 41513320
+        },
+        {
+          "at_s": 1905,
+          "current_bytes": 802574336,
+          "old_used_bytes": 86947792,
+          "live_data_bytes": 41513320
+        }
+      ],
+      "live_data_bytes": 42020816,
+      "live_data_from": "jvm_gc_live_data_size_bytes after an old-generation collection",
+      "peak_bytes": 805560320,
+      "peak_after_scenario_bytes": 485715968,
+      "evicted_incidents": 21,
+      "merges": 220,
+      "lost_samples": 0,
+      "lag_at_end": {
+        "flow-scorer": 0,
+        "log-scorer": 0,
+        "correlator": 0
+      },
+      "drained": true,
+      "restarted": false,
+      "oom_killed": false,
+      "incidents": {
+        "messages": 297,
+        "invalid": 0,
+        "max_bytes": 20289,
+        "max_alert_count": 2133,
+        "max_alert_ids": 500
+      },
+      "derived": {
+        "heap_mib": 256,
+        "limit_mib": 1024,
+        "request_mib": 512
+      }
+    },
+    {
+      "label": "fixed-heap",
+      "started_at": "2026-12-26T05:51:02+00:00",
+      "command": "make correlator-memory ARGS=\"--label fixed-heap\"",
+      "java_options": "-Xmx256m -XX:+ExitOnOutOfMemoryError",
+      "limit_bytes": 805306368,
+      "stages": [
+        {
+          "stage": "idle",
+          "seconds": 60,
+          "max_current_bytes": 493318144,
+          "peak_so_far_bytes": 496812032,
+          "max_heap_used_bytes": 192558728,
+          "max_heap_committed_bytes": 243965952,
+          "min_old_used_bytes": 68564160,
+          "max_old_used_bytes": 129705728,
+          "max_live_data_bytes": 44531256,
+          "max_nonheap_bytes": 89333240,
+          "max_direct_bytes": 10240,
+          "major_gcs": 1,
+          "gc_pause_s": 0.364,
+          "gc_pause_share": 0.006
+        },
+        {
+          "stage": "scenario",
+          "seconds": 214,
+          "max_current_bytes": 503889920,
+          "peak_so_far_bytes": 506744832,
+          "max_heap_used_bytes": 200577512,
+          "max_heap_committed_bytes": 241139712,
+          "min_old_used_bytes": 129705728,
+          "max_old_used_bytes": 133020664,
+          "max_live_data_bytes": 44531256,
+          "max_nonheap_bytes": 99135472,
+          "max_direct_bytes": 10240,
+          "major_gcs": 0,
+          "gc_pause_s": 0.283,
+          "gc_pause_share": 0.0013
+        },
+        {
+          "stage": "replay",
+          "seconds": 374,
+          "max_current_bytes": 528322560,
+          "peak_so_far_bytes": 531439616,
+          "max_heap_used_bytes": 203337880,
+          "max_heap_committed_bytes": 241139712,
+          "min_old_used_bytes": 133020664,
+          "max_old_used_bytes": 136284368,
+          "max_live_data_bytes": 44531256,
+          "max_nonheap_bytes": 105938608,
+          "max_direct_bytes": 10240,
+          "major_gcs": 0,
+          "gc_pause_s": 0.496,
+          "gc_pause_share": 0.0013
+        },
+        {
+          "stage": "long attack",
+          "seconds": 506,
+          "max_current_bytes": 555806720,
+          "peak_so_far_bytes": 560652288,
+          "max_heap_used_bytes": 243615720,
+          "max_heap_committed_bytes": 256364544,
+          "min_old_used_bytes": 52114840,
+          "max_old_used_bytes": 177766616,
+          "max_live_data_bytes": 52114840,
+          "max_nonheap_bytes": 110230056,
+          "max_direct_bytes": 10240,
+          "major_gcs": 1,
+          "gc_pause_s": 4.776,
+          "gc_pause_share": 0.0094
+        },
+        {
+          "stage": "quiet",
+          "seconds": 480,
+          "max_current_bytes": 558211072,
+          "peak_so_far_bytes": 561053696,
+          "max_heap_used_bytes": 137749752,
+          "max_heap_committed_bytes": 256364544,
+          "min_old_used_bytes": 64953864,
+          "max_old_used_bytes": 66430760,
+          "max_live_data_bytes": 52114840,
+          "max_nonheap_bytes": 111266856,
+          "max_direct_bytes": 10240,
+          "major_gcs": 0,
+          "gc_pause_s": 0.106,
+          "gc_pause_share": 0.0002
+        }
+      ],
+      "series": [
+        {
+          "at_s": 1,
+          "current_bytes": 438509568,
+          "old_used_bytes": 68564160,
+          "live_data_bytes": 37877880
+        },
+        {
+          "at_s": 33,
+          "current_bytes": 491773952,
+          "old_used_bytes": 129705728,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 63,
+          "current_bytes": 492933120,
+          "old_used_bytes": 129705728,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 93,
+          "current_bytes": 498548736,
+          "old_used_bytes": 129738592,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 124,
+          "current_bytes": 499744768,
+          "old_used_bytes": 129947064,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 154,
+          "current_bytes": 500076544,
+          "old_used_bytes": 130026616,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 185,
+          "current_bytes": 500240384,
+          "old_used_bytes": 132817944,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 216,
+          "current_bytes": 501817344,
+          "old_used_bytes": 132845584,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 246,
+          "current_bytes": 503336960,
+          "old_used_bytes": 133008656,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 277,
+          "current_bytes": 507305984,
+          "old_used_bytes": 133020664,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 309,
+          "current_bytes": 505057280,
+          "old_used_bytes": 133037304,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 341,
+          "current_bytes": 505380864,
+          "old_used_bytes": 133165520,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 373,
+          "current_bytes": 505933824,
+          "old_used_bytes": 133275104,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 405,
+          "current_bytes": 506015744,
+          "old_used_bytes": 133338328,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 435,
+          "current_bytes": 524169216,
+          "old_used_bytes": 133490272,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 465,
+          "current_bytes": 525742080,
+          "old_used_bytes": 133726960,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 495,
+          "current_bytes": 525250560,
+          "old_used_bytes": 134057344,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 526,
+          "current_bytes": 526508032,
+          "old_used_bytes": 135613680,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 557,
+          "current_bytes": 527110144,
+          "old_used_bytes": 135792008,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 588,
+          "current_bytes": 527028224,
+          "old_used_bytes": 135939024,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 618,
+          "current_bytes": 528117760,
+          "old_used_bytes": 136269968,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 648,
+          "current_bytes": 528322560,
+          "old_used_bytes": 136284368,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 678,
+          "current_bytes": 532471808,
+          "old_used_bytes": 138348168,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 709,
+          "current_bytes": 532217856,
+          "old_used_bytes": 141749544,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 740,
+          "current_bytes": 534446080,
+          "old_used_bytes": 145177032,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 771,
+          "current_bytes": 535187456,
+          "old_used_bytes": 148896616,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 803,
+          "current_bytes": 536629248,
+          "old_used_bytes": 153816256,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 835,
+          "current_bytes": 538431488,
+          "old_used_bytes": 157457392,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 865,
+          "current_bytes": 537968640,
+          "old_used_bytes": 160979840,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 895,
+          "current_bytes": 539418624,
+          "old_used_bytes": 163122368,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 925,
+          "current_bytes": 540237824,
+          "old_used_bytes": 166805648,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 955,
+          "current_bytes": 544145408,
+          "old_used_bytes": 170343016,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 985,
+          "current_bytes": 548315136,
+          "old_used_bytes": 174023368,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 1015,
+          "current_bytes": 551972864,
+          "old_used_bytes": 177444728,
+          "live_data_bytes": 44531256
+        },
+        {
+          "at_s": 1045,
+          "current_bytes": 551297024,
+          "old_used_bytes": 52363592,
+          "live_data_bytes": 52114840
+        },
+        {
+          "at_s": 1076,
+          "current_bytes": 550584320,
+          "old_used_bytes": 55843672,
+          "live_data_bytes": 52114840
+        },
+        {
+          "at_s": 1108,
+          "current_bytes": 551202816,
+          "old_used_bytes": 59511376,
+          "live_data_bytes": 52114840
+        },
+        {
+          "at_s": 1140,
+          "current_bytes": 554852352,
+          "old_used_bytes": 63036304,
+          "live_data_bytes": 52114840
+        },
+        {
+          "at_s": 1172,
+          "current_bytes": 554741760,
+          "old_used_bytes": 64965744,
+          "live_data_bytes": 52114840
+        },
+        {
+          "at_s": 1204,
+          "current_bytes": 554639360,
+          "old_used_bytes": 65012984,
+          "live_data_bytes": 52114840
+        },
+        {
+          "at_s": 1234,
+          "current_bytes": 554373120,
+          "old_used_bytes": 65024888,
+          "live_data_bytes": 52114840
+        },
+        {
+          "at_s": 1264,
+          "current_bytes": 554831872,
+          "old_used_bytes": 65204016,
+          "live_data_bytes": 52114840
+        },
+        {
+          "at_s": 1294,
+          "current_bytes": 554614784,
+          "old_used_bytes": 65904240,
+          "live_data_bytes": 52114840
+        },
+        {
+          "at_s": 1324,
+          "current_bytes": 555028480,
+          "old_used_bytes": 66397040,
+          "live_data_bytes": 52114840
+        },
+        {
+          "at_s": 1354,
+          "current_bytes": 555257856,
+          "old_used_bytes": 66397040,
+          "live_data_bytes": 52114840
+        },
+        {
+          "at_s": 1385,
+          "current_bytes": 555569152,
+          "old_used_bytes": 66397128,
+          "live_data_bytes": 52114840
+        },
+        {
+          "at_s": 1417,
+          "current_bytes": 554434560,
+          "old_used_bytes": 66397304,
+          "live_data_bytes": 52114840
+        },
+        {
+          "at_s": 1449,
+          "current_bytes": 554971136,
+          "old_used_bytes": 66397400,
+          "live_data_bytes": 52114840
+        },
+        {
+          "at_s": 1481,
+          "current_bytes": 554872832,
+          "old_used_bytes": 66398632,
+          "live_data_bytes": 52114840
+        },
+        {
+          "at_s": 1511,
+          "current_bytes": 555122688,
+          "old_used_bytes": 66398632,
+          "live_data_bytes": 52114840
+        },
+        {
+          "at_s": 1541,
+          "current_bytes": 554860544,
+          "old_used_bytes": 66398752,
+          "live_data_bytes": 52114840
+        },
+        {
+          "at_s": 1571,
+          "current_bytes": 555495424,
+          "old_used_bytes": 66429224,
+          "live_data_bytes": 52114840
+        },
+        {
+          "at_s": 1601,
+          "current_bytes": 555331584,
+          "old_used_bytes": 66429296,
+          "live_data_bytes": 52114840
+        },
+        {
+          "at_s": 1632,
+          "current_bytes": 555319296,
+          "old_used_bytes": 66430760,
+          "live_data_bytes": 52114840
+        }
+      ],
+      "live_data_bytes": 52114840,
+      "live_data_from": "jvm_gc_live_data_size_bytes after an old-generation collection",
+      "peak_bytes": 561053696,
+      "peak_after_scenario_bytes": 506744832,
+      "evicted_incidents": 47,
+      "merges": 234,
+      "lost_samples": 0,
+      "lag_at_end": {
+        "flow-scorer": 0,
+        "log-scorer": 0,
+        "correlator": 0
+      },
+      "drained": true,
+      "restarted": false,
+      "oom_killed": false,
+      "incidents": {
+        "messages": 295,
+        "invalid": 0,
+        "max_bytes": 20289,
+        "max_alert_count": 2004,
+        "max_alert_ids": 500
+      },
+      "derived": {
+        "heap_mib": 256,
+        "limit_mib": 704,
+        "request_mib": 512
+      }
+    }
+  ]
+}

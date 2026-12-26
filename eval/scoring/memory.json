@@ -1,0 +1,124 @@
+{
+  "measured_at": "2026-12-25T10:57Z",
+  "command": "make scorer-memory",
+  "built": {
+    "log": {
+      "parity_rows": 512,
+      "max_length": 128,
+      "onnx_mib": {
+        "model_fp32.onnx": 255.9,
+        "model_int8.onnx": 64.4
+      }
+    },
+    "flow": {
+      "rounds": 300,
+      "classes": 11,
+      "features": 82,
+      "trees": 3300,
+      "model_onnx_mib": 14.9,
+      "model_txt_mib": 21.6
+    }
+  },
+  "runs": [
+    {
+      "name": "log-scorer",
+      "steps": [
+        {
+          "step": "imports",
+          "process_mib": 94.9,
+          "cgroup_mib": 72.0
+        },
+        {
+          "step": "first model: loaded and checked",
+          "process_mib": 527.4,
+          "cgroup_mib": 493.0
+        },
+        {
+          "step": "first model: 4 batches of 64",
+          "process_mib": 537.4,
+          "cgroup_mib": 505.4
+        },
+        {
+          "step": "second model, first still held: loaded and checked",
+          "process_mib": 917.7,
+          "cgroup_mib": 885.9
+        },
+        {
+          "step": "second model, first still held: 4 batches of 64",
+          "process_mib": 918.9,
+          "cgroup_mib": 887.3
+        }
+      ]
+    },
+    {
+      "name": "flow-scorer, check in batches of 4096",
+      "steps": [
+        {
+          "step": "imports",
+          "process_mib": 95.7,
+          "cgroup_mib": 66.2
+        },
+        {
+          "step": "first pair: loaded and checked",
+          "process_mib": 325.8,
+          "cgroup_mib": 289.6
+        },
+        {
+          "step": "first pair: 4 batches of 64 and SHAP",
+          "process_mib": 325.8,
+          "cgroup_mib": 289.6
+        },
+        {
+          "step": "second pair, first still held: loaded and checked",
+          "process_mib": 406.7,
+          "cgroup_mib": 369.1
+        },
+        {
+          "step": "second pair, first still held: 4 batches of 64 and SHAP",
+          "process_mib": 407.5,
+          "cgroup_mib": 373.2
+        }
+      ]
+    },
+    {
+      "name": "flow-scorer, check in batches of 16",
+      "steps": [
+        {
+          "step": "imports",
+          "process_mib": 95.2,
+          "cgroup_mib": 62.0
+        },
+        {
+          "step": "first pair: loaded and checked",
+          "process_mib": 325.1,
+          "cgroup_mib": 284.6
+        },
+        {
+          "step": "first pair: 4 batches of 64 and SHAP",
+          "process_mib": 325.1,
+          "cgroup_mib": 284.6
+        },
+        {
+          "step": "second pair, first still held: loaded and checked",
+          "process_mib": 420.7,
+          "cgroup_mib": 380.5
+        },
+        {
+          "step": "second pair, first still held: 4 batches of 64 and SHAP",
+          "process_mib": 420.7,
+          "cgroup_mib": 380.5
+        }
+      ]
+    }
+  ],
+  "limits": {
+    "log-scorer": {
+      "peak_mib": 887.3,
+      "limit_mib": 1152
+    },
+    "flow-scorer": {
+      "peak_mib": 373.2,
+      "limit_mib": 512
+    }
+  }
+}
